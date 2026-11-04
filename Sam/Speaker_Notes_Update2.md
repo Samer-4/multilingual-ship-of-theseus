@@ -39,9 +39,11 @@ Deck: `CS6120_Project_Update_2 - Sam Updates.pdf`, pages 1–6. **2.5 minutes in
 
 ## Slide 6: RQ2 by dataset (~45 s)
 
-Point at the **cmv** row (top): Pegasus 0.67 vs ChatGPT 0.17. Exact values from `full_scores.csv`: cmv T0 F1 0.770, Pegasus T3 0.560, ChatGPT T3 0.248; (0.560 − 0.143) / (0.770 − 0.143) = 0.665 and (0.248 − 0.143) / 0.627 = 0.168.
+Point at the **cmv / ChatGPT** cell (top left, 0.17), then **cmv / Pegasus** (top right, 0.67). Exact values from `full_scores.csv`: cmv T0 F1 0.770, Pegasus T3 0.560, ChatGPT T3 0.248; (0.560 − 0.143) / (0.770 − 0.143) = 0.665 and (0.248 − 0.143) / 0.627 = 0.168.
 
-> Each cell is retained attribution: the share of the source signal a rewrite keeps. Take the cmv row. On cmv originals the classifier scores 0.77, and chance is 0.14, so there's 0.63 of real signal. After three Pegasus rewrites it scores 0.56, which is 0.42 above chance, and 0.42 out of 0.63 is the 0.67 in that cell. ChatGPT scores 0.25, only 0.10 above chance, so it keeps 0.17.
+> Each cell is one dataset and one paraphraser. The row cmv, column ChatGPT means: take the cmv texts, rewrite each one three times with ChatGPT, and ask the classifier who wrote the original. It keeps 0.17, so 17 percent, of the ability it had on the unrewritten originals.
+>
+> Where 0.17 comes from: on cmv originals the classifier scores 0.77. Chance is 0.14, so 0.63 is real signal. On ChatGPT's third rewrites it scores 0.25, only 0.10 above chance. 0.10 out of 0.63 is 0.17. In the same row, Pegasus keeps 0.67.
 >
 > That ranking holds in every dataset, down to 0.08 for ChatGPT on eli5. And ChatGPT isn't just noisy: 55 percent of its rewrites of non-OpenAI texts get labelled OpenAI. Next: does going through Spanish behave differently?
 
