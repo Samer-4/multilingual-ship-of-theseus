@@ -7,9 +7,9 @@ Deck: `CS6120_Project_Update_2 - Sam Updates.pdf`, pages 1–6. **2.5 minutes in
 | 1 Title | ~8 s |
 | 2 English reproduction | ~20 s |
 | 3 RQ1 table | ~25 s |
-| 4 RQ1 curves | ~15 s |
+| 4 RQ1 curves | ~10 s |
 | **5 RQ2 curves** | **~45 s** |
-| **6 RQ2 by dataset** | **~37 s** |
+| **6 RQ2 by dataset** | **~45 s** |
 
 ---
 
@@ -25,9 +25,9 @@ Deck: `CS6120_Project_Update_2 - Sam Updates.pdf`, pages 1–6. **2.5 minutes in
 
 > Scores are on a retained scale: 1 is identical to the original, 0 is no closer than an unrelated text. After three rounds, wording is mostly gone, with BLEU at 0.07 to 0.31, but meaning survives, with MPNet at 0.68 to 0.86. Style is in between. PaLM preserves the most, Dipper the least.
 
-## Slide 4: RQ1 curves (~15 s)
+## Slide 4: RQ1 curves (~10 s)
 
-> Round by round, most of the change happens in round one: 71 to 90 percent of the T3 loss is already there at T1. Embedding metrics stay flat, while lexical ones separate the paraphrasers.
+> Round by round, most of the change happens in round one: 71 to 90 percent of the T3 loss is already there at T1.
 
 ## Slide 5: RQ2 curves (~45 s)
 
@@ -37,13 +37,13 @@ Deck: `CS6120_Project_Update_2 - Sam Updates.pdf`, pages 1–6. **2.5 minutes in
 >
 > The last panel is a length-only control. For Dipper, the text models do no better than length, so what survives Dipper is mostly how long the text is.
 
-## Slide 6: RQ2 by dataset (~37 s)
+## Slide 6: RQ2 by dataset (~45 s)
 
-> To compare fairly, we use retained attribution: the share of the original's identifiability that's left, 1 for the original and 0 for chance.
+Point at the **cmv** row (top): Pegasus 0.67 vs ChatGPT 0.17. Exact values from `full_scores.csv`: cmv T0 F1 0.770, Pegasus T3 0.560, ChatGPT T3 0.248; (0.560 − 0.143) / (0.770 − 0.143) = 0.665 and (0.248 − 0.143) / 0.627 = 0.168.
+
+> Each cell is retained attribution: the share of the source signal a rewrite keeps. Take the cmv row. On cmv originals the classifier scores 0.77, and chance is 0.14, so there's 0.63 of real signal. After three Pegasus rewrites it scores 0.56, which is 0.42 above chance, and 0.42 out of 0.63 is the 0.67 in that cell. ChatGPT scores 0.25, only 0.10 above chance, so it keeps 0.17.
 >
-> The ranking holds in every dataset. Pegasus keeps the most, 0.45 to 0.67, and ChatGPT the least in six of seven, down to 0.08 on eli5.
->
-> And ChatGPT isn't just noisy: 55 percent of its rewrites of non-OpenAI texts get labelled OpenAI. It rewrites texts into its own family's style. Next: does going through Spanish behave differently?
+> That ranking holds in every dataset, down to 0.08 for ChatGPT on eli5. And ChatGPT isn't just noisy: 55 percent of its rewrites of non-OpenAI texts get labelled OpenAI. Next: does going through Spanish behave differently?
 
 ---
 
