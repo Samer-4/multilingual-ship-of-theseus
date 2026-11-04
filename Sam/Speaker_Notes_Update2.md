@@ -1,52 +1,49 @@
 # Speaker notes: Project Update 2, slides 1–6 (Sam)
 
-Deck: `CS6120_Project_Update_2 - Sam Updates.pdf`, pages 1–6. About 4 minutes in total. Pages 4 and 6 build on the slides before them (03/19 shows a table then a chart; 04/19 shows the curves then a heatmap), so each pair is one continuous script.
+Deck: `CS6120_Project_Update_2 - Sam Updates.pdf`, pages 1–6. **2.5 minutes in total (about 360 words): about 70 s for setup and RQ1, 80 s for RQ2.** Pages 4 and 6 build on the slides before them (03/19 shows a table then a chart; 04/19 shows the curves then a heatmap), so each pair is one continuous script.
+
+| Slide | Time |
+|---|---|
+| 1 Title | ~8 s |
+| 2 English reproduction | ~20 s |
+| 3 RQ1 table | ~25 s |
+| 4 RQ1 curves | ~15 s |
+| **5 RQ2 curves** | **~45 s** |
+| **6 RQ2 by dataset** | **~37 s** |
 
 ---
 
-## Slide 1: Title (~15 s)
+## Slide 1: Title (~8 s)
 
-> We're looking at what survives when a text is rewritten over and over, like the Ship of Theseus replacing planks. Today we compare two ways of rewriting. One is English-only paraphrasing. The other is round-trip translation, English to Spanish and back. I'll start with the English baseline, which everything else is compared against.
+> Our project asks what survives when a text is rewritten again and again: English paraphrasing versus round-trip translation through Spanish. I'll cover the English baseline.
 
-## Slide 2: English reproduction (~35 s)
+## Slide 2: English reproduction (~20 s)
 
-> First we reproduced the English rewriting baseline from the Ship of Theseus corpus. It covers seven datasets in different genres, from Reddit debates to news to Yelp reviews.
+> We reproduced the Ship of Theseus baseline: seven datasets, with each original paraphrased three times in a row by ChatGPT, PaLM, Dipper and Pegasus. We keep the 16,682 originals that every paraphraser completed, from about 3,000 articles, and treat the article as the statistical unit.
+
+## Slide 3: RQ1 table (~25 s)
+
+> Scores are on a retained scale: 1 is identical to the original, 0 is no closer than an unrelated text. After three rounds, wording is mostly gone, with BLEU at 0.07 to 0.31, but meaning survives, with MPNet at 0.68 to 0.86. Style is in between. PaLM preserves the most, Dipper the least.
+
+## Slide 4: RQ1 curves (~15 s)
+
+> Round by round, most of the change happens in round one: 71 to 90 percent of the T3 loss is already there at T1. Embedding metrics stay flat, while lexical ones separate the paraphrasers.
+
+## Slide 5: RQ2 curves (~45 s)
+
+> RQ2 asks whether we can still tell where a text came from. Each original has a source: a human, or one of six AI generator families. We train a classifier on originals only and test it on rewrites of articles it never saw. Chance is one in seven.
 >
-> Each original, T0, is paraphrased three times in a row. Each round rewrites the previous round's output, which gives T1, T2 and T3. We do this separately for four paraphrasers: ChatGPT, PaLM, Dipper and Pegasus.
+> On originals, the boxed character n-gram model reaches 0.70. After three paraphrases, Pegasus keeps 0.46, PaLM 0.37, Dipper 0.30 and ChatGPT 0.26. Most of the drop is in round one, but it keeps falling through T3, and the word and stylometric models give the same ranking.
 >
-> We keep only originals that every paraphraser completed through all three rounds. That leaves 16,682 originals from about 3,000 articles. All our statistics treat the article as the unit, so confidence intervals and train/test splits never break an article apart.
+> The last panel is a length-only control. For Dipper, the text models do no better than length, so what survives Dipper is mostly how long the text is.
 
-## Slide 3: RQ1 table (~45 s)
+## Slide 6: RQ2 by dataset (~37 s)
 
-> Every number here is on what we call the *retained scale*. 1 means identical to the original. 0 means no closer than an unrelated original from the same dataset. So 0.5 means the rewrite kept half the similarity it could have kept.
+> To compare fairly, we use retained attribution: the share of the original's identifiability that's left, 1 for the original and 0 for chance.
 >
-> Reading left to right, from exact wording to meaning: after three rounds, wording is mostly gone. BLEU is between 0.07 and 0.31. But meaning largely survives: MPNet is 0.68 to 0.86. Style falls in between.
+> The ranking holds in every dataset. Pegasus keeps the most, 0.45 to 0.67, and ChatGPT the least in six of seven, down to 0.08 on eli5.
 >
-> Among the paraphrasers, PaLM preserves the most on BERTScore and style, and Dipper changes the most. ChatGPT is interesting: it rewrites the wording heavily, with a BLEU of 0.17, yet keeps meaning as well as PaLM. It says the same thing in its own words.
-
-## Slide 4: RQ1 curves (~35 s)
-
-> These are the same metrics shown round by round. The pattern is the same in every panel: most of the change happens in the first round. 71 to 90 percent of the total loss at T3 has already happened at T1, and later rounds flatten out.
->
-> Notice how flat MPNet is compared with BLEU. That's why we report several metrics: embedding similarity squeezes the differences together, while the lexical metrics pull the paraphrasers apart.
-
-## Slide 5: RQ2 curves (~50 s)
-
-> RQ2 asks a different question: after rewriting, can we still tell who wrote the original?
->
-> Every original has a source label: a human, or one of six AI generator families. We train a classifier on originals only, then test it on rewrites of articles it never saw. Chance is one in seven, the dotted line.
->
-> The boxed panel is our main model, which uses character n-grams. On originals it reaches 0.70. After three paraphrases, Pegasus keeps the most at 0.46, then PaLM at 0.37, Dipper at 0.30 and ChatGPT at 0.26.
->
-> The last panel is a control that sees only text length. For Dipper, the text models do no better than length alone by T3. So most of what survives Dipper is just how long the text is.
-
-## Slide 6: RQ2 by dataset (~40 s)
-
-> To compare across settings, we use *retained attribution*. It's how much of the original's identifiability is left: 1 is as identifiable as the original, 0 is a coin flip among the seven sources.
->
-> Broken down by dataset, the ranking holds in every one: Pegasus retains the most and ChatGPT among the least. On eli5, ChatGPT gets down to 0.08, almost chance. Pooled, Pegasus keeps 56 percent of the source signal and ChatGPT 21 percent.
->
-> So English paraphrasing erases much of where a text came from, and ChatGPT erases the most. Next we ask whether going through Spanish behaves differently.
+> And ChatGPT isn't just noisy: 55 percent of its rewrites of non-OpenAI texts get labelled OpenAI. It rewrites texts into its own family's style. Next: does going through Spanish behave differently?
 
 ---
 
@@ -57,9 +54,10 @@ Deck: `CS6120_Project_Update_2 - Sam Updates.pdf`, pages 1–6. About 4 minutes 
 | Why is T0 only 0.70? | It's a 7-way task, on unseen articles, with a deliberately simple model. Length alone already gets 0.42. |
 | Why does this differ from XSum's 0.47? | Training size. The full corpus trains on about 1,200–2,600 originals per dataset; matched XSum has about 160. |
 | Why char n-grams? | Fixed in advance by Samer's protocol and standard for attribution. Word and stylometric models give the same ranking. |
-| Is ChatGPT just noisy? | No. 55% of its rewrites of non-OpenAI texts are predicted as OpenAI. It relabels texts toward its own family. |
+| Where does the 55% come from? | Char n-grams at T3, counting only texts whose true source is not OpenAI. Originals: 4%. Range across datasets: 33% (yelp) to 74% (eli5). |
 | What's "opening removed"? | The LLM texts start with the human article's first ~30 words. That shared opening carries no source signal, so it's removed. |
 | How is retained attribution computed? | (F1 at Tk − 1/7) / (F1 at T0 − 1/7). Pegasus: (0.46 − 0.14) / (0.70 − 0.14) ≈ 0.56. |
+| Which model keeps the most after paraphrase? | Word n-grams (Pegasus T3 0.50). Stylometric loses the most (Dipper T3 0.19, near chance). |
 
 ## Slide fixes before presenting
 
@@ -71,3 +69,4 @@ Deck: `CS6120_Project_Update_2 - Sam Updates.pdf`, pages 1–6. About 4 minutes 
 
 - Slides 3–4: `results/sot_analysis/decay_curves.{png,csv}`; see `RQ1_SOT_Results.md` §1 and §4.
 - Slides 5–6: `results/rq2_attribution/full_scores.csv` (rows `dataset = all`, `ablation = opening_removed`), `full_attribution_curves.png`, `full_retained_by_dataset.png`; see `RQ2_SOT_Results.md` §2.
+- ChatGPT takeover (55%): `results/rq2_attribution/full_rewriter_takeover.csv`; see `RQ2_SOT_Results.md` §4.
