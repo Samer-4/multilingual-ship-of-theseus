@@ -117,7 +117,7 @@ Share of texts attributed to **OpenAI**, counting only texts whose true source i
 | | Originals | ChatGPT | PaLM | Dipper | Pegasus |
 |---|---|---|---|---|---|
 | Matched XSum | 3% | **34%** | 13% | 9% | 11% |
-| Full corpus | 4% | **55%** | 18% | 6% | 5% |
+| Full corpus | 4% | **55%** | 18% | 6% | 6% |
 
 - **Every dataset shows it:** from 33% (yelp) to 74% (eli5) of ChatGPT rewrites are attributed to OpenAI.
 - **What this means:** the classifier is not just losing the source; it increasingly detects the rewriter. ChatGPT's low attribution score is largely a **systematic relabelling** toward its own family, not random noise. This matches RQ3, where paraphrasers stamp their own style.

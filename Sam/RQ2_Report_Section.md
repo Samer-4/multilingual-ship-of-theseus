@@ -101,7 +101,7 @@ The low attribution of ChatGPT rewrites is not random noise. The classifier incr
 
 | Originals | ChatGPT | PaLM | Dipper | Pegasus |
 |---|---|---|---|---|
-| 4% | **55%** | 18% | 6% | 5% |
+| 4% | **55%** | 18% | 6% | 6% |
 
 More than half of ChatGPT's rewrites of human, BigScience, Eleuther-AI, LLAMA, PaLM and Tsinghua texts are attributed to OpenAI, compared with 4% of the originals. This happens in every dataset, from 33% (yelp) to 74% (eli5). ChatGPT therefore does more than erase the source: it overwrites it with a style the classifier recognises as its own model family.
 
