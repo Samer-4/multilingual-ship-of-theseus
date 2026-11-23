@@ -2,7 +2,8 @@
 (Human or one of six LLMs) after it has been rewritten?
 
 Ported from Samer Ahmed's `sot_research.classify` and `sot_research.features` (branch feature/sam-experiments)
-with identical definitions, so paraphrase results can be pooled with his round-trip translation results:
+with identical definitions, so the paraphrase analysis follows his protocol exactly (his round-trip translation
+results are analysed separately, in Samer/):
 - models and fixed hyperparameters (`make_model`), article folds (`article_folds`), grouped cross-validation
   (`grouped_cv`), scoring with an article-cluster bootstrap (`scores`), per-class scores and confusion matrices;
 - the shared-opening audit and ablation (`shared_opening_lengths`, `strip_opening`);

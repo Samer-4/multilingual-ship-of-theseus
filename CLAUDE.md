@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-CS 6120 (Northeastern) NLP research: does rewriting text through another language (English → Spanish → English round-trip translation) preserve meaning and style differently from English-only paraphrasing? The baseline is the Ship of Theseus (SoT) paraphrased corpus (Tripto et al.): 7 datasets (`cmv, eli5, sci_gen, tldr, wp, xsum, yelp`), rounds T0 (original) through T3, with paraphrasers ChatGPT, PaLM, Pegasus and Dipper. This is research code. There are no tests, linter or CI.
+CS 6120 (Northeastern) NLP research: how repeated rewriting changes meaning and style, studied along two pathways that are **analysed separately and never compared head to head** (per the instructor's advice): English-only paraphrasing (`Sam/`) and English → Spanish → English round-trip translation (`Samer/`, `experiments/`). The paraphrase corpus is the Ship of Theseus (SoT) paraphrased corpus (Tripto et al.): 7 datasets (`cmv, eli5, sci_gen, tldr, wp, xsum, yelp`), rounds T0 (original) through T3, with paraphrasers ChatGPT, PaLM, Pegasus and Dipper. This is research code. There are no tests, linter or CI.
 
 ## Where to run compute
 
@@ -41,14 +41,14 @@ The SoT corpus is not in the repo. `config.yaml` expects an upstream clone next 
   python scripts/info_features.py           # spaCy entities/numbers/sentences -> sot_info_features.parquet, sot_sentences.parquet
   python scripts/score_extra.py information # entity/number/quantity recall (needs info_features)
   python scripts/score_neural_extra.py      # E5 cosine + sentence coverage (GPU)
-  python scripts/import_samer_rq1.py        # Samer's text-free translation pair scores from his branch + agreement check (~3 min) -> notebook §5
-  python scripts/import_samer_rq1.py --files-only  # just extract Samer's files (incl. his RQ2 predictions, folds, reference lists)
-  python scripts/rq2_attribution.py         # RQ2 source attribution on paraphrases, Samer's protocol (~3 min) -> notebooks/rq2_source_attribution.ipynb
-  python scripts/rq3_fingerprint.py         # RQ3 paraphraser fingerprint, Samer's protocol (~10 min) -> notebooks/rq3_rewriter_fingerprint.ipynb
+  python scripts/import_samer_files.py      # Samer's XSum item manifest, reference lists and T0 port-check files from his branch (seconds)
+  python scripts/rq2_attribution.py         # RQ2 source attribution on paraphrases, XSum set, Samer's protocol (~3 min) -> notebooks/rq2_source_attribution.ipynb
+  python scripts/rq3_fingerprint.py         # RQ3 paraphraser fingerprint, XSum set, Samer's protocol (~8 min) -> notebooks/rq3_rewriter_fingerprint.ipynb
   python scripts/rq2_full.py [--limit N]    # RQ2 on all 7 datasets (~2 h): Colab via notebooks/colab_rq2_attribution.ipynb (bundle: zip src scripts data/derived/sot_style_vocab.json); --limit N = smoke test
   python scripts/rq3_full.py [--repeats R]  # RQ3 on all 7 datasets (~1 h, R=1): Colab via notebooks/colab_rq3_fingerprint.ipynb; reuses rq2_full's texts and full_text features, same bundle
   ```
   Semantic scoring takes ~8 h on a laptop; `notebooks/colab_semantic_scoring.ipynb` runs the same script on a Colab GPU (batched across originals, fp16 only if it stays within 0.002 of fp32) with caches on Drive, while style parsing runs locally. Run the scripts with `PYTHONPATH=src` if the active environment has another `pilot` installed (for example the `../../cs6120-pilot` venv, relative to `Sam/`). Every stage can be resumed: lexical saves chunk files to a `.parts/` folder, semantic skips ids already in its parquet cache, and style skips text hashes it has already processed. To rerun from scratch, delete the cache.
+- **Keep the pathways separate.** Paraphrase code and results (`Sam/`) must not pool, plot or tabulate translation results, and vice versa. Samer's files are imported only for his XSum item manifest, reference lists and the T0 port check of `pilot.attribution`.
 - **`experiments/{qwen,madlad}_translation/`** and **`Samer/notebooks/`** (repo root, not under `Sam/`): self-contained round-trip translation notebooks that do **not** import `pilot`. They ran on remote GPUs (Northeastern Explorer HPC, V100), and the MADLAD notebook builds its own isolated environment. Results go to `results/{qwen,madlad}_translation/` and `Samer/results/`. `Samer/` covers three translators (MADLAD-400-3B, NLLB-200-1.3B, Qwen3-4B) over three round trips on 200 XSum T0 documents, with a matched cohort of 193; see `Samer/SUMMARY.md` for the findings.
 
 ## Gotchas

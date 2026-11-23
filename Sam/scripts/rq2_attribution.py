@@ -7,7 +7,7 @@ articles' T0 texts and each paraphraser's T1-T3 rewrites. Three text variants:
   truncated_50       opening removed, then every text cut to its first 50 words (length control)
 Writes <derived>/rq2_paraphrase_predictions.parquet, rq2_texts.parquet (ids, opening length, word counts; no text)
 and rq2_features.parquet (Samer's stylometric features per text variant, keyed by text_id + variant).
-~5 min on a laptop. Needs scripts/import_samer_rq1.py --files-only first.
+~5 min on a laptop. Needs scripts/import_samer_files.py first.
 Usage: python scripts/rq2_attribution.py [--derived DIR] [--sot DIR] [--words 50]
 """
 import argparse

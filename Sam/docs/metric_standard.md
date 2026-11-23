@@ -1,7 +1,8 @@
 # Team metric standard
 
 Every rewriting analysis (English paraphrase chains, round-trip translation chains, all 7 Ship of Theseus
-datasets) reports its metrics this way, so that results can be pooled and compared directly. The reference
+datasets) reports its metrics this way, so that every analysis uses the same definitions. Paraphrasing and
+translation are analysed and reported separately; this standard does not imply a head-to-head comparison. The reference
 implementation is `src/pilot/metrics.py`. `ref` = the earlier text (T0 for cumulative pairs), `hyp` = the
 rewritten text.
 
@@ -76,9 +77,5 @@ They are **heuristic warnings, not validated factual errors**.
 
 - Number of bootstrap resamples: 1,000 in `sot_analysis.ipynb`, 2,000 in Samer's RQ1.
 - Samer's `sot_research` package (branch `feature/sam-experiments`) still uses multiset word retention over all
-  tokens, raw BERTScore as the headline, and T0-fitted style vocabularies. It needs the same changes before RQ1
-  numbers can be pooled with the paraphrase baseline.
-- Until then, `sot_analysis.ipynb` §5 pools only the metrics his published per-pair scores already share with
-  this standard. On his 368 baseline pairs (identical T0 texts) our code reproduces BLEU, ROUGE-L, chrF, word edit
-  rate, MPNet, E5, entity/number/quantity recall and sentence coverage exactly, and rescaled BERTScore within 0.0005
-  (`results/sot_analysis/samer_metric_agreement.csv`). Word retention and style are excluded.
+  tokens, raw BERTScore as the headline, and T0-fitted style vocabularies. Where his translation analysis reports
+  those metrics, they follow his definitions rather than this standard.

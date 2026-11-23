@@ -1,7 +1,8 @@
-# Protocol: RQ3, rewriter fingerprint
+# Protocol: RQ3, paraphraser fingerprint
 
-**Question.** Given a rewritten text, can a classifier tell **which model rewrote it**? Do English paraphrasers and
-round-trip translators leave different kinds of fingerprints?
+**Question.** Given a paraphrased text, can a classifier tell **which paraphraser rewrote it**? This protocol
+covers **English paraphrasing only**. Translator identification is Samer Ahmed's RQ3
+(`Samer/notebooks/03_RQ3_Translator_Fingerprint.ipynb`); the two analyses are kept separate and not compared.
 
 This follows Samer Ahmed's RQ3 protocol (`sot_research`, branch `feature/sam-experiments`), ported verbatim into
 `src/pilot/attribution.py`. The same code reproduced his RQ2 predictions 100% (see `docs/protocol_rq2.md` §6). The
@@ -9,7 +10,7 @@ RQ2 protocol is in `docs/protocol_rq2.md`, and RQ1 metrics are in `docs/metric_s
 
 | | |
 |---|---|
-| Label | `rewriter`. Paraphrasers: ChatGPT, PaLM, Dipper, Pegasus (K = 4, chance 0.25). Translators: MADLAD-400-3B, NLLB-200-1.3B, Qwen3-4B (K = 3, chance 0.333) |
+| Label | `rewriter`: ChatGPT, PaLM, Dipper, Pegasus (K = 4, chance 0.25) |
 | Inputs | The rewritten English text only. Metadata and source labels are never features |
 | Trained on | Rewritten texts: T1-T3 pooled, or a single round |
 | Evaluated on | Held-out articles' T1, T2, T3 (per round and pooled) |
@@ -22,16 +23,15 @@ RQ2 protocol is in `docs/protocol_rq2.md`, and RQ1 metrics are in `docs/metric_s
 
 | Scope | Documents | Used for | Status |
 |---|---|---|---|
-| **Matched XSum** | Samer's XSum documents that **all 4 paraphrasers and all 3 translators** completed to T3: **178 documents, 31 articles**. That gives 2,136 paraphrase texts and 1,602 translator texts | Paraphrasers vs translators | Done |
+| **XSum set** | Samer's 200 XSum T0 documents that **all 4 paraphrasers** completed to T3: **184 documents, 31 articles**, 2,208 paraphrase texts | Small-sample analysis on the RQ2 XSum set | Done |
 | **Full corpus** | Every completer original of the 7 SoT datasets: 16,682 originals, 2,996 articles, about 200k paraphrase texts | Paraphraser identification with statistical power, per dataset | Runner ready (§8), not yet run |
 
-- **One family at a time:** paraphrasers are classified on our texts. Translators come from Samer's published predictions; the translations themselves are not in the repo (corpus licence).
 - **Balance:** every class contributes the same documents at every round, checked by assertion. Original sources are therefore balanced across classes by construction.
 - **Identical originals:** Samer's T0 texts are byte-identical to ours (SHA-256 checked).
 
 ## 2. Splitting (leakage rule)
 
-- **Folds:** formed over **original article IDs**. An article's texts (every source, rewriter and round) are always on one side of a split, so no test text can be matched to a training text with the same content.
+- **Folds:** formed over **original article IDs**. An article's texts (every source, paraphraser and round) are always on one side of a split, so no test text can be matched to a training text with the same content.
 - **Assignment** (`article_folds`): the unique article IDs are sorted, shuffled with `numpy.random.default_rng(seed + repeat)`, then dealt round-robin into 5 folds.
 - **Repeats:** **5 folds × 5 shufflings**, seed **6120**, except where noted in §4.
 - **Full corpus:** folds and classifiers per dataset.
@@ -54,7 +54,7 @@ RQ2 protocol is in `docs/protocol_rq2.md`, and RQ1 metrics are in `docs/metric_s
 - rates of every dependency label.
 
 **Function-word list:**
-- **matched XSum:** Samer's XSum-fitted list;
+- **XSum set:** Samer's XSum-fitted list;
 - **full corpus:** the team standard's held-out list (`data/derived/sot_style_vocab.json`).
 
 ## 4. Experiments
@@ -70,7 +70,7 @@ RQ2 protocol is in `docs/protocol_rq2.md`, and RQ1 metrics are in `docs/metric_s
 - **Cross-round:** is the fingerprint the same at every round, or does it change as rewriting accumulates?
 - **Leave one source out:** does it transfer to sources the classifier never saw?
 - **Typography:** does it survive without orthographic cues such as curly quotes and long dashes?
-- **No sentence features:** does it depend on how the rewriter segments sentences?
+- **No sentence features:** does it depend on how the paraphraser segments sentences?
 - **Length only:** how much of it is just length?
 
 ## 5. Scoring and uncertainty
@@ -78,17 +78,12 @@ RQ2 protocol is in `docs/protocol_rq2.md`, and RQ1 metrics are in `docs/metric_s
 - **Primary metric:** macro-F1 over the K classes. Accuracy is also reported.
 - **Point estimate:** mean over the repeats. The SD over repeats is reported.
 - **95% CI:** article-cluster bootstrap over predictions pooled across repeats, 1,000 resamples (`scores`). Leave-one-source-out uses 300 resamples and cross-round uses 500, as in Samer's RQ3.
-- **Per class:** precision, recall and F1 per rewriter, plus row-normalised confusion matrices (pooled T1-T3).
+- **Per class:** precision, recall and F1 per paraphraser, plus row-normalised confusion matrices (pooled T1-T3).
 
-### Comparing paraphrasers with translators
-- **Chance-corrected macro-F1:** the families have different K, so raw macro-F1 is not comparable. Both are reported on `(F1 − 1/K) / (1 − 1/K)`, where 0 = chance and 1 = perfect.
-- **Main experiment:**
-  - Samer's translator predictions (trained on his 193 matched documents) are re-scored on the shared 178. The slightly larger training set, if anything, favours the translators.
-  - The paraphrase − translation difference, pooled T1-T3, gets a **paired article bootstrap** CI: the same articles are resampled for both families, 1,000 resamples.
-- **Secondary experiments:** his translator predictions for cross-round, leave-one-source-out and typography were not published. The comparison uses his summary tables on 193 documents and is **approximate**.
+- **Chance-corrected macro-F1:** reported alongside raw macro-F1 as `(F1 − 1/K) / (1 − 1/K)`, where 0 = chance and 1 = perfect, so scores read on a 0-1 scale regardless of K.
 
 ### Descriptive confound checks
-Per rewriter and round:
+Per paraphraser and round:
 - word and sentence count relative to the same document's T0;
 - mean sentence length, comma rate and MATTR;
 - share of texts containing curly quotes or long dashes (originals: 0.5%).
@@ -97,9 +92,9 @@ Per rewriter and round:
 
 From `Sam/`, with `PYTHONPATH=src`:
 ```bash
-python scripts/import_samer_rq1.py --files-only   # Samer's RQ3 predictions and folds (seconds)
-python scripts/rq2_attribution.py                 # computes the stylometric features RQ3 reuses (~3 min)
-python scripts/rq3_fingerprint.py                 # all four experiments on matched XSum (~10 min, local)
+python scripts/import_samer_files.py   # Samer's item manifest and reference lists (seconds)
+python scripts/rq2_attribution.py      # computes the stylometric features RQ3 reuses (~3 min)
+python scripts/rq3_fingerprint.py      # all four experiments on the XSum set (~8 min, local)
 # full corpus, on Colab (> 10 min): notebooks/colab_rq3_fingerprint.ipynb runs scripts/rq3_full.py (~1 h)
 ```
 Then run `notebooks/rq3_rewriter_fingerprint.ipynb` top to bottom. It only reads cached predictions.
@@ -116,9 +111,8 @@ Committed tables and figures are in `results/rq3_fingerprint/`.
 
 | Ours | Samer's | Reason |
 |---|---|---|
-| Chance-corrected macro-F1 alongside raw | Raw macro-F1 | The families have different K |
-| Common cohort of 178 documents | 193 (his matched set) | Both families must be scored on the same documents |
-| Paired article bootstrap for the family difference | — | Same documents and articles in both families |
+| Chance-corrected macro-F1 alongside raw | Raw macro-F1 | Reads on a 0-1 scale regardless of K |
+| Cohort: 184 documents all 4 paraphrasers completed | 193 (complete for his 3 translators) | Classes must be balanced over the same documents |
 | Full corpus: per-dataset classifiers, team-standard function words, possibly 1 repeat | — (XSum only) | Genre differences, held-out vocabulary per the metric standard, compute (§8) |
 
 ## 8. Full corpus
@@ -144,8 +138,6 @@ Committed tables and figures are in `results/rq3_fingerprint/`.
 **Why one repeat:** with about 2,400 articles per dataset, one fold split is already stable, and the CIs come from the article bootstrap, not from the repeats. The open decision is whether to use 1 or 5 repeats.
 
 ## 9. Limitations
-- **Matched XSum is small:** 31 articles, so CIs are about ±0.04-0.05.
-- **Approximate secondary comparisons:** the translator-side cross-round, leave-one-source-out and typography numbers come from Samer's summary tables on 193 documents.
-- **Unequal class counts:** 4 paraphrasers vs 3 translators. The chance correction aligns the scales, but a 4-way task is not identical to a 3-way task.
-- **Mixed families:** Dipper and Pegasus are dedicated paraphrase models, while ChatGPT and PaLM are general LLMs. Likewise, two of the translators are MT systems and one is an LLM.
+- **The XSum set is small:** 31 articles, so CIs are about ±0.04-0.05.
+- **Mixed paraphrasers:** Dipper and Pegasus are dedicated paraphrase models, while ChatGPT and PaLM are general LLMs.
 - **Feature importances** describe the classifier, not causes.

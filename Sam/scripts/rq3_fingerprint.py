@@ -1,7 +1,6 @@
 """RQ3 rewriter fingerprint on paraphrases: can a classifier tell which paraphraser (ChatGPT, PaLM, Dipper, Pegasus)
-produced a text? Samer's translator-identification protocol (his RQ3 notebook, pilot.attribution), on his XSum
-documents restricted to those every paraphraser completed and every translator completed (so his translator
-predictions can be re-scored on the same documents).
+produced a text? Samer's rewriter-identification protocol (his RQ3 notebook, pilot.attribution), applied to the
+paraphrasers only, on his 200 XSum T0 documents restricted to those every paraphraser completed to T3.
 
 Experiments (5 article-grouped folds x 5 shufflings, seed 6120, as in his RQ3):
   main          train on pooled T1-T3 texts, evaluate each round; 5 models (+ stylometric without sentence features)
@@ -9,7 +8,7 @@ Experiments (5 article-grouped folds x 5 shufflings, seed 6120, as in his RQ3):
   loso          leave one original source out of training, test on it (char n-grams, stylometric; 2 shufflings)
   typography    curly quotes/apostrophes/long dashes normalised to ASCII (char n-grams) or their rates removed
                 (stylometric)
-Needs scripts/import_samer_rq1.py --files-only and scripts/rq2_attribution.py (its stylometric features) first.
+Needs scripts/import_samer_files.py and scripts/rq2_attribution.py (its stylometric features) first.
 Writes <derived>/rq3_paraphrase_predictions.parquet. ~5 min on a laptop.
 Usage: python scripts/rq3_fingerprint.py [--derived DIR] [--sot DIR]
 """
@@ -39,7 +38,6 @@ if __name__ == "__main__":
     t0 = time.time()
 
     items = pd.read_csv(D / "samer_items.csv")[["item_id", "article_id", "source_label"]]
-    his = pd.read_parquet(D / "samer_rq3_predictions.parquet")
     c = load_corpus(SOT)
     c = c[(c.dataset == "xsum") & c.variant.isin(PARAPHRASERS) & (c["round"] > 0)].copy()
     c["item_id"] = "xsum|" + c.source + "|" + c.key
@@ -48,7 +46,7 @@ if __name__ == "__main__":
     complete = set.intersection(*(set(c[(c.variant == p) & (c["round"] == 3)].item_id) for p in PARAPHRASERS))
     complete &= set.intersection(*(set(c[(c.variant == p) & (c["round"] == k)].item_id)
                                    for p in PARAPHRASERS for k in (1, 2)))
-    cohort = complete & set(his.item_id)
+    cohort = complete & set(items.item_id)
     pool = c[c.item_id.isin(cohort)].merge(items, on="item_id", validate="m:1").rename(columns={"variant": "rewriter"})
     pool["stage"] = "T" + pool["round"].astype(str)
     pool["text_id"] = pool.item_id + "|" + pool.rewriter + "|" + pool.stage
