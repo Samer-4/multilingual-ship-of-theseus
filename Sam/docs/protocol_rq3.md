@@ -24,7 +24,7 @@ RQ2 protocol is in `docs/protocol_rq2.md`, and RQ1 metrics are in `docs/metric_s
 | Scope | Documents | Used for | Status |
 |---|---|---|---|
 | **XSum set** | Samer's 200 XSum T0 documents that **all 4 paraphrasers** completed to T3: **184 documents, 31 articles**, 2,208 paraphrase texts | Small-sample analysis on the RQ2 XSum set | Done |
-| **Full corpus** | Every completer original of the 7 SoT datasets: 16,682 originals, 2,996 articles, about 200k paraphrase texts | Paraphraser identification with statistical power, per dataset | Runner ready (§8), not yet run |
+| **Full corpus** | Every completer original of the 7 SoT datasets: 16,682 originals, 2,996 articles, about 200k paraphrase texts | Paraphraser identification with statistical power, per dataset | Runner ready (§8); analysis in notebook §5, tested on the smoke run; full run pending |
 
 - **Balance:** every class contributes the same documents at every round, checked by assertion. Original sources are therefore balanced across classes by construction.
 - **Identical originals:** Samer's T0 texts are byte-identical to ours (SHA-256 checked).
@@ -97,7 +97,7 @@ python scripts/rq2_attribution.py      # computes the stylometric features RQ3 r
 python scripts/rq3_fingerprint.py      # all four experiments on the XSum set (~8 min, local)
 # full corpus, on Colab (> 10 min): notebooks/colab_rq3_fingerprint.ipynb runs scripts/rq3_full.py (~1 h)
 ```
-Then run `notebooks/rq3_rewriter_fingerprint.ipynb` top to bottom. It only reads cached predictions.
+Then run `notebooks/rq3_rewriter_fingerprint.ipynb` top to bottom: §1-§4 cover the XSum set and §5 the full corpus. It only reads cached predictions.
 
 | Output (in `data/derived/`, not committed) | Content |
 |---|---|
