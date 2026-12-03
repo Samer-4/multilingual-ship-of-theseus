@@ -24,7 +24,7 @@ RQ2 protocol is in `docs/protocol_rq2.md`, and RQ1 metrics are in `docs/metric_s
 | Scope | Documents | Used for | Status |
 |---|---|---|---|
 | **XSum set** | Samer's 200 XSum T0 documents that **all 4 paraphrasers** completed to T3: **184 documents, 31 articles**, 2,208 paraphrase texts | Small-sample analysis on the RQ2 XSum set | Done |
-| **Full corpus** | Every completer original of the 7 SoT datasets: 16,682 originals, 2,996 articles, about 200k paraphrase texts | Paraphraser identification with statistical power, per dataset | Runner ready (§8); analysis in notebook §5, tested on the smoke run; full run pending |
+| **Full corpus** | Every completer original of the 7 SoT datasets: 16,682 originals, 2,996 articles, about 200k paraphrase texts | Paraphraser identification with statistical power, per dataset | Done (§8): 189/189 jobs, 3,002,760 predictions; results in notebook §5 and `results/rq3_fingerprint/full_*` |
 
 - **Balance:** every class contributes the same documents at every round, checked by assertion. Original sources are therefore balanced across classes by construction.
 - **Identical originals:** Samer's T0 texts are byte-identical to ours (SHA-256 checked).
@@ -127,6 +127,7 @@ Committed tables and figures are in `results/rq3_fingerprint/`.
 - **Scope:** paraphraser identification per dataset on all 7 datasets, about 200k rewritten texts, with all four experiments.
 - **Inputs:** reuses the texts and the `full_text` stylometric features saved by the RQ2 full-corpus run, so no new spaCy pass.
 - **Where:** on Colab, in the same session after RQ2 finishes.
+- **Run (2026-12-02):** 5 folds × 1 repeat, all four experiments, 189/189 jobs, 3,002,760 predictions. Colab A100 capacity was unavailable, so it ran with the same command on a GCP `c2d-standard-32` Spot VM (32 workers, 20 min wall time). Cohort as expected: 16,682 originals, 2,996 articles, 200,184 paraphrase texts.
 - **Measured cost:** one char n-gram fit on the largest dataset (XSum, 29k training texts) takes 74 s; one word n-gram fit takes 36 s.
 
 | Option | CPU hours | Wall time (12 vCPUs) |
