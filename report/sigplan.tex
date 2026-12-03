@@ -355,6 +355,13 @@ Pegasus retains the most source signal in all seven datasets, and ChatGPT the le
 \paragraph{ChatGPT relabels texts as OpenAI.}
 ChatGPT's low RSIF is not random error. The classifier increasingly assigns its paraphrases to the OpenAI class. At $T_3$, 55\% of ChatGPT paraphrases of non-OpenAI texts are predicted as OpenAI, compared with 4\% of originals (Table~\ref{tab:rq2_full}). This holds in every dataset, from 33\% (Yelp) to 74\% (ELI5). ChatGPT therefore does more than erase the source: it replaces it with a style that the classifier recognizes as its own model family. PaLM shows no comparable effect: its paraphrases are predicted as PaLM 16\% of the time (originals: 5\%), but Dipper's are predicted as PaLM even more often (19\%).
 
+\section{RQ3: Do Paraphrasers Leave a Fingerprint?}
+\paragraph{Setup.}
+Can a classifier tell \emph{which paraphraser} produced a $T_1$--$T_3$ text? We reused RQ2's classifiers and article-grouped folds, trained on all 200,184 paraphrases with the paraphraser as label, so the classifier must rely on habits rather than content. Scores are macro-F1 rescaled to $(F_1 - 0.25)/0.75$ (0 = chance, 1 = perfect); CIs are within $\pm 0.006$.
+
+
+\paragraph{Results.}
+Every paraphraser leaves a strong fingerprint that grows with each round. Pooled over rounds, character n-grams reach 0.83, word n-grams 0.80, stylometric features 0.74 and length alone only 0.37. Character n-grams rise from 0.79 at $T_1$ to 0.87 at $T_3$ and score 0.79--0.87 in every dataset. Since length explains little, the fingerprint lies mainly in word and character choices. ChatGPT, Pegasus and Dipper are almost always recognised (per-class F1 0.88--0.91); PaLM is least distinctive (0.80). The fingerprint transfers across rounds (trained on $T_1$, 0.85 on $T_3$), to held-out sources (0.70--0.86), and survives normalising Dipper's curly quotes and dashes ($-0.01$). Paraphrasing thus erases the source's style (RQ2) and imposes its own, with ChatGPT extreme on both; yet Pegasus retains the most source signal while being almost as recognisable.
 
 \section{Extension to Multilingual Round-Trip Translation}
 
