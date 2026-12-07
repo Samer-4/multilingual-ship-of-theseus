@@ -1,0 +1,78 @@
+/* Global theme: premium dark navy, large type, recessive chrome. Tokens mirror theme/tokens.ts. */
+:root {
+  --bg: #0c1424;
+  --bg2: #111c30;
+  --ink: #eef1f6;
+  --ink2: #aab5c7;
+  --ink3: #6f7d94;
+  --grid: #1b2740;
+  --rule: #2a3854;
+  --gold: #f2c14e;
+  --ivory: #efe6d2;
+  --sky: #8fb8de;
+  --dim: #3a4762;
+  --chatgpt: #14b392;
+  --palm: #3d8fef;
+  --dipper: #e8742c;
+  --pegasus: #d65ac0;
+  --serif: 'Source Serif 4 Variable', 'Iowan Old Style', Georgia, serif;
+  --sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'JetBrains Mono Variable', ui-monospace, Menlo, monospace;
+}
+
+.slidev-layout,
+#slide-content,
+.slidev-page {
+  background: var(--bg) !important;
+  color: var(--ink);
+  font-family: var(--sans);
+}
+
+.slidev-layout {
+  padding: 0 !important;
+  font-size: 22px;
+  line-height: 1.4;
+}
+
+.slidev-layout h1,
+.slidev-layout h2,
+.slidev-layout h3 {
+  font-family: var(--serif);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.serif { font-family: var(--serif); }
+.mono { font-family: var(--mono); }
+.ink2 { color: var(--ink2); }
+.ink3 { color: var(--ink3); }
+.gold { color: var(--gold); }
+.ivory { color: var(--ivory); }
+
+/* SVG text defaults for every chart */
+svg text {
+  font-family: var(--sans);
+}
+svg text:not([fill]) { fill: var(--ink2); }
+svg text.t-ink:not([fill]) { fill: var(--ink); }
+svg text.t-ink3:not([fill]) { fill: var(--ink3); }
+svg text.t-gold:not([fill]) { fill: var(--gold); }
+svg .t-serif { font-family: var(--serif); }
+svg .t-mono { font-family: var(--mono); }
+svg .axis line,
+svg .axis path { stroke: var(--rule); }
+svg .gridline { stroke: var(--grid); stroke-width: 1; }
+/* dark halo for labels drawn over dense marks */
+svg text.halo, svg .clab { paint-order: stroke; stroke: var(--bg); stroke-width: 3.5px; stroke-linejoin: round; }
+
+/* KaTeX on dark; inline-block keeps inline formulas from inflating line boxes */
+.katex { color: var(--ink); font-size: 1.05em; }
+.tex { display: inline-block; line-height: 1.15; vertical-align: middle; }
+.katex-display { margin: 0.2em 0 !important; }
+
+/* Tabular figures everywhere numbers animate */
+.num, svg text.num { font-variant-numeric: tabular-nums; }
+
+/* Slidev chrome */
+.slidev-icon-btn { color: var(--ink3); }

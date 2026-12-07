@@ -1,0 +1,607 @@
+{
+ "_generator": "presentation/scripts/find_chain_example.py",
+ "n_matching": 1026,
+ "filters": "research paraphrasers only (chatgpt, palm, pegasus(full), dipper); T0 sentence of 8-22 words with 6-10\ncontent words; every rewrite 6-26 words; retention strictly decreasing T1 > T2 > T3 with T1 < 1 and T3 >= 30%.\nMeaning check: all-mpnet-base-v2 cosine of each rewrite's sentence with the T0 sentence (min over rounds).\nRanking: min cosine, minus the distance from a 75% / 62% / 50% retention profile, minus a penalty for n != 8.\nThe candidates are printed and written to data/chain_candidates.json; build_examples.py takes the chosen one.",
+ "top": [
+  {
+   "dataset": "eli5",
+   "source": "Eleuther-AI",
+   "key": "eli5-734",
+   "paraphraser": "palm",
+   "n": 8,
+   "kept": [
+    6,
+    5,
+    4
+   ],
+   "stages": [
+    "In neurobiology and psychology, this is called habituation, which is caused by desensitization of neurons to a stimuli.",
+    "In neurobiology and psychology, this is known as habituation, which is caused by the desensitization of neurons to a stimulus.",
+    "In neurobiology and psychology, this is referred to as habituation, which is caused by neurons becoming desensitized to a stimulus.",
+    "In neurobiology and psychology, this is referred to as habituation, which occurs when neurons become desensitized to a stimulus."
+   ],
+   "mpnet_vs_T0": [
+    0.997,
+    0.989,
+    0.989
+   ],
+   "score": 0.986
+  },
+  {
+   "dataset": "sci_gen",
+   "source": "BigScience",
+   "key": "sci_gen-694",
+   "paraphraser": "chatgpt",
+   "n": 8,
+   "kept": [
+    6,
+    5,
+    4
+   ],
+   "stages": [
+    "Development of additive manufacturing in last decade greatly improves tissue engineering.",
+    "Additive manufacturing has greatly improved tissue engineering in the last decade.",
+    "Over the past decade, additive manufacturing has made significant advancements in tissue engineering.",
+    "Additive manufacturing has made significant advancements in tissue engineering in the past ten years."
+   ],
+   "mpnet_vs_T0": [
+    0.954,
+    0.954,
+    0.948
+   ],
+   "score": 0.945
+  },
+  {
+   "dataset": "tldr",
+   "source": "Tsinghua",
+   "key": "tldr-455",
+   "paraphraser": "chatgpt",
+   "n": 8,
+   "kept": [
+    6,
+    5,
+    4
+   ],
+   "stages": [
+    "Netflix has bought Scanline, a major player in the special effects industry.",
+    "Netflix has acquired Scanline, a prominent player in the special effects industry.",
+    "Netflix has purchased Scanline, a well-known company in the special effects industry.",
+    "Netflix has acquired Scanline, a well-known special effects company that has worked on popular productions like Game of Thrones and Godzilla vs."
+   ],
+   "mpnet_vs_T0": [
+    0.959,
+    0.949,
+    0.935
+   ],
+   "score": 0.932
+  },
+  {
+   "dataset": "yelp",
+   "source": "Tsinghua",
+   "key": "yelp-31905",
+   "paraphraser": "chatgpt",
+   "n": 8,
+   "kept": [
+    6,
+    5,
+    4
+   ],
+   "stages": [
+    "After hearing how terrific the food and atmosphere are at Tornado Club, I was eager to try it.",
+    "After hearing rave reviews about the food and ambiance at Tornado Club, I was eager to give it a try.",
+    "After hearing great things about Tornado Club's food and atmosphere, I was excited to give it a try.",
+    "After hearing great reviews about Tornado Club's food and ambiance, I was eager to give it a shot."
+   ],
+   "mpnet_vs_T0": [
+    0.943,
+    0.946,
+    0.928
+   ],
+   "score": 0.925
+  },
+  {
+   "dataset": "tldr",
+   "source": "BigScience",
+   "key": "tldr-5397",
+   "paraphraser": "chatgpt",
+   "n": 8,
+   "kept": [
+    6,
+    5,
+    4
+   ],
+   "stages": [
+    "Aptera Motors is rolling out the first mass-produced solar car this year.",
+    "Aptera Motors plans to introduce the world's first solar car that will be produced on a large scale this year.",
+    "Aptera Motors has plans to unveil the world's first solar car, which will be produced on a large scale in 2022.",
+    "Aptera Motors is set to reveal the world's first solar car on a large scale in 2022."
+   ],
+   "mpnet_vs_T0": [
+    0.961,
+    0.946,
+    0.917
+   ],
+   "score": 0.914
+  },
+  {
+   "dataset": "xsum",
+   "source": "Tsinghua",
+   "key": "xsum-693",
+   "paraphraser": "palm",
+   "n": 8,
+   "kept": [
+    6,
+    5,
+    4
+   ],
+   "stages": [
+    "The House of Lords heard the government had not yet taken a decision as to whether an inquiry will be held.",
+    "The House of Lords learned that the government has not yet made a decision on whether an inquiry will be held.",
+    "The House of Lords was informed that the government has not yet made a decision on whether to hold an inquiry.",
+    "The House of Lords was informed that the government has not yet decided whether to launch an inquiry into the incident."
+   ],
+   "mpnet_vs_T0": [
+    0.975,
+    0.953,
+    0.884
+   ],
+   "score": 0.881
+  },
+  {
+   "dataset": "sci_gen",
+   "source": "OpenAI",
+   "key": "sci_gen-6981",
+   "paraphraser": "chatgpt",
+   "n": 8,
+   "kept": [
+    6,
+    5,
+    4
+   ],
+   "stages": [
+    "We devise a distributional variant of gradient temporal-difference (TD) learning.",
+    "We have developed a distributional version of gradient temporal-difference (TD) learning.",
+    "We have created a distributional version of temporal-difference (TD) learning with gradients.",
+    "We have developed a version of temporal-difference (TD) learning with gradients that takes into account the distribution of returns."
+   ],
+   "mpnet_vs_T0": [
+    0.977,
+    0.962,
+    0.882
+   ],
+   "score": 0.879
+  },
+  {
+   "dataset": "sci_gen",
+   "source": "Tsinghua",
+   "key": "sci_gen-4478",
+   "paraphraser": "chatgpt",
+   "n": 8,
+   "kept": [
+    6,
+    5,
+    4
+   ],
+   "stages": [
+    "Legged robots traversing in confined environments could find their only path is blocked by obstacles.",
+    "Legged robots may encounter obstacles that block their path in confined environments.",
+    "In confined environments, legged robots may face obstacles that impede their progress.",
+    "Legged robots can encounter obstacles in confined spaces that impede their progress."
+   ],
+   "mpnet_vs_T0": [
+    0.923,
+    0.877,
+    0.897
+   ],
+   "score": 0.874
+  },
+  {
+   "dataset": "sci_gen",
+   "source": "OpenAI",
+   "key": "sci_gen-694",
+   "paraphraser": "palm",
+   "n": 8,
+   "kept": [
+    7,
+    5,
+    4
+   ],
+   "stages": [
+    "Development of additive manufacturing in last decade greatly improves tissue engineering.",
+    "The development of additive manufacturing in the last decade has greatly advanced the field of tissue engineering.",
+    "In the last decade, additive manufacturing has made significant progress in the field of tissue engineering.",
+    "Over the last ten years, additive manufacturing has made major advancements in the field of tissue engineering."
+   ],
+   "mpnet_vs_T0": [
+    0.963,
+    0.951,
+    0.946
+   ],
+   "score": 0.868
+  },
+  {
+   "dataset": "cmv",
+   "source": "LLAMA",
+   "key": "cmv-425",
+   "paraphraser": "palm",
+   "n": 8,
+   "kept": [
+    6,
+    5,
+    4
+   ],
+   "stages": [
+    "There's been so much uproar over Sweden and the Netherlands and other countries that have been dealing with immigration issues.",
+    "There has been a lot of controversy regarding Sweden, the Netherlands, and other countries that have been dealing with immigration issues.",
+    "There has been a lot of debate about Sweden, the Netherlands, and other countries that have been dealing with immigration problems.",
+    "There has been a lot of discussion about Sweden, the Netherlands, and other countries that have been experiencing immigration problems."
+   ],
+   "mpnet_vs_T0": [
+    0.921,
+    0.876,
+    0.867
+   ],
+   "score": 0.864
+  },
+  {
+   "dataset": "sci_gen",
+   "source": "BigScience",
+   "key": "sci_gen-636",
+   "paraphraser": "chatgpt",
+   "n": 8,
+   "kept": [
+    6,
+    5,
+    4
+   ],
+   "stages": [
+    "GANs can generate photo-realistic images from the domain of their training data.",
+    "GANs have the ability to generate realistic images based on the training data they receive.",
+    "GANs possess the capability to generate lifelike images based on the training data they receive.",
+    "Generative Adversarial Networks (GANs) have the ability to create realistic images based on the data they are trained on."
+   ],
+   "mpnet_vs_T0": [
+    0.858,
+    0.866,
+    0.861
+   ],
+   "score": 0.855
+  },
+  {
+   "dataset": "tldr",
+   "source": "BigScience",
+   "key": "tldr-555",
+   "paraphraser": "pegasus(full)",
+   "n": 8,
+   "kept": [
+    6,
+    5,
+    4
+   ],
+   "stages": [
+    "Microsoft has agreed to make it easier for customers to independently repair its devices.",
+    "Microsoft will make it easier for customers to repair its devices.",
+    "It will be easier for customers to repair Microsoft devices.",
+    "Customers will be able to repair Microsoft devices."
+   ],
+   "mpnet_vs_T0": [
+    0.873,
+    0.868,
+    0.858
+   ],
+   "score": 0.855
+  },
+  {
+   "dataset": "tldr",
+   "source": "Eleuther-AI",
+   "key": "tldr-555",
+   "paraphraser": "pegasus(full)",
+   "n": 8,
+   "kept": [
+    6,
+    5,
+    4
+   ],
+   "stages": [
+    "Microsoft has agreed to make it easier for customers to independently repair its devices.",
+    "Microsoft will make it easier for customers to repair its devices.",
+    "It will be easier for customers to repair Microsoft devices.",
+    "Customers will be able to repair Microsoft devices."
+   ],
+   "mpnet_vs_T0": [
+    0.873,
+    0.868,
+    0.858
+   ],
+   "score": 0.855
+  },
+  {
+   "dataset": "tldr",
+   "source": "Human",
+   "key": "tldr-555",
+   "paraphraser": "pegasus(full)",
+   "n": 8,
+   "kept": [
+    6,
+    5,
+    4
+   ],
+   "stages": [
+    "Microsoft has agreed to make it easier for customers to independently repair its devices.",
+    "Microsoft will make it easier for customers to repair its devices.",
+    "It will be easier for customers to repair Microsoft devices.",
+    "Customers will be able to repair Microsoft devices."
+   ],
+   "mpnet_vs_T0": [
+    0.873,
+    0.868,
+    0.858
+   ],
+   "score": 0.855
+  },
+  {
+   "dataset": "tldr",
+   "source": "LLAMA",
+   "key": "tldr-555",
+   "paraphraser": "pegasus(full)",
+   "n": 8,
+   "kept": [
+    6,
+    5,
+    4
+   ],
+   "stages": [
+    "Microsoft has agreed to make it easier for customers to independently repair its devices.",
+    "Microsoft will make it easier for customers to repair its devices.",
+    "It will be easier for customers to repair Microsoft devices.",
+    "Customers will be able to repair Microsoft devices."
+   ],
+   "mpnet_vs_T0": [
+    0.873,
+    0.868,
+    0.858
+   ],
+   "score": 0.855
+  },
+  {
+   "dataset": "tldr",
+   "source": "OpenAI",
+   "key": "tldr-555",
+   "paraphraser": "pegasus(full)",
+   "n": 8,
+   "kept": [
+    6,
+    5,
+    4
+   ],
+   "stages": [
+    "Microsoft has agreed to make it easier for customers to independently repair its devices.",
+    "Microsoft will make it easier for customers to repair its devices.",
+    "It will be easier for customers to repair Microsoft devices.",
+    "Customers will be able to repair Microsoft devices."
+   ],
+   "mpnet_vs_T0": [
+    0.873,
+    0.868,
+    0.858
+   ],
+   "score": 0.855
+  },
+  {
+   "dataset": "tldr",
+   "source": "PaLM",
+   "key": "tldr-555",
+   "paraphraser": "pegasus(full)",
+   "n": 8,
+   "kept": [
+    6,
+    5,
+    4
+   ],
+   "stages": [
+    "Microsoft has agreed to make it easier for customers to independently repair its devices.",
+    "Microsoft will make it easier for customers to repair its devices.",
+    "It will be easier for customers to repair Microsoft devices.",
+    "Customers will be able to repair Microsoft devices."
+   ],
+   "mpnet_vs_T0": [
+    0.873,
+    0.868,
+    0.858
+   ],
+   "score": 0.855
+  },
+  {
+   "dataset": "tldr",
+   "source": "Tsinghua",
+   "key": "tldr-555",
+   "paraphraser": "pegasus(full)",
+   "n": 8,
+   "kept": [
+    6,
+    5,
+    4
+   ],
+   "stages": [
+    "Microsoft has agreed to make it easier for customers to independently repair its devices.",
+    "Microsoft will make it easier for customers to repair its devices.",
+    "It will be easier for customers to repair Microsoft devices.",
+    "Customers will be able to repair Microsoft devices."
+   ],
+   "mpnet_vs_T0": [
+    0.873,
+    0.868,
+    0.858
+   ],
+   "score": 0.855
+  },
+  {
+   "dataset": "sci_gen",
+   "source": "LLAMA",
+   "key": "sci_gen-709",
+   "paraphraser": "palm",
+   "n": 9,
+   "kept": [
+    7,
+    6,
+    5
+   ],
+   "stages": [
+    "Quantum Clustering is a powerful method to detect clusters in data with mixed density.",
+    "Quantum Clustering is a powerful method for detecting clusters in data with mixed densities.",
+    "Quantum Clustering is a powerful method for finding clusters in data with varying densities.",
+    "Quantum Clustering is a powerful tool for finding clusters in data with varying densities."
+   ],
+   "mpnet_vs_T0": [
+    0.989,
+    0.964,
+    0.958
+   ],
+   "score": 0.85
+  },
+  {
+   "dataset": "xsum",
+   "source": "LLAMA",
+   "key": "xsum-8050",
+   "paraphraser": "chatgpt",
+   "n": 8,
+   "kept": [
+    6,
+    5,
+    4
+   ],
+   "stages": [
+    "An inquiry for \"attempted terrorist murder\" has been launched into Saturday's attack in Charleroi.",
+    "An investigation has been launched into the Saturday attack in Charleroi, which is suspected to be an \"attempted terrorist murder\".",
+    "An investigation has been initiated into the attack that occurred in Charleroi on Saturday, suspected to be an \"attempted terrorist murder\".",
+    "An investigation has been launched into the incident that took place in Charleroi on Saturday, believed to be a \"terrorist murder attempt\"."
+   ],
+   "mpnet_vs_T0": [
+    0.864,
+    0.848,
+    0.848
+   ],
+   "score": 0.845
+  },
+  {
+   "dataset": "xsum",
+   "source": "OpenAI",
+   "key": "xsum-8038",
+   "paraphraser": "palm",
+   "n": 8,
+   "kept": [
+    6,
+    5,
+    4
+   ],
+   "stages": [
+    "Clubs could buy domestic players again once they had played their final game of the season.",
+    "Clubs can purchase domestic players once they have completed their final game of the season.",
+    "Once a club has completed its final game of the season, it may acquire domestic players.",
+    "After a club has completed its last game of the season, it can acquire domestic players."
+   ],
+   "mpnet_vs_T0": [
+    0.902,
+    0.846,
+    0.855
+   ],
+   "score": 0.843
+  },
+  {
+   "dataset": "tldr",
+   "source": "Tsinghua",
+   "key": "tldr-384",
+   "paraphraser": "chatgpt",
+   "n": 10,
+   "kept": [
+    8,
+    6,
+    5
+   ],
+   "stages": [
+    "Beartype is a pure-Python PEP-compliant constant-time runtime type checker.",
+    "Beartype is a runtime type checker for Python that follows the PEP guidelines and ensures constant-time checking.",
+    "Beartype is a Python runtime type checker that adheres to PEP guidelines and guarantees efficient checking.",
+    "Beartype is a Python type checker that follows PEP guidelines and ensures efficient checking."
+   ],
+   "mpnet_vs_T0": [
+    0.972,
+    0.964,
+    0.938
+   ],
+   "score": 0.836
+  },
+  {
+   "dataset": "tldr",
+   "source": "BigScience",
+   "key": "tldr-510",
+   "paraphraser": "palm",
+   "n": 7,
+   "kept": [
+    5,
+    4,
+    3
+   ],
+   "stages": [
+    "iRobot has announced today it's first autonomous lawnmower robot.",
+    "iRobot announced today their first autonomous lawnmower, the iRobot Mower.",
+    "iRobot announced the release of its first autonomous lawnmower, the iRobot Mower.",
+    "iRobot has released its first autonomous lawnmower, the iRobot Mower."
+   ],
+   "mpnet_vs_T0": [
+    0.959,
+    0.952,
+    0.959
+   ],
+   "score": 0.8286
+  },
+  {
+   "dataset": "tldr",
+   "source": "BigScience",
+   "key": "tldr-2873",
+   "paraphraser": "chatgpt",
+   "n": 9,
+   "kept": [
+    7,
+    6,
+    5
+   ],
+   "stages": [
+    "Amazon has revealed two new robots at the re:MARS conference that are designed to move products around its warehouses.",
+    "During the re:MARS conference, Amazon unveiled two new robots to aid in the movement of products within their warehouses.",
+    "Amazon introduced two new robots at the re:MARS conference to help with product movement in their warehouses.",
+    "At the re:MARS conference, Amazon unveiled two new robots to aid in warehouse operations."
+   ],
+   "mpnet_vs_T0": [
+    0.937,
+    0.975,
+    0.936
+   ],
+   "score": 0.828
+  },
+  {
+   "dataset": "sci_gen",
+   "source": "LLAMA",
+   "key": "sci_gen-580",
+   "paraphraser": "dipper",
+   "n": 8,
+   "kept": [
+    7,
+    5,
+    4
+   ],
+   "stages": [
+    "In this paper a class of discrete optimization problems with uncertain costs is discussed.",
+    "In this paper we consider a class of discrete optimization problems with uncertain costs.",
+    "In this paper, a new form of a problem in discrete optimization is formulated which involves uncertain costs.",
+    "In this paper a new form of discrete problem, involving uncertain costs, is formulated."
+   ],
+   "mpnet_vs_T0": [
+    0.99,
+    0.972,
+    0.903
+   ],
+   "score": 0.825
+  }
+ ]
+}

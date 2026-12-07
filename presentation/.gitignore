@@ -1,0 +1,13 @@
+node_modules
+.DS_Store
+dist
+*.local
+.vite-inspect
+.remote-assets
+components.d.ts
+render-check
+render-reverse
+
+# The root .gitignore ignores every data/ folder (research caches). The deck's data/ holds small generated JSON that
+# is committed so the deck builds without Python (see README), so re-include it here.
+!data/
