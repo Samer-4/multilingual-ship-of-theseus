@@ -1,7 +1,7 @@
-// The ILLUSTRATIVE point cloud of slides 11-12: 60 synthetic "documents" described by three readable features.
+// The ILLUSTRATIVE point cloud of slides 13-14: 60 synthetic "documents" described by three readable features.
 // Seeded, so it is identical on every run. Nothing here is research data: the values are drawn from a correlated
 // normal distribution chosen to make the geometry easy to see (one long axis, one medium, one thin).
-// The PCA on slide 12 is computed exactly from these points (utils/geom3d.ts), not from the generating parameters.
+// The PCA on slide 14 is computed exactly from these points (utils/geom3d.ts), not from the generating parameters.
 import { gauss, rng } from '../utils/chart'
 import type { V3 } from '../utils/geom3d'
 
@@ -41,7 +41,7 @@ export const rawScene = (v: V3): V3 => v.map((x, i) => x / FEATURES[i].max - 0.5
 /** Where the raw axes start (feature value 0) in scene coordinates. */
 export const RAW_ORIGIN: V3 = [-0.5, -0.5, -0.5]
 
-/** Camera at the end of slide 11 = start of slide 12, so the two slides join seamlessly. */
+/** Camera at the end of slide 13 = start of slide 14, so the two slides join seamlessly. */
 export const CAM_HANDOFF = { yaw: -0.98, pitch: 0.4 }
-/** Shared placement of the 3-D plot on slides 11 and 12 (SVG units of the 1280 x 544 stage). */
+/** Shared placement of the 3-D plot on slides 13 and 14 (SVG units of the 1280 x 544 stage). */
 export const PLOT3D = { cx: 860, cy: 284, scale: 316 }

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Slide 14: RQ3 results on the MATCHED XSUM cohort (178 documents, 31 articles; 2,136 paraphrase texts), not the full
+// Slide 16: RQ3 results on the MATCHED XSUM cohort (178 documents, 31 articles; 2,136 paraphrase texts), not the full
 // corpus. Paraphraser identification macro-F1 by round for each model, the length-only control, the cross-round
 // matrix and per-class F1. All values from results.json (Sam/results/rq3_fingerprint/*.csv).
 import { computed, ref } from 'vue'

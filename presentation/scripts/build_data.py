@@ -114,7 +114,22 @@ def rq1():
     share = {PARAPHRASERS.get(r["variant"], r["variant"]): {"chrf": num(r["round-1 share of T3 loss (chrf)"], 3),
                                                             "bertscore": num(r["round-1 share of T3 loss (bertscore_f1_rescaled)"], 3)}
              for r in read(SAM / "sot_analysis/convergence_round1_share.csv")}
+    # word edit rate and identical-output share per step (two-row header: metric, step)
+    rows = list(csv.reader((SAM / "sot_analysis/convergence_steps.csv").open(newline="", encoding="utf-8")))
+    sources.append({"path": "Sam/results/sot_analysis/convergence_steps.csv",
+                    "sha256": hashlib.sha256((SAM / "sot_analysis/convergence_steps.csv").read_bytes()).hexdigest()[:16],
+                    "rows": len(rows) - 3})
+    metric_row, step_row = rows[0], rows[1]
+    steps = {}
+    for r in rows[3:]:
+        v = PARAPHRASERS.get(r[0], r[0])
+        for j in range(1, len(r)):
+            steps.setdefault(v, {}).setdefault(metric_row[j], {})[step_row[j]] = num(r[j], 3)
+    warn = {PARAPHRASERS.get(r["variant"], r["variant"]): num(r["any_content_warning"], 3)
+            for r in read(SAM / "sot_analysis/information_curves.csv") if r["round"] == "3"}
     return {
+        "steps": steps,
+        "content_warning_T3": warn,
         "curves": curves,
         "n_originals": n_orig.pop(),
         "style_components_T3": comp_t3,

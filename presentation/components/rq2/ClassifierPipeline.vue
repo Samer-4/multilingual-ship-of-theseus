@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Slide 9: the RQ2 protocol and its score (docs/protocol_rq2.md). Articles are the unit of splitting: a held-out
+// Slide 9: the RQ2 features, protocol and score (docs/protocol_rq2.md). Articles are the unit of splitting: a held-out
 // article takes ALL its texts (every source, paraphraser and round) to the test side. The classifier is trained on
 // T0 originals only, then predicts held-out T0 and each paraphraser's T1-T3. The 15 articles are schematic; the
 // 7x7 matrix is the ACTUAL full-corpus T0 confusion (char n-grams, shared opening removed, 7 datasets and 5 repeats
@@ -97,7 +97,8 @@ useStepTimeline(root, (tl) => {
     </svg>
     <div class="caps">
       <div class="cap c1"><b>Split by article:</b> all texts of an article stay on one side.</div>
-      <div class="cap c2"><b class="gold">Train on originals only:</b> the classifier never sees a rewrite.</div>
+      <div class="cap c2"><b class="gold">Train on originals only:</b> the classifier never sees a rewrite.
+        <div class="sub">logistic regression on character n-grams (2–5-letter pieces, TF-IDF) · also word n-grams, 187 style rates and a length-only control</div></div>
       <div class="cap c3"><b>Test on unseen articles:</b> their originals and every paraphrase round.
         <div class="sub">5 folds × 5 repeats · a separate classifier for each dataset</div></div>
     </div>

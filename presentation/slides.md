@@ -127,70 +127,71 @@ Backup: 11 comparison measures (z-scored cosines, Jensen–Shannon, L1, Burrows'
 -->
 
 ---
-clicks: 2
-section: RQ1
-kicker: RQ1 · One scale for every metric
-heading: Normalize to "identical" and "unrelated"
-badge: actual
-source: 'Floors: Sam/results/sot_analysis/floors_by_dataset.csv (XSum) · formula: pilot.metrics.retained, docs/metric_standard.md'
----
-
-<NormalizationScale />
-
-<!--
-⏱ 0:15 · cumulative 2:15
-
-Raw metrics live on different scales. [click] We anchor each one: identical text = 1, an unrelated original from the same dataset = 0. The distance metric flips direction.
-[click] So BERTScore 0.55 becomes 0.62: 62% of the way from unrelated to identical. Every result from here on is on this scale.
-
-Backup: similarities (s − floor)/(1 − floor); distances (floor − d)/floor. Floor = per-dataset mean over 200 unrelated T0 pairs (median for word edit rate). Values below 0 are possible.
--->
-
----
 clicks: 3
 section: RQ1
 kicker: RQ1 · Results
 heading: Wording goes first; meaning lasts longest
 badge: actual
-source: 'Sam/results/sot_analysis/decay_curves.csv, style_vs_content.csv, convergence_round1_share.csv · 16,682 originals, 2,996 articles, 7 datasets · 95% article bootstrap CIs'
+source: 'Sam/results/sot_analysis/decay_curves.csv, style_vs_content.csv, convergence_round1_share.csv, floors_by_dataset.csv · 16,682 originals, 2,996 articles, 7 datasets · 95% article bootstrap CIs'
 ---
 
 <DecayCurves />
 
 <!--
-⏱ 0:30 · cumulative 2:45
+⏱ 0:30 · cumulative 2:30
 
-All seven datasets, on the retained scale.
+All seven datasets. Every metric is rescaled so that 1 means identical to the original and 0 means as different as an unrelated original from the same dataset.
 [click] Round 1 does most of the damage: 74–85% of the BERTScore loss at T3 is already there at T1.
 [click] By T3 exact wording collapses (BLEU 0.07–0.31) and style fades (0.36–0.57). Meaning lasts longest, but how much depends on the metric: BERTScore stays only just above style, while MPNet, a sentence-embedding view of meaning, keeps 0.68–0.86.
-[click] BERTScore leads style by only +0.01 (Dipper) to +0.10 (ChatGPT), though every CI excludes zero. Dipper changes the most on every metric; PaLM keeps the most wording and style. ChatGPT keeps meaning (MPNet 0.87) but rewrites in its own voice, which is our bridge to RQ2.
+[click] BERTScore leads style by only +0.01 (Dipper) to +0.10 (ChatGPT), though every CI excludes zero. Dipper changes the most on every metric; PaLM keeps the most wording and style.
 
-Backup: round-1 share of the T3 loss is 71–90% for chrF. PaLM also keeps the most BERTScore meaning (0.62); ChatGPT's MPNet lead over PaLM is narrow (0.865 vs 0.854).
+Backup: retained = (s − floor)/(1 − floor) for similarities, (floor − d)/floor for distances; floor = per-dataset mean over 200 unrelated T0 pairs (median for word edit rate). Round-1 share of the T3 loss is 71–90% for chrF. PaLM also keeps the most BERTScore meaning (0.62); ChatGPT's MPNet lead over PaLM is narrow (0.865 vs 0.854).
 -->
 
 ---
 clicks: 2
-section: RQ2
-kicker: RQ2 · Who wrote the original?
-heading: From text to features
-badge: illustrative
-source: 'Representations as in pilot.attribution.make_model · 187-feature count from the real column list'
+section: RQ1
+kicker: RQ1 · Results
+heading: Punctuation goes first; names and numbers thin out
+badge: actual
+source: 'Sam/results/sot_analysis/style_blocks_T3.csv, decay_curves.csv (entity, number recall, sentence coverage), information_curves.csv · 16,682 originals, 7 datasets'
 ---
 
-<FeatureMatrixBuild />
+<WhatGetsLost />
 
 <!--
-⏱ 0:20 · cumulative 3:05
+⏱ 0:25 · cumulative 2:55
 
-RQ2: can a classifier trained on originals still name the original source, Human or one of six LLMs, after paraphrasing?
-[click] Our headline features are character n-grams: small pieces of words, 2 to 5 characters, which pick up spelling, morphology and punctuation habits. Each is weighted by how distinctive it is (TF-IDF).
-[click] Four representations, each with its own logistic regression: character n-grams, word n-grams, 187 style rates from spaCy, and a length-only control.
+Which parts of a text go first?
+[click] Style, family by family. Punctuation is the most fragile family for every paraphraser: only 0.18 (Dipper) to 0.39 (PaLM) of the original punctuation habits survive. Syntax and character n-grams hold best.
+[click] Facts. ChatGPT keeps the most: 81% of named entities and 65% of numbers. Dipper keeps 38% of names and 14% of numbers. Pegasus covers the most original sentences but drops the names inside them. 75–97% of T3 rewrites trigger at least one content warning; these are heuristic flags, not confirmed errors.
+
+Backup: a paraphrased name counts as a loss (e.g. "the US" for "the United States"). By source, texts written by Eleuther-AI lose the most style (Dipper keeps 0.08); OpenAI and LLaMA texts keep the most.
+-->
+
+---
+clicks: 2
+section: RQ1
+kicker: RQ1 · Results
+heading: How hard you paraphrase matters
+badge: actual
+source: 'Sam/results/sot_analysis/decay_curves.csv (intensity settings), convergence_steps.csv · 16,682 originals, 7 datasets'
+---
+
+<IntensityMatters />
+
+<!--
+⏱ 0:25 · cumulative 3:20
+
+The corpus also has lighter and heavier settings of Pegasus and Dipper.
+[click] A light Pegasus paraphrase keeps 0.64 of the wording and 0.80 of the style. Dipper's strongest setting ends below zero on every metric: after three rounds it is no closer to the original than an unrelated text.
+[click] And the paraphrasers settle differently. ChatGPT, PaLM and Pegasus change less every round (PaLM 53% → 19% of words), and about 2.5% of PaLM and Pegasus T3 outputs are identical to their input. Dipper keeps rewriting 83–88% of the words every round. ChatGPT keeps meaning but rewrites in its own voice, which is our bridge to RQ2.
 -->
 
 ---
 clicks: 4
 section: RQ2
-kicker: RQ2 · Protocol and score
+kicker: RQ2 · Who wrote the original?
 heading: Train on originals, test on unseen articles
 badge: mixed
 source: 'docs/protocol_rq2.md · port of Samer Ahmed''s protocol (pilot.attribution) · matrix: Sam/results/rq2_attribution/full_confusion.csv (char n-grams, T0, shared opening removed, 7 datasets × 5 repeats pooled)'
@@ -199,38 +200,79 @@ source: 'docs/protocol_rq2.md · port of Samer Ahmed''s protocol (pilot.attribut
 <ClassifierPipeline />
 
 <!--
-⏱ 0:35 · cumulative 3:40
+⏱ 0:35 · cumulative 3:55
 
-Each column is an article: T0 holds its seven source versions, T1–T3 the four paraphrasers' rewrites.
+RQ2: can a classifier trained on originals still name the original source, Human or one of six LLMs, after paraphrasing? Each column is an article: T0 holds its seven source versions, T1–T3 the four paraphrasers' rewrites.
 [click] We split by article, so the classifier never meets a rewrite of something it trained on.
-[click] It trains on the originals only. It never sees a paraphrase.
+[click] It trains on the originals only, here a logistic regression on character n-grams: small 2–5-letter pieces that pick up spelling and punctuation habits. It never sees a paraphrase.
 [click] Then it predicts the source of the held-out originals and of every paraphrase round. Five folds, five repeats, a separate classifier for each dataset.
 [click] On the originals it gets the diagonal right far more often than chance: macro-F1 0.70 against 0.14. Macro-F1 averages the F1 of the seven sources, so every source counts equally. LLaMA, Tsinghua and Human are confused with each other most.
 
-Backup: logistic regression, C = 10 for TF-IDF and 1 for stylometric, balanced class weights, never tuned; seed 6120. 16,682 originals × 5 repeats = 83,410 predictions in the matrix.
+Backup: also word 1–2-grams, 187 spaCy style rates and a 4-feature length-only control, each with its own logistic regression; C = 10 for TF-IDF and 1 for stylometric, balanced class weights, never tuned; seed 6120. 16,682 originals × 5 repeats = 83,410 predictions in the matrix.
+-->
+
+---
+clicks: 2
+section: RQ2
+kicker: RQ2 · Results
+heading: Paraphrasing weakens the source signal
+badge: actual
+source: 'Sam/results/rq2_attribution/full_scores.csv, full_retained_by_dataset.csv · 7 datasets pooled · char 2–5-grams · shared opening removed · 95% article bootstrap CIs'
+---
+
+<AttributionCurves />
+
+<!--
+⏱ 0:30 · cumulative 4:25
+
+All seven datasets, 16,682 originals. Every LLM text starts with the first ~30 words of the human article, so we remove that shared opening from every text. Originals are identified at macro-F1 0.70.
+[click] After paraphrasing: Pegasus 0.46, PaLM 0.37, Dipper 0.30, ChatGPT 0.26 at T3. Round 1 does most of it, but the decline continues to T3 for every paraphraser.
+[click] As a share of the originals' lead over chance: Pegasus keeps 56% of the source signal, PaLM 41%, Dipper 28%, ChatGPT 21%. Pegasus keeps the most in every dataset; ChatGPT the least in six of seven (only 8% in eli5).
+
+Backup: removing the shared opening leaves T0 scores the same or higher, so the opening carries content, not the source signal. The word n-gram and style-feature classifiers give the same ranking.
+-->
+
+---
+clicks: 3
+section: RQ2
+kicker: RQ2 · Results
+heading: What survives is mostly length
+badge: actual
+source: 'Sam/results/rq2_attribution/full_scores.csv (opening_removed: tfidf_char, length_only; truncated_50: tfidf_char) · 7 datasets pooled'
+---
+
+<MostlyLength />
+
+<!--
+⏱ 0:25 · cumulative 4:50
+
+How much of what survives is real writing style, and how much is just how long the text is?
+[click] The character n-gram classifier on the full texts, as on the previous slide.
+[click] A classifier that sees only length (dashed) gets most of the way. For Dipper, the text adds nothing at T3: gain 0.00.
+[click] Cut every text to its first 50 words, so length can't help: ChatGPT, PaLM and Dipper fall to 0.16–0.22, near chance 0.14. Only Pegasus keeps a clear signal (0.34).
+
+Backup: truncation doesn't remove length completely (some texts are shorter than 50 words, sentence statistics remain), so cut originals still reach 0.50 and length-only gets 0.30 on them. The style-feature classifier on Dipper is worse than length alone at every round (−0.09 to −0.10).
 -->
 
 ---
 clicks: 4
 section: RQ2
 kicker: RQ2 · Results
-heading: Paraphrasing weakens the source signal
+heading: ChatGPT relabels its input as its own family
 badge: actual
-source: 'Sam/results/rq2_attribution/full_scores.csv, full_rewriter_takeover.csv · 7 datasets pooled · char 2–5-grams · shared opening removed · 95% article bootstrap CIs'
+source: 'Sam/results/rq2_attribution/full_rewriter_takeover.csv · T3 · char n-grams · shared opening removed'
 ---
 
-<AttributionCurves />
+<ChatGPTRelabels />
 
 <!--
-⏱ 0:40 · cumulative 4:20
+⏱ 0:30 · cumulative 5:20
 
-All seven datasets, 16,682 originals. Every LLM text starts with the first ~30 words of the human article, so we remove that shared opening from every text. Originals are identified at macro-F1 0.70.
-[click] After paraphrasing: Pegasus 0.46, PaLM 0.37, Dipper 0.30, ChatGPT 0.26 at T3. Round 1 does most of it, but the decline continues to T3 for every paraphraser.
-[click] Dotted lines: a classifier that only sees length. For Dipper, the text model is no better than length alone at T3: what survives is mostly length.
-[click] And ChatGPT does something different. 55% of its rewrites of non-OpenAI texts are attributed to OpenAI, against 4% of the originals, in every dataset (33–74%). The classifier is not just losing the source.
+The classifier isn't only losing the source. Look at where ChatGPT's rewrites go.
+[click] Among texts whose true source is not OpenAI, the originals are attributed to OpenAI 1–10% of the time (4% overall).
+[click] After three ChatGPT rewrites: 55%, and in every dataset, from 33% (yelp) to 74% (eli5). ChatGPT's low attribution score is largely a systematic relabelling toward its own family.
+[click] Is this general? PaLM is also a source class. PaLM rewrites are attributed to PaLM 16% of the time, against 5% for originals, but Dipper's rewrites even more often (19%). So there is no PaLM-specific takeover.
 [click] So: what if the original identity is not simply disappearing, but being replaced?
-
-Backup: PaLM T3 rewrites are also attributed to OpenAI more often (18%); Dipper and Pegasus stay near the originals' rate (6%).
 -->
 ---
 clicks: 5
@@ -244,7 +286,7 @@ source: 'Steps 0–4: 60 synthetic documents, 3 features (data/illustrative_clou
 <FeatureSpace3D />
 
 <!--
-⏱ 0:20 · cumulative 4:40
+⏱ 0:20 · cumulative 5:40
 
 RQ3 flips the question: given a rewrite, which paraphraser produced it? To answer it we describe each text by numbers.
 [click] One feature, average sentence length: the document is a position on a line.
@@ -260,13 +302,13 @@ section: RQ3
 kicker: RQ3 · A lens, not the classifier
 heading: How PCA flattens a cloud
 badge: illustrative
-source: 'The 60 synthetic documents of slide 11 · standardisation, correlation matrix, eigenvectors, variances and projections computed exactly in the component (utils/geom3d.ts)'
+source: 'The 60 synthetic documents of slide 13 · standardisation, correlation matrix, eigenvectors, variances and projections computed exactly in the component (utils/geom3d.ts)'
 ---
 
 <Pca3D />
 
 <!--
-⏱ 0:35 · cumulative 5:15
+⏱ 0:35 · cumulative 6:15
 
 Same 60 synthetic documents as before.
 [click] First, centre the cloud on its mean and put every feature in standard-deviation units, so no feature dominates because of its unit.
@@ -289,7 +331,7 @@ source: 'PCA scores from presentation/data/pca_rq3.json (scripts/compute_pca.py)
 <PcaFingerprints />
 
 <!--
-⏱ 0:30 · cumulative 5:45
+⏱ 0:30 · cumulative 6:45
 
 Now the real data: 2,136 rewrites from the matched XSum cohort, 187 features each, PCA fitted once on all of them, without labels. The first two components hold under 10% of the variance.
 [click] Colour each rewrite by its paraphraser, after the fit. They overlap heavily: in an ordinary PCA you can't see the fingerprints.
@@ -312,7 +354,7 @@ source: 'Sam/results/rq3_fingerprint/scores_main.csv, scores_cross_round.csv, pe
 <FingerprintResults />
 
 <!--
-⏱ 0:35 · cumulative 6:20
+⏱ 0:35 · cumulative 7:20
 
 Note the scope: this is the matched XSum cohort, 178 documents, not the full corpus of RQ1 and RQ2. Chance is 0.25.
 [click] Every model identifies the paraphraser well above chance, and every model improves round by round: stylometric 0.67 → 0.70 → 0.73. Adjacent-round CIs overlap: 31 articles.
@@ -333,7 +375,7 @@ source: 'Design only: presentation/data/manual/multilingual_extension.json · no
 <CrossLingualFlow />
 
 <!--
-⏱ 0:30 · cumulative 6:50
+⏱ 0:30 · cumulative 7:50
 
 Everything so far stayed in English. The next step we propose:
 [click] Take English documents with known authorship, Human or AI.
@@ -354,7 +396,7 @@ source: 'Design only · results slots read from data/manual/multilingual_extensi
 <CrossLingualDesign />
 
 <!--
-⏱ 0:30 · cumulative 7:20
+⏱ 0:30 · cumulative 8:20
 
 [click] Condition 1, the reference: train and test in English.
 [click] Condition 2, zero-shot: train in English, test on translations. Does the authorship signal survive translation without retraining?
@@ -366,13 +408,13 @@ source: 'Design only · results slots read from data/manual/multilingual_extensi
 clicks: 4
 section: Conclusion
 bare: true
-source: 'Summary of slides 7, 10 and 14 · the qualified numbers are in the speaker notes'
+source: 'Summary of slides 6, 10 and 16 · the qualified numbers are in the speaker notes'
 ---
 
 <ShipScene mode="finale" />
 
 <!--
-⏱ 1:00 · cumulative 8:20 (+1:40 buffer = 10:00)
+⏱ 1:00 · cumulative 9:20 (+0:40 buffer = 10:00)
 
 Back to the ship. Every plank has been replaced.
 [click] Meaning survives. After three paraphrases, sentence-embedding similarity (MPNet) still keeps 0.68–0.86 of the way from an unrelated text to the original, while exact wording (BLEU) keeps 0.07–0.31. BERTScore sits only slightly above style (+0.01 to +0.10), so "meaning" here means the overall content, not the exact phrasing.

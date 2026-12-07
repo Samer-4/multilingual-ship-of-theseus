@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Slide 7: RQ1 results. Actual retained-scale curves T0 -> T3 (all 7 datasets, 16,682 originals, 95% article
+// Slide 6: RQ1 results. Actual retained-scale curves T0 -> T3 (all 7 datasets, 16,682 originals, 95% article
 // bootstrap CIs) for wording, style and two meaning metrics, drawn round by round, each panel captioned with its
 // T3 range. All numbers come from results.json.
 import { computed, ref } from 'vue'
@@ -122,6 +122,6 @@ useStepTimeline(root, (tl) => {
       <text text-anchor="middle" font-size="21" class="t-ink t-serif">Wording goes first; meaning lasts longest, but how long depends on the metric</text>
       <text y="26" text-anchor="middle" font-size="14" fill="#aab5c7">BERTScore leads style by only {{ gapRange }} · Dipper changes the most · PaLM keeps the most wording and style</text>
     </g></g>
-    <text x="96" y="530" font-size="12" fill="#6f7d94">1 = identical to T0, 0 = unrelated text · bands: 95% article-bootstrap CIs (narrow: 16,682 originals)</text>
+    <text x="96" y="530" font-size="13" fill="#aab5c7">Every metric is rescaled: <tspan fill="#efe6d2">1 = identical to T0</tspan>, 0 = as different as an unrelated original · bands: 95% CIs</text>
   </svg>
 </template>

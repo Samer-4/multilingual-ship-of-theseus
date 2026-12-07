@@ -1,4 +1,4 @@
-"""PCA of paraphraser stylometric features for the RQ3 slides (slide 11 feature matrix, slide 13 fingerprints).
+"""PCA of paraphraser stylometric features for the RQ3 slides (slide 13 feature matrix, slide 15 fingerprints).
 
 Reads (never writes) the research inputs:
   * the Ship of Theseus corpus (../Ship_of_theseus_paraphrased_copus next to the repo, or --sot)
@@ -133,7 +133,7 @@ if __name__ == "__main__":
                "rewriter": "original" if r.variant == "original" else r.variant, "stage": r.stage}
               for i, r in pool.iterrows()]
 
-    # Slide 11: a small, real slice of the standardised feature matrix (4 documents x 4 paraphrasers at T3).
+    # Slide 13: a small, real slice of the standardised feature matrix (4 documents x 4 paraphrasers at T3).
     rng = np.random.default_rng(6120)
     sample_docs = sorted(rng.choice(len(cohort), size=4, replace=False).tolist())
     rows = []

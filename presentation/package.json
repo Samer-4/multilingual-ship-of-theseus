@@ -11,7 +11,7 @@
     "data:examples": "PYTHONPATH=../Sam/src ${PYTHON:-python3} scripts/build_examples.py",
     "data:chain": "PYTHONPATH=../Sam/src ${PYTHON:-python3} scripts/find_chain_example.py",
     "check": "node scripts/check_render.mjs",
-    "check:reverse": "node scripts/check_reverse.mjs --slides 2,4,5,6,7,8,9,10,11,12,13,17"
+    "check:reverse": "node scripts/check_reverse.mjs --slides 2,4,5,6,7,8,9,10,11,12,13,14,15,19"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.0",

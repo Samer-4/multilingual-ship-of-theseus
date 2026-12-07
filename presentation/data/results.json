@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "generated": "2026-12-07T23:28:59+00:00",
+  "generated": "2026-12-07T23:38:48+00:00",
   "generator": "presentation/scripts/build_data.py",
   "sources": [
    {
@@ -32,6 +32,16 @@
     "path": "Sam/results/sot_analysis/convergence_round1_share.csv",
     "sha256": "ef79278bc97ac1c7",
     "rows": 4
+   },
+   {
+    "path": "Sam/results/sot_analysis/convergence_steps.csv",
+    "sha256": "3283477ae1df1428",
+    "rows": 4
+   },
+   {
+    "path": "Sam/results/sot_analysis/information_curves.csv",
+    "sha256": "a8f1813127bee703",
+    "rows": 12
    },
    {
     "path": "Sam/results/rq2_attribution/full_scores.csv",
@@ -84,7 +94,7 @@
    {
     "section": "rq3",
     "reason": "KeyError: 'family'",
-    "kept_from": "2026-12-07T22:56:50+00:00"
+    "kept_from": "2026-12-07T23:28:59+00:00"
    }
   ],
   "checks": [
@@ -322,6 +332,62 @@
   }
  },
  "rq1": {
+  "steps": {
+   "chatgpt": {
+    "word_edit_rate": {
+     "T0→T1": 0.707,
+     "T1→T2": 0.413,
+     "T2→T3": 0.364
+    },
+    "exact_equal": {
+     "T0→T1": 0.0,
+     "T1→T2": 0.0,
+     "T2→T3": 0.0
+    }
+   },
+   "dipper": {
+    "word_edit_rate": {
+     "T0→T1": 0.878,
+     "T1→T2": 0.86,
+     "T2→T3": 0.834
+    },
+    "exact_equal": {
+     "T0→T1": 0.0,
+     "T1→T2": 0.0,
+     "T2→T3": 0.0
+    }
+   },
+   "palm": {
+    "word_edit_rate": {
+     "T0→T1": 0.533,
+     "T1→T2": 0.261,
+     "T2→T3": 0.191
+    },
+    "exact_equal": {
+     "T0→T1": 0.0,
+     "T1→T2": 0.006,
+     "T2→T3": 0.024
+    }
+   },
+   "pegasus": {
+    "word_edit_rate": {
+     "T0→T1": 0.528,
+     "T1→T2": 0.392,
+     "T2→T3": 0.329
+    },
+    "exact_equal": {
+     "T0→T1": 0.0,
+     "T1→T2": 0.009,
+     "T2→T3": 0.025
+    }
+   }
+  },
+  "content_warning_T3": {
+   "chatgpt": 0.77,
+   "dipper": 0.97,
+   "palm": 0.754,
+   "pegasus": 0.867
+  },
   "curves": {
    "bleu": {
     "chatgpt": [
