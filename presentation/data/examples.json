@@ -1,0 +1,839 @@
+{
+ "_generated": "2026-12-05T16:16:20+00:00",
+ "_generator": "presentation/scripts/build_examples.py",
+ "chain": {
+  "dataset": "sci_gen",
+  "source": "BigScience",
+  "key": "sci_gen-694",
+  "paraphraser": "chatgpt",
+  "ref_content": [
+   "additive",
+   "decade",
+   "development",
+   "engineering",
+   "greatly",
+   "improves",
+   "manufacturing",
+   "tissue"
+  ],
+  "word_pattern": "[A-Za-z]+(?:'[a-z]+)?",
+  "stop_words": "sklearn ENGLISH_STOP_WORDS",
+  "stages": [
+   {
+    "stage": "T0",
+    "text": "Development of additive manufacturing in last decade greatly improves tissue engineering.",
+    "tokens": [
+     {
+      "w": "Development",
+      "cls": "kept"
+     },
+     {
+      "w": "of",
+      "cls": "fn"
+     },
+     {
+      "w": "additive",
+      "cls": "kept"
+     },
+     {
+      "w": "manufacturing",
+      "cls": "kept"
+     },
+     {
+      "w": "in",
+      "cls": "fn"
+     },
+     {
+      "w": "last",
+      "cls": "fn"
+     },
+     {
+      "w": "decade",
+      "cls": "kept"
+     },
+     {
+      "w": "greatly",
+      "cls": "kept"
+     },
+     {
+      "w": "improves",
+      "cls": "kept"
+     },
+     {
+      "w": "tissue",
+      "cls": "kept"
+     },
+     {
+      "w": "engineering.",
+      "cls": "kept"
+     }
+    ],
+    "kept": [
+     "additive",
+     "decade",
+     "development",
+     "engineering",
+     "greatly",
+     "improves",
+     "manufacturing",
+     "tissue"
+    ],
+    "lost": [],
+    "word_retention": 1.0
+   },
+   {
+    "stage": "T1",
+    "text": "Additive manufacturing has greatly improved tissue engineering in the last decade.",
+    "tokens": [
+     {
+      "w": "Additive",
+      "cls": "kept"
+     },
+     {
+      "w": "manufacturing",
+      "cls": "kept"
+     },
+     {
+      "w": "has",
+      "cls": "fn"
+     },
+     {
+      "w": "greatly",
+      "cls": "kept"
+     },
+     {
+      "w": "improved",
+      "cls": "new"
+     },
+     {
+      "w": "tissue",
+      "cls": "kept"
+     },
+     {
+      "w": "engineering",
+      "cls": "kept"
+     },
+     {
+      "w": "in",
+      "cls": "fn"
+     },
+     {
+      "w": "the",
+      "cls": "fn"
+     },
+     {
+      "w": "last",
+      "cls": "fn"
+     },
+     {
+      "w": "decade.",
+      "cls": "kept"
+     }
+    ],
+    "kept": [
+     "additive",
+     "decade",
+     "engineering",
+     "greatly",
+     "manufacturing",
+     "tissue"
+    ],
+    "lost": [
+     "development",
+     "improves"
+    ],
+    "word_retention": 0.75
+   },
+   {
+    "stage": "T2",
+    "text": "Over the past decade, additive manufacturing has made significant advancements in tissue engineering.",
+    "tokens": [
+     {
+      "w": "Over",
+      "cls": "fn"
+     },
+     {
+      "w": "the",
+      "cls": "fn"
+     },
+     {
+      "w": "past",
+      "cls": "new"
+     },
+     {
+      "w": "decade,",
+      "cls": "kept"
+     },
+     {
+      "w": "additive",
+      "cls": "kept"
+     },
+     {
+      "w": "manufacturing",
+      "cls": "kept"
+     },
+     {
+      "w": "has",
+      "cls": "fn"
+     },
+     {
+      "w": "made",
+      "cls": "fn"
+     },
+     {
+      "w": "significant",
+      "cls": "new"
+     },
+     {
+      "w": "advancements",
+      "cls": "new"
+     },
+     {
+      "w": "in",
+      "cls": "fn"
+     },
+     {
+      "w": "tissue",
+      "cls": "kept"
+     },
+     {
+      "w": "engineering.",
+      "cls": "kept"
+     }
+    ],
+    "kept": [
+     "additive",
+     "decade",
+     "engineering",
+     "manufacturing",
+     "tissue"
+    ],
+    "lost": [
+     "development",
+     "greatly",
+     "improves"
+    ],
+    "word_retention": 0.625
+   },
+   {
+    "stage": "T3",
+    "text": "Additive manufacturing has made significant advancements in tissue engineering in the past ten years.",
+    "tokens": [
+     {
+      "w": "Additive",
+      "cls": "kept"
+     },
+     {
+      "w": "manufacturing",
+      "cls": "kept"
+     },
+     {
+      "w": "has",
+      "cls": "fn"
+     },
+     {
+      "w": "made",
+      "cls": "fn"
+     },
+     {
+      "w": "significant",
+      "cls": "new"
+     },
+     {
+      "w": "advancements",
+      "cls": "new"
+     },
+     {
+      "w": "in",
+      "cls": "fn"
+     },
+     {
+      "w": "tissue",
+      "cls": "kept"
+     },
+     {
+      "w": "engineering",
+      "cls": "kept"
+     },
+     {
+      "w": "in",
+      "cls": "fn"
+     },
+     {
+      "w": "the",
+      "cls": "fn"
+     },
+     {
+      "w": "past",
+      "cls": "new"
+     },
+     {
+      "w": "ten",
+      "cls": "fn"
+     },
+     {
+      "w": "years.",
+      "cls": "new"
+     }
+    ],
+    "kept": [
+     "additive",
+     "engineering",
+     "manufacturing",
+     "tissue"
+    ],
+    "lost": [
+     "decade",
+     "development",
+     "greatly",
+     "improves"
+    ],
+    "word_retention": 0.5
+   }
+  ],
+  "retention_check": "word_retention recomputed with pilot.metrics.lexical_scores (exact match)",
+  "selected_by": "scripts/find_chain_example.py -> data/chain_candidates.json",
+  "note": "First sentence of each version; the full texts are longer."
+ },
+ "bleu": {
+  "reference": "the old ship sailed across the dark sea",
+  "candidate": "the old ship sailed over the sea",
+  "sacrebleu": {
+   "none": {
+    "score": 0.39442,
+    "precisions": [
+     0.85714,
+     0.5,
+     0.4,
+     0.25
+    ],
+    "bp": 0.86688,
+    "sys_len": 7,
+    "ref_len": 8
+   },
+   "exp": {
+    "score": 0.39442,
+    "precisions": [
+     0.85714,
+     0.5,
+     0.4,
+     0.25
+    ],
+    "bp": 0.86688,
+    "sys_len": 7,
+    "ref_len": 8
+   }
+  },
+  "sacrebleu_version": "2.5.1"
+ },
+ "bertscore": {
+  "model": "roberta-large, layer 17, no idf",
+  "bert_score_version": "0.3.12",
+  "reference": "The old ship crossed the stormy sea.",
+  "candidate": "An ancient vessel sailed across rough waters.",
+  "ref_tokens": [
+   "The",
+   "old",
+   "ship",
+   "crossed",
+   "the",
+   "storm",
+   "y",
+   "sea",
+   "."
+  ],
+  "cand_tokens": [
+   "An",
+   "ancient",
+   "vessel",
+   "sailed",
+   "across",
+   "rough",
+   "waters",
+   "."
+  ],
+  "sim": [
+   [
+    0.9616,
+    0.8763,
+    0.8686,
+    0.8598,
+    0.8843,
+    0.8124,
+    0.8646,
+    0.8041,
+    0.7631
+   ],
+   [
+    0.8367,
+    0.9034,
+    0.8462,
+    0.8012,
+    0.8238,
+    0.8011,
+    0.84,
+    0.7887,
+    0.6409
+   ],
+   [
+    0.8606,
+    0.8643,
+    0.9531,
+    0.8482,
+    0.8513,
+    0.8143,
+    0.8342,
+    0.8514,
+    0.6766
+   ],
+   [
+    0.8735,
+    0.8427,
+    0.9055,
+    0.901,
+    0.8411,
+    0.8255,
+    0.8433,
+    0.8474,
+    0.6691
+   ],
+   [
+    0.838,
+    0.8177,
+    0.8425,
+    0.9352,
+    0.8158,
+    0.8064,
+    0.8397,
+    0.8268,
+    0.6296
+   ],
+   [
+    0.8225,
+    0.8475,
+    0.8401,
+    0.8232,
+    0.8477,
+    0.9137,
+    0.9092,
+    0.8412,
+    0.6695
+   ],
+   [
+    0.8379,
+    0.8163,
+    0.8792,
+    0.8379,
+    0.8426,
+    0.8557,
+    0.8736,
+    0.9235,
+    0.6784
+   ],
+   [
+    0.7641,
+    0.6917,
+    0.7056,
+    0.6704,
+    0.7826,
+    0.6361,
+    0.6567,
+    0.6371,
+    1.0
+   ]
+  ],
+  "full_ref_tokens": [
+   "<s>",
+   "The",
+   "old",
+   "ship",
+   "crossed",
+   "the",
+   "storm",
+   "y",
+   "sea",
+   ".",
+   "</s>"
+  ],
+  "full_cand_tokens": [
+   "<s>",
+   "An",
+   "ancient",
+   "vessel",
+   "sailed",
+   "across",
+   "rough",
+   "waters",
+   ".",
+   "</s>"
+  ],
+  "full_sim": [
+   [
+    0.9989,
+    0.8638,
+    0.8325,
+    0.8471,
+    0.83,
+    0.9882,
+    0.814,
+    0.8343,
+    0.7954,
+    0.7724,
+    0.947
+   ],
+   [
+    0.8802,
+    0.9616,
+    0.8763,
+    0.8686,
+    0.8598,
+    0.8843,
+    0.8124,
+    0.8646,
+    0.8041,
+    0.7631,
+    0.8499
+   ],
+   [
+    0.815,
+    0.8367,
+    0.9034,
+    0.8462,
+    0.8012,
+    0.8238,
+    0.8011,
+    0.84,
+    0.7887,
+    0.6409,
+    0.7823
+   ],
+   [
+    0.8428,
+    0.8606,
+    0.8643,
+    0.9531,
+    0.8482,
+    0.8513,
+    0.8143,
+    0.8342,
+    0.8514,
+    0.6766,
+    0.8046
+   ],
+   [
+    0.8321,
+    0.8735,
+    0.8427,
+    0.9055,
+    0.901,
+    0.8411,
+    0.8255,
+    0.8433,
+    0.8474,
+    0.6691,
+    0.7968
+   ],
+   [
+    0.8072,
+    0.838,
+    0.8177,
+    0.8425,
+    0.9352,
+    0.8158,
+    0.8064,
+    0.8397,
+    0.8268,
+    0.6296,
+    0.7631
+   ],
+   [
+    0.8396,
+    0.8225,
+    0.8475,
+    0.8401,
+    0.8232,
+    0.8477,
+    0.9137,
+    0.9092,
+    0.8412,
+    0.6695,
+    0.7998
+   ],
+   [
+    0.8317,
+    0.8379,
+    0.8163,
+    0.8792,
+    0.8379,
+    0.8426,
+    0.8557,
+    0.8736,
+    0.9235,
+    0.6784,
+    0.7899
+   ],
+   [
+    0.7681,
+    0.7641,
+    0.6917,
+    0.7056,
+    0.6704,
+    0.7826,
+    0.6361,
+    0.6567,
+    0.6371,
+    1.0,
+    0.7669
+   ],
+   [
+    0.9508,
+    0.8385,
+    0.7949,
+    0.8172,
+    0.7972,
+    0.9389,
+    0.7731,
+    0.7952,
+    0.7611,
+    0.7678,
+    0.998
+   ]
+  ],
+  "P": 0.937,
+  "R": 0.9316,
+  "F1": 0.9343,
+  "library": {
+   "P": 0.937,
+   "R": 0.9431,
+   "F1": 0.94,
+   "special_token_best_matches": {
+    "precision": 0,
+    "recall": 1
+   },
+   "note": "bert_score keeps <s>/</s> as match targets (zero weight); values match bert_score.score"
+  },
+  "check_bert_score": {
+   "P": 0.937,
+   "R": 0.9431,
+   "F1": 0.94
+  },
+  "baseline": {
+   "P": 0.83150584,
+   "R": 0.8314941,
+   "F": 0.83122575
+  },
+  "rescaled": {
+   "P": 0.6261,
+   "R": 0.6623,
+   "F1": 0.6448
+  }
+ },
+ "parse": {
+  "sentence": "However, the old ship still sails the same sea.",
+  "model": "en_core_web_sm 3.8.0",
+  "function_words": [
+   "the",
+   "to",
+   "and",
+   "of",
+   "in",
+   "a",
+   "that",
+   "is",
+   "for",
+   "it",
+   "he",
+   "on",
+   "was",
+   "have",
+   "with",
+   "as",
+   "has",
+   "be",
+   "i",
+   "we",
+   "been",
+   "from",
+   "by",
+   "are",
+   "not",
+   "this",
+   "but",
+   "at",
+   "his",
+   "who",
+   "they",
+   "will",
+   "an",
+   "had",
+   "more",
+   "were",
+   "would",
+   "also",
+   "their",
+   "about",
+   "which",
+   "can",
+   "one",
+   "there",
+   "you",
+   "after",
+   "she",
+   "all",
+   "some",
+   "or",
+   "her",
+   "when",
+   "up",
+   "what",
+   "its",
+   "if",
+   "us",
+   "than",
+   "last",
+   "into",
+   "now",
+   "do",
+   "over",
+   "so",
+   "made",
+   "two",
+   "first",
+   "during",
+   "still",
+   "no",
+   "out",
+   "re",
+   "him",
+   "could",
+   "both",
+   "before",
+   "other",
+   "any",
+   "being",
+   "since",
+   "them",
+   "only",
+   "while",
+   "our",
+   "back",
+   "should",
+   "against",
+   "under",
+   "how",
+   "because",
+   "very",
+   "where",
+   "through",
+   "may",
+   "most",
+   "found",
+   "my",
+   "however",
+   "those",
+   "me"
+  ],
+  "function_words_from": "Samer's XSum list (fw_* columns of the research cache)",
+  "tokens": [
+   {
+    "i": 0,
+    "text": "However",
+    "pos": "ADV",
+    "dep": "advmod",
+    "head": 6,
+    "punct": false,
+    "ws": false
+   },
+   {
+    "i": 1,
+    "text": ",",
+    "pos": "PUNCT",
+    "dep": "punct",
+    "head": 6,
+    "punct": true,
+    "ws": true
+   },
+   {
+    "i": 2,
+    "text": "the",
+    "pos": "DET",
+    "dep": "det",
+    "head": 4,
+    "punct": false,
+    "ws": true
+   },
+   {
+    "i": 3,
+    "text": "old",
+    "pos": "ADJ",
+    "dep": "amod",
+    "head": 4,
+    "punct": false,
+    "ws": true
+   },
+   {
+    "i": 4,
+    "text": "ship",
+    "pos": "NOUN",
+    "dep": "nsubj",
+    "head": 6,
+    "punct": false,
+    "ws": true
+   },
+   {
+    "i": 5,
+    "text": "still",
+    "pos": "ADV",
+    "dep": "advmod",
+    "head": 6,
+    "punct": false,
+    "ws": true
+   },
+   {
+    "i": 6,
+    "text": "sails",
+    "pos": "VERB",
+    "dep": "ROOT",
+    "head": 6,
+    "punct": false,
+    "ws": true
+   },
+   {
+    "i": 7,
+    "text": "the",
+    "pos": "DET",
+    "dep": "det",
+    "head": 9,
+    "punct": false,
+    "ws": true
+   },
+   {
+    "i": 8,
+    "text": "same",
+    "pos": "ADJ",
+    "dep": "amod",
+    "head": 9,
+    "punct": false,
+    "ws": true
+   },
+   {
+    "i": 9,
+    "text": "sea",
+    "pos": "NOUN",
+    "dep": "dobj",
+    "head": 6,
+    "punct": false,
+    "ws": false
+   },
+   {
+    "i": 10,
+    "text": ".",
+    "pos": "PUNCT",
+    "dep": "punct",
+    "head": 6,
+    "punct": true,
+    "ws": false
+   }
+  ]
+ }
+}

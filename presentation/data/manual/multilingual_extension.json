@@ -1,0 +1,32 @@
+{
+  "_status": "PROPOSED. No forward-translation experiment has been run. Edit this file by hand; build_data.py copies it into results.json.",
+  "_how_to_add_results": "Fill conditions[*].results[<language code>] with {\"f1\": number, \"lo\": number, \"hi\": number}. Leave null for not run. Slide 18 switches each bar from 'design' to 'result' automatically.",
+  "status": "proposed",
+  "task": "Binary authorship detection: Human vs AI (the six LLM sources pooled), labels carried over from the English original",
+  "metric": "macro-F1",
+  "chance": 0.5,
+  "source_language": {"code": "en", "name": "English"},
+  "languages": [
+    {"code": "es", "name": "Spanish", "placeholder": false, "why": "the language used in the existing round-trip experiments"},
+    {"code": "fr", "name": "French", "placeholder": true},
+    {"code": "de", "name": "German", "placeholder": true},
+    {"code": "zh", "name": "Chinese", "placeholder": true},
+    {"code": "ar", "name": "Arabic", "placeholder": true}
+  ],
+  "translators": {"names": ["NLLB-200-1.3B", "MADLAD-400-3B", "Qwen3-4B"], "placeholder": true,
+                  "why": "the translators already used for round trips; the forward extension stops after the first translation"},
+  "conditions": [
+    {"id": "en_en", "train": "English", "test": "English", "label": "English-trained → English", "role": "in-language reference",
+     "results": {"en": null}},
+    {"id": "en_tgt", "train": "English", "test": "target", "label": "English-trained → target (zero-shot)", "role": "does the authorship signal survive translation without retraining?",
+     "results": {"es": null, "fr": null, "de": null, "zh": null, "ar": null}},
+    {"id": "tgt_tgt", "train": "target", "test": "target", "label": "Target-trained → target", "role": "is the signal still there if the detector learns the target language?",
+     "results": {"es": null, "fr": null, "de": null, "zh": null, "ar": null}}
+  ],
+  "distinction": {
+    "authorship": "who wrote the English original (Human or one of six LLMs): the label we want to detect",
+    "translation": "which MT system produced the target text: a second fingerprint every translated text carries (RQ3 shows translators are identifiable)",
+    "risk": "a detector can score well by detecting translation artefacts rather than authorship; the zero-shot vs target-trained contrast and article-grouped splits are the controls"
+  },
+  "kept_separate_from": "the completed English→Spanish→English round-trip experiments (Samer/, results/), which return to English and are scored against the English original"
+}
