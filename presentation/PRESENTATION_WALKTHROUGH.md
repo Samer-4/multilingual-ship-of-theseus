@@ -9,16 +9,16 @@ A click-by-click description of the deck as implemented (`slides.md` + `componen
 - **Evidence** uses the badge vocabulary of the deck: *actual* (a committed research result), *computed* (computed from research data for this deck), *exploratory* (computed for this deck as a visual exploration, not a research result), *illustrative* (a toy or synthetic example), *proposed* (a design with no results).
 - Paraphraser colours and markers are fixed on every slide: ChatGPT green circle, PaLM blue square, Dipper orange triangle, Pegasus pink diamond. Ivory always means "the original (T0)", gold means "the thing to look at" (a match, a maximum, a principal component).
 
-**Timing.** 9:00 of content + 1:00 buffer.
+**Timing.** 8:20 of content + 1:40 buffer.
 
 | Section | Slides | Time |
 |---|---|---|
 | Intro | 1–3 | 1:00 |
-| RQ1 | 4–8 | 2:00 |
-| RQ2 | 9–12 | 2:00 |
-| RQ3 | 13–16 | 2:00 |
-| Multilingual | 17–18 | 1:00 |
-| Conclusion | 19 | 1:00 |
+| RQ1 | 4–7 | 1:45 |
+| RQ2 | 8–10 | 1:35 |
+| RQ3 | 11–14 | 2:00 |
+| Multilingual | 15–16 | 1:00 |
+| Conclusion | 17 | 1:00 |
 
 ---
 
@@ -71,153 +71,104 @@ A click-by-click description of the deck as implemented (`slides.md` + `componen
 - **Caveats:** only originals that every paraphraser completed to T3 are kept. The statistical unit is the article (2,996), and every CI resamples articles.
 - **Transition:** into RQ1: "How do we measure what survives? Three lenses: wording, meaning, style."
 
-## 4 · BLEU counts shared n-grams
+## 4 · BLEU counts shared words; BERTScore matches meaning
 
-- **Section:** RQ1 · **Time:** 0:25 (1:25) · **Clicks:** 5 · **Evidence:** illustrative (toy pair, computed in the component and checked against sacrebleu 2.5.1)
-- **Initially visible:** reference (T0) *"the old ship sailed across the dark sea"* and candidate (T1) *"the old ship sailed over the sea"* as plain text.
-
-| Click | What happens |
-|---|---|
-| 1 | Both sentences split into boxed tokens; lengths appear: r = 8, c = 7. |
-| 2 | 1-gram row: the candidate's 7 words as chips; the 6 found in the reference turn gold, "over" greys out; matching tokens in both sentences get gold frames; bar fills to **6/7 = 0.857**. A one-line note explains clipping (a word counts at most as often as in the reference; "the the the…" example, Papineni et al. 2002). |
-| 3 | 2-, 3- and 4-gram rows fill the same way: **3/6 = 0.500**, **2/5 = 0.400**, **1/4 = 0.250**. The clipping note stays until the next click. |
-| 4 | Clipping note fades. The four precision values light up gold, then merge into one bar labelled "combine the four" (**0.455**); only then the formula appears: exp(¼ Σ log pₙ) = 0.455, with "geometric mean: one zero makes it zero". |
-| 5 | The geometric-mean row dims. "Check length": two bars, candidate 7 vs reference 8, then BP = e^(1−r/c) = **0.867** ("shorter than the reference: penalised"); that row dims too. The score appears large: **BLEU 0.394** = 0.867 × 0.455 · sacrebleu 0.394 ✓. A plain-English line: "many exact words and short phrases are shared, few longer ones (1 = identical wording, 0 = no 4-word phrase in common)". |
-
-- **Intuition:** BLEU only rewards exact surface overlap: our measure of wording. Longer n-grams reward preserved word order.
-- **Caveats:** sentence-level toy example; the research computes BLEU per document pair and reports it on the retained scale (slide 7).
-- **Transition:** "BLEU sees no similarity between 'ship' and 'vessel'. BERTScore does."
-
-## 5 · BERTScore matches tokens by meaning, not spelling
-
-- **Section:** RQ1 · **Time:** 0:30 (1:55) · **Clicks:** 5 · **Evidence:** actual model output for a toy pair (roberta-large, layer 17, bert_score 0.3.12, no idf)
-- **Initially visible:** reference *"The old ship crossed the stormy sea."* (tokenised: The · old · ship · crossed · the · storm·y · sea · .) and candidate *"An ancient vessel sailed across rough waters."* as boxed tokens.
+- **Section:** RQ1 · **Time:** 0:35 (1:35) · **Clicks:** 4 · **Evidence:** illustrative (toy pairs; BLEU computed in the component and checked against sacrebleu 2.5.1; BERTScore cells are real roberta-large layer-17 cosines and the score is bert_score 0.3.12's own output)
+- **Initially visible:** two halves. Left, "WORDING · BLEU": T0 *"the old ship sailed across the dark sea"* and T1 *"the old ship sailed over the sea"* as boxed tokens. Right, "MEANING · BERTSCORE": T0 *"The old ship crossed the stormy sea."* and T1 *"An ancient vessel sailed across rough waters."* as plain text.
 
 | Click | What happens |
 |---|---|
-| 1 | Under every token a schematic "barcode" grows (a stand-in for its 1,024-number contextual vector). Panel text: "Each token becomes a vector… Similar meanings point in similar directions. Barcodes are schematic." |
-| 2 | The cosine-similarity matrix fills cell by cell (rows = candidate tokens, columns = reference tokens; brighter gold = more similar; values printed). Two thin strips frame it: the sentence markers ⟨s⟩ and ⟨/s⟩. The cell vessel × ship gets a gold frame; the panel replaces the first text with "Compare every pair… vessel vs ship = 0.95" and the cosine formula. |
-| 3 | Precision: each candidate row's maximum gets a white ring; the maxima fly to a "best" column on the right (0.96, 0.90, 0.95, 0.91, 0.94, 0.91, 0.92, 1.00); white arcs connect each candidate word to its best reference word (vessel → ship, ancient → old, waters → sea…). Panel: "P = mean_i max_j cos = **0.937**"; the previous panel text dims. |
-| 4 | Recall: rings and arcs dim; each reference column's maximum gets a dashed blue ring and drops to a "best" row (.96 .90 .95 .94 .99 .91 .91 .92 1.0). The second "the" finds its best match in the ⟨s⟩ strip (0.99). Panel: "R = **0.943**" plus a note explaining ⟨s⟩/⟨/s⟩: bert_score never scores them, but a word may match them. |
-| 5 | "F₁ = 2PR/(P+R) = **0.940** · identical to bert_score.score ✓". Then the rescaling: (F₁ − b)/(1 − b) with b = 0.831 (the typical score of unrelated text) → **0.645**, and the plain-English reading: "No word is shared, yet the pair sits 64% of the way from unrelated text (0) to an identical sentence (1)." |
+| 1 | Shared words get gold frames in both BLEU sentences; the rows "shared phrases of 1–4 words" fill: **6/7, 3/6, 2/5, 1/4**. |
+| 2 | **BLEU 0.39** appears: "Many shared words, few shared long phrases." (1 = identical wording · checked against sacrebleu ✓). |
+| 3 | Left half dims. Right: the 8 × 9 word-by-word similarity matrix fills in (gold = more similar); "vessel ≈ ship 0.95" is ringed. |
+| 4 | Each candidate word's best match gets a white ring ("each word keeps its best match"); **BERTScore 0.64** appears: "No word in common, yet close in meaning." (bert_score F1 0.94, rescaled with its baseline). Left half returns to full brightness. |
 
-- **Intuition:** words are matched by meaning (vector direction), not spelling; precision = how well the candidate is covered by the reference, recall = the reverse.
-- **Reconciliation (resolved):** the slide reproduces bert_score exactly, including the boundary markers as match targets. Over word tokens only, recall would be 0.932 and F1 0.934; those numbers are kept in `examples.json` and in the speaker notes.
-- **Caveats:** toy sentence pair; the research uses long-document windows and reports rescaled F1 on the retained scale. The local bert_score is 0.3.12, while the team standard names the 0.3.13 baseline.
-- **Transition:** "Meaning is one thing. How it is written is another: style."
+- **Intuition:** BLEU rewards the same words, BERTScore the same meaning.
+- **Caveats:** sentence-level toy pairs; the research scores whole documents and reports both on the retained scale (slide 6). The BLEU formula (brevity penalty × geometric mean) and the BERTScore P/R/F1 details are in the speaker notes.
+- **Transition:** "Wording and meaning are two things a rewrite can keep. The third is style."
 
-## 6 · Style is a vector of habits, compared with T0
+## 5 · Style is how something is written
 
-- **Section:** RQ1 · **Time:** 0:30 (2:25) · **Clicks:** 6 · **Evidence:** mixed. Stage A is illustrative (a real spaCy parse of a toy sentence); stages B and C are actual (ChatGPT T3 means, `style_components_T3.csv`).
-- **Initially visible:** the sentence *"However, the old ship still sails the same sea."* as boxed tokens.
+- **Section:** RQ1 · **Time:** 0:25 (2:00) · **Clicks:** 3 · **Evidence:** illustrative → actual (real spaCy parse of a toy sentence; actual ChatGPT T3 family scores)
+- **Initially visible:** the toy sentence *"However, the old ship still sails the same sea."* as boxed tokens.
 
 | Click | What happens |
 |---|---|
-| 1 | Part-of-speech tags drop under each token (ADV PUNCT DET ADJ NOUN ADV VERB DET ADJ NOUN PUNCT). |
-| 2 | Dependency arcs draw from heads to dependents with labels (advmod, punct, det, amod, nsubj, dobj…). |
-| 3 | Highlight key: punctuation boxes turn blue; function words ("However", "the", "still", "the") gold; "sails" ivory, with its character 3-grams (␣sa, sai, ail, ils, ls␣) sliding in. |
-| 4 | **Stage A:** a stage ribbon appears ("A · features of one text → B · compare T0 with T3: 11 measures → each on the retained scale → C · 5 family means → 1 style score"), with A highlighted. Arcs dim. Five feature columns appear with this sentence's values: surface (sentence length 9, mean word length 4.11, capitalisation 0.11), punctuation (0.091 commas and 0.091 full stops per token), function words ("however" 0.11, "the" 0.22, "still" 0.11 per word), syntax (ADV 0.18, PUNCT 0.18, advmod 0.18), character (5 3-grams in "sails", + 2–4-gram TF-IDF). Note: "Illustrative inputs, measured on this one sentence. RQ1 measures them on every whole text (T0 and each rewrite) and then compares T0 with Tk." |
-| 5 | **Stage B:** ribbon highlights B. The feature table lifts away; 11 comparison measures appear as dots on 0–1 tracks (labelled "0 = unrelated · 1 = same as T0"), real ChatGPT T3 means: surface z-cosine 0.40 · punctuation z-cosine 0.33, L1 distance 0.33 · function words z-cosine 0.43, raw cosine 0.51, Burrows' Δ 0.40 · syntax POS z-cos 0.55, POS JSD 0.63, dependency JSD 0.49 · character 2–4-gram TF-IDF 0.54, 3-gram cosine 0.53. |
-| 6 | **Stage C:** ribbon highlights C. Family-mean bars grow: surface **0.401**, punctuation **0.328**, function words **0.449**, syntax **0.555**, character **0.536**. Then "STYLE **0.454** = ⅕(0.401 + 0.328 + 0.449 + 0.555 + 0.536)" and the plain-English line: "ChatGPT's T3 rewrites keep about 45% of the way from an unrelated text's style back to the original's. Punctuation is the most fragile family." Footnote: real means over 16,682 originals (reported 0.454); all fitting uses held-out reference texts. |
+| 1 | POS tags appear under each token; punctuation framed blue, function words gold, "sails" ivory with its character 3-grams; a key, and "+ sentence and word length · measured on every whole text, then T0 is compared with each rewrite". |
+| 2 | "CHATGPT · T3": five family bars on a 0 (like an unrelated text) to 1 (same as T0) scale: surface **0.40**, punctuation **0.33**, function words **0.45**, syntax **0.56**, character **0.54**. |
+| 3 | Punctuation is marked "most fragile"; a dashed "mean" line; **STYLE 0.45**: "the mean of the five families: ChatGPT keeps under half of the original style." |
 
-- **Intuition:** style = how something is written; it is compared, never measured on one text alone; averaging families first stops overlapping measures from counting twice.
-- **Caveats:** stage A's features are illustrative inputs (rates on one sentence). The RQ1 function-word list is the 100 most frequent stop words of held-out reference texts. Stage A shows Samer's list. Distances (L1, JSD, Δ) are flipped by the retained formula, so higher is always "more like T0".
-- **Transition:** "Every measure lives on its own scale. To compare them we need one scale."
+- **Caveats:** the 11 underlying comparison measures are in the speaker notes; everything fitted uses held-out reference texts.
+- **Transition:** "Every metric lives on its own scale, so we put them on one."
 
-## 7 · Normalize to "identical" and "unrelated"
+## 6 · Normalize to "identical" and "unrelated"
 
-- **Section:** RQ1 · **Time:** 0:10 (2:35) · **Clicks:** 2 · **Evidence:** actual floors (XSum), illustrative example values
-- **Initially visible:** three raw axes with their own ranges: MPNet cosine (0–1), BERTScore F1 rescaled (−0.4–1), word edit rate (distance, 0–1.4). On each: a hollow ring "unrelated" at the XSum floor (MPNet **0.14**, BERTScore **−0.18**, word edit rate **1.06**), an ivory dot "identical", and a gold example value (0.85, 0.55, 0.45).
+- **Section:** RQ1 · **Time:** 0:15 (2:15) · **Clicks:** 2 · **Evidence:** actual floors (XSum), illustrative example values
+- **Initially visible:** three raw axes (MPNet cosine, BERTScore F1 rescaled, word edit rate) with their unrelated-text floors (0.14, −0.18, 1.06), "identical" ends, and gold example values.
 
 | Click | What happens |
 |---|---|
-| 1 | All three axes slide and stretch so the rings align on one dashed vertical line (0) and the ivory dots on another (1); the distance axis flips direction. The gold dots ride along. A shared axis appears: "RETAINED · 0 = unrelated T0 text · 1 = identical to T0". |
-| 2 | The gold labels extend to show the converted values (0.85 → **0.83**, 0.55 → **0.62**, 0.45 → **0.58** retained). The two formulas appear with colour-coded terms (gold score, grey floor, ivory 1): similarity (s − floor)/(1 − floor), distance (floor − d)/floor. Plain-English line: "retained 0.62 means the rewrite sits 62% of the way from an unrelated text (0) to an identical copy (1)." |
+| 1 | The axes slide and stretch so every floor lands on 0 and every "identical" on 1; the distance axis flips; a common "RETAINED" axis appears. |
+| 2 | Retained values appear (0.85 → 0.83, 0.55 → 0.62, 0.45 → 0.58) with the caption "Every metric now reads the same way: 0.62 means the rewrite sits 62% of the way from an unrelated text to an identical copy." |
 
-- **Caveats:** floors are per-dataset means of 200 unrelated T0 pairs (median for word edit rate); XSum shown. Retained values can be negative.
-- **Transition:** "Now every metric speaks the same language: the results."
+- **Caveats:** formulas are in the speaker notes; values below 0 are possible.
 
-## 8 · Wording and style decay; meaning is more resilient
+## 7 · Wording goes first; meaning lasts longest
 
-- **Section:** RQ1 · **Time:** 0:25 (3:00) · **Clicks:** 3 · **Evidence:** actual (all 7 datasets, 16,682 originals, 95% article-bootstrap CIs)
-- **Initially visible:** three empty panels (Wording · BLEU, Style · combined score, Meaning · BERTScore F1), y = retained (0–1), x = T0–T3, with every paraphraser's T0 point at 1.
-
-| Click | What happens |
-|---|---|
-| 1 | The T0 → T1 segments draw in every panel (CI bands are present but very narrow). Round 1 does most of the damage. |
-| 2 | T1 → T2 → T3 segments draw; end labels appear (PaLM, ChatGPT, Pegasus, Dipper). |
-| 3 | The T3 endpoints fly down onto one shared "RETAINED AT T3" axis, one row per metric, and a fourth row, **Meaning · MPNet cosine**, is added. Takeaways appear on the right. |
-
-- **Exact values at T3 (ChatGPT / PaLM / Dipper / Pegasus):** BLEU 0.171 / 0.308 / 0.071 / 0.261 · style 0.454 / 0.565 / 0.356 / 0.470 · BERTScore 0.552 / 0.619 / 0.369 / 0.534 · MPNet 0.865 / 0.854 / 0.685 / 0.805.
-- **Takeaways as displayed:** "Wording collapses BLEU 0.07–0.31 · Style fades too 0.36–0.57 · Meaning is most resilient MPNet 0.68–0.86". Then the smaller text: "How much depends on the metric and the paraphraser: BERTScore leads style only by +0.01 to +0.10 (Dipper to ChatGPT; every 95% CI excludes 0). Round 1 does most of the damage."
-- **Intuition:** the order wording < style < meaning holds for every paraphraser, but the size of the meaning-vs-style gap depends on the meaning metric.
-- **Caveats:** do not overstate BERTScore vs style (+0.0137 Dipper, +0.0534 PaLM, +0.0634 Pegasus, +0.0985 ChatGPT). Round 1 accounts for 71–90% of the T3 loss (chrF). Dipper changes the most on every metric; PaLM keeps the most wording and style, ChatGPT keeps the most MPNet meaning.
-- **Transition:** ChatGPT keeps the meaning but rewrites in its own voice. "If the style changes, can we still tell who wrote the original?" → RQ2.
-
-## 9 · From text to features
-
-- **Section:** RQ2 · **Time:** 0:25 (3:25) · **Clicks:** 5 · **Evidence:** illustrative (toy TF-IDF corpus with sklearn's formula; the 187-feature composition is counted from the real column list)
-- **Initially visible:** heading only.
+- **Section:** RQ1 · **Time:** 0:30 (2:45) · **Clicks:** 3 · **Evidence:** actual (7 datasets, 16,682 originals, 95% article-bootstrap CIs)
+- **Initially visible:** four empty panels, T0 = 1: Wording · BLEU, Style, Meaning · BERTScore, Meaning · MPNet.
 
 | Click | What happens |
 |---|---|
-| 1 | "character n-grams of 'ship' (char_wb, 2–5)": chips appear row by row: 2: ␣s sh hi ip p␣ · 3: ␣sh shi hip ip␣ · 4: ␣shi ship hip␣ · 5: ␣ship ship␣. |
-| 2 | "word n-grams (1–2)": the old ship sails · the old, old ship, ship sails. |
-| 3 | TF-IDF, intuition first. A 3 × 7 table (texts "the old ship sails", "the ship sails on and on", "the new ship"; words and, new, old, on, sails, ship, the) shows **raw counts**. A blue row appears: "used by … of 3 texts" (1 1 1 1 2 3 3). The counts cross-fade into **weights** and the cells colour gold: "the old ship sails" → old 0.66, sails 0.50, ship 0.39, the 0.39; "the ship sails on and on" → on 0.75, and 0.44, sails 0.34, ship 0.26, the 0.26; "the new ship" → new 0.77, ship 0.45, the 0.45. Only then: "A word weighs most when it is frequent in this text and rare in the others" and the formula w = (1 + ln tf)·(ln((1+N)/(1+df)) + 1), with the rarity factor in blue like the df row. |
-| 4 | TF-IDF dims. "187 stylometric features per text": a bar split into surface 8 · punctuation 17 · function words 100 · POS tags 17 · dependencies 45. |
-| 5 | Four representation slabs: X char 2–5-grams (n × ≤ 200,000, TF-IDF, headline model) · X word 1–2-grams (vocabulary, TF-IDF) · X stylometric (n × 187, standardised) · X length only (n × 4, control) → "one logistic regression per representation". |
+| 1 | T0 → T1 segments draw. Caption: "Round 1 does most of the damage · 74–85% of the T3 BERTScore loss is already there at T1". |
+| 2 | T2 and T3 draw; end labels; under each panel its T3 range: BLEU **0.07–0.31** "collapses", style **0.36–0.57** "fades", BERTScore **0.37–0.62** "only just above style", MPNet **0.68–0.86** "holds up best". |
+| 3 | Caption: "Wording goes first; meaning lasts longest, but how long depends on the metric · BERTScore leads style by only +0.01 to +0.10 · Dipper changes the most · PaLM keeps the most wording and style". |
 
-- **Caveats:** the real models drop n-grams seen in fewer than 2 texts; the toy keeps everything.
-- **Transition:** "How do we train and test without cheating?"
+- **Caveats:** BERTScore's lead over style is small (every CI excludes 0); ChatGPT's MPNet lead over PaLM is narrow (0.865 vs 0.854).
+- **Transition:** "ChatGPT keeps the meaning but rewrites in its own voice. Can we still tell who wrote the original?"
 
-## 10 · Train on originals, test on unseen articles
+## 8 · From text to features
 
-- **Section:** RQ2 · **Time:** 0:25 (3:50) · **Clicks:** 4 · **Evidence:** illustrative/schematic (protocol of `docs/protocol_rq2.md`)
-- **Initially visible:** 15 schematic article columns; row T0 = 7 ivory source stripes per article, rows T1–T3 = 2 × 2 paraphraser-coloured squares.
+- **Section:** RQ2 · **Time:** 0:20 (3:05) · **Clicks:** 2 · **Evidence:** illustrative (real representations and feature count)
+- **Initially visible:** "Character n-grams of 'ship'" heading.
 
 | Click | What happens |
 |---|---|
-| 1 | Fold tags f1–f5 appear under the columns; the columns of one fold slide right into a dashed "held-out articles" zone, the rest close ranks as "training articles". |
-| 2 | The training T0 cells get gold frames, training T1–T3 fade (never used); a gold line runs down to "Logistic regression, trained on **T0 originals only**" and "It learns one weight per feature for each of the 7 sources." (C = 10 TF-IDF / 1 stylometric, balanced class weights, never tuned). |
-| 3 | The held-out T0–T3 cells get white frames row by row; a line flows to an illustrative probability chart "p(source \| held-out text)" with 7 bars (OpenAI highest) and "highest = the prediction". Only then the softmax formula appears with "Softmax turns the 7 scores into probabilities that sum to 1; the highest wins." |
-| 4 | A 5 × 5 grid of cells fills one by one ("25 train/test splits · 5 folds × 5 shufflings"), and the protocol text: "Split by article… always on one side. 5 folds × 5 shufflings (seed 6120) · each of the 7 datasets has its own classifiers · macro-F1 over 7 sources, chance 0.143". |
+| 1 | 2- to 5-character pieces of "ship" appear row by row; caption: "Small pieces of words capture spelling, morphology and punctuation habits. Each piece is weighted by how distinctive it is for a text (TF-IDF)." |
+| 2 | Four representation blocks: **Character n-grams** (gold, headline model, up to 200,000), Word n-grams (1–2 words), Style rates (187 features), Length only (4 features, control); "Four representations, each with its own logistic regression. Text length alone is the control." |
 
-- **Caveats:** 15 articles and the probability bars are schematic, not data.
-- **Transition:** "How do we score the predictions?"
+## 9 · Train on originals, test on unseen articles
 
-## 11 · Precision, recall, F1 and macro-F1
-
-- **Section:** RQ2 · **Time:** 0:30 (4:20) · **Clicks:** 4 · **Evidence:** mixed (toy 3-class example → Samer's real 7 × 7 counts)
-- **Initially visible:** an empty 3 × 3 confusion matrix (true Human / LLM A / LLM B × predicted), diagonal tinted.
+- **Section:** RQ2 · **Time:** 0:35 (3:40) · **Clicks:** 4 · **Evidence:** schematic → actual (full-corpus T0 confusion matrix)
+- **Initially visible:** 15 article columns; T0 holds each article's 7 source versions, T1–T3 the 4 paraphrasers' rewrites.
 
 | Click | What happens |
 |---|---|
-| 1 | 12 dots fly from the left into their true × predicted cells (gold = correct, grey = wrong); counts appear: [[4, 1, 0], [2, 2, 0], [0, 1, 2]]. |
-| 2 | Gold frame on the "predicted Human" column → precision_Human = 4/6 = **0.67**; then a blue frame on the "true Human" row → recall_Human = 4/5 = **0.80**. |
-| 3 | Precision and recall dim. F₁ = 2PR/(P+R) and per-class F1: Human **0.73**, LLM A **0.50**, LLM B **0.80**; macro-F₁ = (1/K) Σ F₁,k = **0.68**, with a plain-English explanation (accuracy here 0.67, chance = 1/K). |
-| 4 | The toy dims. The real 7 × 7 matrix (XSum originals, char n-grams, 985 predictions, row-normalised) fills in; diagonal percentages: Human 46, BigScience 64, Eleuther-AI 49, LLAMA 16, OpenAI 68, PaLM 27, Tsinghua 32. "macro-F1 **0.43** vs chance 0.14: about 3× better than guessing · Samer's matched XSum run (193 documents, 31 articles, full text)". |
+| 1 | Three articles move to a "held-out articles" zone. "Split by article: all texts of an article stay on one side." |
+| 2 | Training originals framed gold, training rewrites dim. "Train on originals only: the classifier never sees a rewrite." |
+| 3 | Held-out T0–T3 framed white. "Test on unseen articles: their originals and every paraphrase round. 5 folds × 5 repeats · a separate classifier for each dataset." |
+| 4 | Right: the real 7 × 7 matrix "Originals: true source → predicted source" (row %, diagonal Human 65, BigScience 81, Eleuther-AI 84, LLAMA 53, OpenAI 89, PaLM 61, Tsinghua 55). "macro-F1 **0.70** on originals · chance 0.14 · macro-F1 averages the F1 of the 7 sources, so every source counts equally." |
 
-- **Caveats:** the real matrix comes from Samer's translator-study run (193 documents, full text), not the 178-document paraphrase analysis. Full-corpus originals reach 0.70 (slide 12).
-- **Transition:** "Now apply that to paraphrases."
+- **Caveats:** the matrix pools 7 datasets × 5 repeats (83,410 predictions); char n-grams, shared opening removed. LLaMA, Tsinghua and Human are confused most.
 
-## 12 · Paraphrasing erases the source
+## 10 · Paraphrasing weakens the source signal
 
-- **Section:** RQ2 · **Time:** 0:40 (5:00) · **Clicks:** 4 · **Evidence:** actual (7 datasets pooled, char 2–5-grams, shared opening removed, 95% article-bootstrap CIs)
-- **Initially visible:** an empty chart: source macro-F1 vs T0–T3, a dashed chance line at 0.14, the originals' point labelled "originals 0.70" at T0.
+- **Section:** RQ2 · **Time:** 0:40 (4:20) · **Clicks:** 4 · **Evidence:** actual (7 datasets pooled, char 2–5-grams, shared opening removed, 95% article-bootstrap CIs)
+- **Initially visible:** an empty chart: source macro-F1 vs T0–T3, a dashed chance line at 0.14, the originals' point labelled "originals 0.70" at T0, and a footnote "char n-grams · 16,682 originals, 7 datasets · the opening every text shares with the human article is removed".
 
 | Click | What happens |
 |---|---|
-| 1 | Four curves draw with CI bands and points: T1 / T2 / T3 = ChatGPT 0.305 / 0.281 / **0.259** · PaLM 0.426 / 0.386 / **0.370** · Dipper 0.390 / 0.329 / **0.296** · Pegasus 0.522 / 0.477 / **0.456**; end labels (Pegasus 0.46, PaLM 0.37, Dipper 0.30, ChatGPT 0.26). |
-| 2 | Dotted "ghost" lines: a length-only classifier on the same texts. Note: "Dipper at T3: the text model gains 0.00 over length alone." |
-| 3 | Right panel "Texts attributed to OpenAI · true source not OpenAI · T3 · all 7 datasets": bars Originals (T0) **4%**, ChatGPT T3 **55%**, PaLM T3 18%, Dipper T3 6%, Pegasus T3 6%; note "ChatGPT relabels its input as its own family. 33% (yelp) to 74% (eli5) across datasets." |
+| 1 | Four curves draw with CI bands and points: T1 / T2 / T3 = ChatGPT 0.304 / 0.281 / **0.258** · PaLM 0.425 / 0.386 / **0.370** · Dipper 0.389 / 0.329 / **0.296** · Pegasus 0.521 / 0.476 / **0.456**; end labels (Pegasus 0.46, PaLM 0.37, Dipper 0.30, ChatGPT 0.26). |
+| 2 | Dotted "ghost" lines: "a classifier that only sees text length." Note: "Dipper at T3: the text model gains 0.00 over length alone." |
+| 3 | Right panel "Texts attributed to OpenAI · texts whose true source is not OpenAI": Originals (T0) **4%**, After 3 ChatGPT rewrites **55%**; "ChatGPT relabels its input as its own family · 33% (yelp) to 74% (eli5) across datasets." |
 | 4 | Notes dim; the question appears: *"What if the original identity is not simply disappearing, but being replaced?"* |
 
-- **Caveats:** takeover is available for T3 only in the full-corpus results.
+- **Caveats:** PaLM T3 rewrites are also attributed to OpenAI more often (18%; in the notes); takeover is available for T3 only in the full-corpus results.
 - **Transition:** the question itself → RQ3: "Can we identify the paraphraser?"
 
-## 13 · Every document is a point in feature space
+## 11 · Every document is a point in feature space
 
-- **Section:** RQ3 · **Time:** 0:20 (5:20) · **Clicks:** 5 · **Evidence:** mixed. Clicks 0–4 are illustrative (60 synthetic documents, `data/illustrative_cloud.ts`; label at top right: "illustrative: synthetic documents, 3 features"). Click 5 shows actual dimensionality and one real feature row.
+- **Section:** RQ3 · **Time:** 0:20 (4:40) · **Clicks:** 5 · **Evidence:** mixed. Clicks 0–4 are illustrative (60 synthetic documents, `data/illustrative_cloud.ts`; label at top right: "illustrative: synthetic documents, 3 features"). Click 5 shows actual dimensionality and one real feature row.
 - **Initially visible:** left, a schematic card "DOCUMENT A" (grey text lines) with an arrow to an empty column vector. Caption: "A document is a list of numbers: its features."
 
 | Click | What happens |
@@ -230,12 +181,12 @@ A click-by-click description of the deck as implemented (`slides.md` + `componen
 
 - **Intuition:** a feature = a dimension; a text = a point; many texts = a cloud; 187 dimensions cannot be seen directly.
 - **Caveats:** the three features, their values and the cloud are synthetic. The 187-axis "hedgehog" is a picture of high dimensionality, not data. The strip is real (`pca_rq3.json → matrix_sample`, z-scores clipped to ±3).
-- **Transition:** slide 14 opens on exactly this cloud and camera (without the 187 axes): "So how do we look at it?"
+- **Transition:** slide 12 opens on exactly this cloud and camera (without the 187 axes): "So how do we look at it?"
 
-## 14 · How PCA flattens a cloud
+## 12 · How PCA flattens a cloud
 
-- **Section:** RQ3 · **Time:** 0:35 (5:55) · **Clicks:** 6 · **Evidence:** illustrative (the same 60 synthetic documents; standardisation, correlation matrix, eigenvectors, variances and projections computed exactly in the component). Label at bottom right: "illustrative: the 60 synthetic documents of the previous slide · PCA computed exactly".
-- **Initially visible:** the 3-D cloud on its three raw feature axes (same camera as the end of slide 13). Left: a five-step recipe, all steps dimmed.
+- **Section:** RQ3 · **Time:** 0:35 (5:15) · **Clicks:** 6 · **Evidence:** illustrative (the same 60 synthetic documents; standardisation, correlation matrix, eigenvectors, variances and projections computed exactly in the component). Label at bottom right: "illustrative: the 60 synthetic documents of the previous slide · PCA computed exactly".
+- **Initially visible:** the 3-D cloud on its three raw feature axes (same camera as the end of slide 11). Left: a five-step recipe, all steps dimmed.
 
 | Click | What happens |
 |---|---|
@@ -251,9 +202,9 @@ A click-by-click description of the deck as implemented (`slides.md` + `componen
 - **Caveats:** illustrative data. PCA is unsupervised: it uses no paraphraser labels and does not try to separate groups.
 - **Transition:** "Now the real cloud: 187 dimensions, 2,136 rewrites."
 
-## 15 · PCA on our rewrites
+## 13 · PCA on our rewrites
 
-- **Section:** RQ3 · **Time:** 0:30 (6:25) · **Clicks:** 4 · **Evidence:** exploratory (real PCA computed for this deck from the research features, `scripts/compute_pca.py`; not a committed research result)
+- **Section:** RQ3 · **Time:** 0:30 (5:45) · **Clicks:** 4 · **Evidence:** exploratory (real PCA computed for this deck from the research features, `scripts/compute_pca.py`; not a committed research result)
 - **Initially visible:** left, a scatter of all **2,136** real rewrites in grey (178 documents × 4 paraphrasers × T1–T3), positioned by the raw PCA. Axes "PC1 · 5.9% of the variance", "PC2 · 3.8%"; under the frame "full range shown: no point clipped". Right: "187 stylometric features per rewrite → 2 components · 2,136 rewrites = 178 documents × 4 paraphrasers × 3 rounds · matched XSum cohort, 31 articles · PCA fitted once, without labels". Caption: "Each dot is one real rewrite… Together they hold only 9.7% of the variance."
 
 | Click | What happens |
@@ -267,9 +218,9 @@ A click-by-click description of the deck as implemented (`slides.md` + `componen
 - **Caveats:** 2-D views hold ~10% of the variance; colours are applied after fitting. Document-centring needs all of a document's rewrites, so it is a visualisation device, not something the classifier does. The last view is a disclosed zoom: 9 extreme rewrites are clipped by the frame, never pinned to its edge.
 - **Transition:** "Pictures suggest; the classifier measures."
 
-## 16 · The rewriter leaves its own signature
+## 14 · The rewriter leaves its own signature
 
-- **Section:** RQ3 · **Time:** 0:35 (7:00) · **Clicks:** 4 · **Evidence:** actual (matched XSum cohort: 178 documents, 31 articles; chance 0.25)
+- **Section:** RQ3 · **Time:** 0:35 (6:20) · **Clicks:** 4 · **Evidence:** actual (matched XSum cohort: 178 documents, 31 articles; chance 0.25)
 - **Initially visible:** axes "Which paraphraser wrote it? macro-F1 by round" (T1–T3), chance line 0.25; footer note "Matched XSum cohort: 178 documents · 31 articles · 2,136 rewritten texts · 5 folds × 5 shufflings · 95% article-bootstrap CIs (≈ ±0.04). Full-corpus RQ3 has not been run yet."
 
 | Click | What happens |
@@ -282,9 +233,9 @@ A click-by-click description of the deck as implemented (`slides.md` + `componen
 - **Caveats:** one dataset (XSum), 31 articles, so adjacent-round CIs overlap. Part of the fingerprint is length. The paraphraser-vs-translator difference holds for stylometric features but not for char n-grams (−0.05, CI includes 0). Full-corpus RQ3 is not yet available.
 - **Transition:** "Everything so far stayed in English. What happens across languages?"
 
-## 17 · Can linguistic identity cross languages?
+## 15 · Can linguistic identity cross languages?
 
-- **Section:** Multilingual · **Time:** 0:30 (7:30) · **Clicks:** 4 · **Evidence:** proposed (design only; no forward-translation experiment has been run)
+- **Section:** Multilingual · **Time:** 0:30 (6:50) · **Clicks:** 4 · **Evidence:** proposed (design only; no forward-translation experiment has been run)
 - **Initially visible:** heading only.
 
 | Click | What happens |
@@ -297,9 +248,9 @@ A click-by-click description of the deck as implemented (`slides.md` + `componen
 - **Caveats:** languages other than Spanish, the translators, the Human-vs-AI task and the metric are placeholders (`data/manual/multilingual_extension.json`).
 - **Transition:** "How would we test it?"
 
-## 18 · Three ways to test cross-lingual detection
+## 16 · Three ways to test cross-lingual detection
 
-- **Section:** Multilingual · **Time:** 0:30 (8:00) · **Clicks:** 4 · **Evidence:** proposed (all result slots empty)
+- **Section:** Multilingual · **Time:** 0:30 (7:20) · **Clicks:** 4 · **Evidence:** proposed (all result slots empty)
 - **Initially visible:** heading only.
 
 | Click | What happens |
@@ -312,9 +263,9 @@ A click-by-click description of the deck as implemented (`slides.md` + `componen
 - **Caveats:** a design, not a finding. Filling `conditions[*].results` in the JSON and running `npm run data` turns the slots into bars with CIs automatically.
 - **Transition:** "Back to the ship."
 
-## 19 · What remains of the ship?
+## 17 · What remains of the ship?
 
-- **Section:** Conclusion · **Time:** 1:00 (9:00) · **Clicks:** 4 · **Evidence:** summary only (no numbers on the slide; the qualified numbers are in the speaker notes). No badge.
+- **Section:** Conclusion · **Time:** 1:00 (8:20) · **Clicks:** 4 · **Evidence:** summary only (no numbers on the slide; the qualified numbers are in the speaker notes). No badge.
 - **Initially visible:** the ship from slide 1, in the same position, but with every plank new (light wood) and the original ivory flag on the mast. Left: "CONCLUSION", *What remains of the ship?*, "Every plank replaced: 0 of 42 originals remain".
 
 | Click | What happens |
@@ -335,6 +286,5 @@ A click-by-click description of the deck as implemented (`slides.md` + `componen
 | # | Title | Shows | Evidence |
 |---|---|---|---|
 | S1 | Every metric at T3 | all RQ1 metrics (lexical, semantic, style, information) on the retained scale per paraphraser | actual; information metrics are heuristic warnings |
-| S2 | Round-trip translation keeps more | EN → ES → EN translation vs paraphrase on the same 178 XSum originals (RQ1 metrics and RQ2 retained attribution) | actual; one dataset, one language pair, 31 articles |
-| S3 | Retained attribution at T3, per dataset | heatmap of retained source attribution, dataset × paraphraser | actual |
-| S4 | Where every number comes from | inputs with hashes, consistency checks, missing inputs (`results.json → _meta`) | provenance |
+| S2 | Retained attribution at T3, per dataset | heatmap of retained source attribution, dataset × paraphraser | actual |
+| S3 | Where every number comes from | inputs with hashes, consistency checks, missing inputs (`results.json → _meta`) | provenance |

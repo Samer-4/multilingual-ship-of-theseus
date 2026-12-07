@@ -3,9 +3,9 @@
   * chain     slide 2: a real Ship of Theseus chain T0-T3 (first sentence of each), every word classified by the
                        content-word retention rule and checked against pilot.metrics.lexical_scores
   * bleu      slide 4: sacrebleu sentence BLEU for the toy pair, to check the slide's hand computation
-  * bertscore slide 5: roberta-large layer-17 token cosine matrix for a toy pair (bert_score's own encoding),
+  * bertscore slide 4: roberta-large layer-17 token cosine matrix for a toy pair (bert_score's own encoding),
                        P/R/F1 recomputed and cross-checked against bert_score.score, plus the baseline rescaling
-  * parse     slide 6: spaCy en_core_web_sm POS tags and dependency arcs for a toy sentence
+  * parse     slide 5: spaCy en_core_web_sm POS tags and dependency arcs for a toy sentence
 
 Writes presentation/data/examples.json. Needs the research venv (bert_score, sacrebleu, spaCy, torch) and the
 cached roberta-large weights; ~1 min on a laptop.

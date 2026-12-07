@@ -1,7 +1,7 @@
 <script setup lang="ts">
-// Slide 12: RQ2 results, full corpus (7 datasets pooled, char 2-5-gram TF-IDF, shared opening removed).
+// Slide 10: RQ2 results, full corpus (7 datasets pooled, char 2-5-gram TF-IDF, shared opening removed).
 // Macro-F1 T0 -> T3 with 95% article-bootstrap CIs, the length-only control as ghost lines, and the share of
-// non-OpenAI texts attributed to OpenAI at T3 ("rewriter takeover"). All values from results.json.
+// non-OpenAI texts attributed to OpenAI (originals vs ChatGPT T3) ("rewriter takeover"). All values from results.json.
 import { computed, ref } from 'vue'
 import { gsap } from 'gsap'
 import { useStepTimeline } from '../../composables/useStepTimeline'
@@ -35,7 +35,7 @@ const labels = computed(() => {
   return ls
 })
 const take = results.rq2.takeover_full_T3.OpenAI.all
-const bars = [{ k: 'original', label: 'Originals (T0)', v: take.original, color: C.ivory }, ...PARA_ORDER.map(p => ({ k: p, label: `${PARAPHRASERS[p].label} T3`, v: take[p], color: PARAPHRASERS[p].color }))]
+const bars = [{ k: 'original', label: 'Originals (T0)', v: take.original, color: C.ivory }, { k: 'chatgpt', label: 'After 3 ChatGPT rewrites', v: take.chatgpt, color: PARAPHRASERS.chatgpt.color }]
 const byDs = results.corpus.datasets.map((d: string) => ({ d, v: results.rq2.takeover_full_T3.OpenAI[d].chatgpt as number })).sort((a: any, b: any) => a.v - b.v)
 const dsRange = `${pct(byDs[0].v)} (${byDs[0].d}) to ${pct(byDs[byDs.length - 1].v)} (${byDs[byDs.length - 1].d}) across datasets`
 const BW = 330
@@ -93,25 +93,26 @@ useStepTimeline(root, (tl) => {
     </template>
     <circle :cx="X(0)" :cy="Y(t0.f1)" r="7" :fill="C.ivory"><title>Originals T0: {{ t0.f1.toFixed(3) }} [{{ t0.lo.toFixed(3) }}, {{ t0.hi.toFixed(3) }}]</title></circle>
     <text :x="X(0) + 14" :y="Y(t0.f1) - 10" font-size="14" fill="#efe6d2">originals {{ t0.f1.toFixed(2) }}</text>
+    <text :x="X(0)" y="444" font-size="12" fill="#6f7d94">char n-grams · 16,682 originals, 7 datasets · the opening every text shares with the human article is removed</text>
     <g class="elab">
       <text v-for="l in labels" :key="l.p" :x="X(3) + 12" :y="l.y" font-size="13" fill="#aab5c7">{{ PARAPHRASERS[l.p].label }} {{ l.v.toFixed(2) }}</text>
     </g>
-    <g transform="translate(120,448)"><g class="gnote">
-      <text font-size="14" fill="#eef1f6">Dotted: a length-only classifier on the same texts.</text>
+    <g transform="translate(120,468)"><g class="gnote">
+      <text font-size="14" fill="#eef1f6">Dotted: a classifier that only sees text length.</text>
       <text y="20" font-size="14" fill="#aab5c7">Dipper at T3: the text model gains {{ Math.abs(dipperGain!) < 0.005 ? '0.00' : (dipperGain! > 0 ? '+' : '') + dipperGain!.toFixed(2) }} over length alone.</text>
     </g></g>
     <!-- takeover -->
     <g transform="translate(790,40)">
       <text class="tk-head" font-size="15" fill="#eef1f6">Texts attributed to <tspan font-weight="700">OpenAI</tspan></text>
-      <text class="tk-head" y="20" font-size="12.5" fill="#6f7d94">true source not OpenAI · T3 · all 7 datasets</text>
-      <g v-for="(b, i) in bars" :key="b.k" :transform="`translate(0,${50 + i * 46})`">
+      <text class="tk-head" y="20" font-size="12.5" fill="#6f7d94">texts whose true source is not OpenAI · all 7 datasets</text>
+      <g v-for="(b, i) in bars" :key="b.k" :transform="`translate(0,${56 + i * 56})`">
         <text class="tk-head" y="12" font-size="13.5" fill="#aab5c7">{{ b.label }}</text>
         <rect class="tk-head" x="0" y="20" :width="BW" height="14" rx="2" :fill="C.grid" />
         <rect class="tk-bar" x="0" y="20" :width="b.v * BW" height="14" rx="2" :fill="b.color" />
         <text class="tk-val num" :x="b.v * BW + 8" y="32" font-size="14" fill="#eef1f6">{{ pct(b.v) }}</text>
       </g>
-      <text class="tk-note" y="300" font-size="14" fill="#eef1f6">ChatGPT relabels its input as its own family.</text>
-      <text class="tk-note" y="320" font-size="13" fill="#aab5c7">{{ dsRange }}</text>
+      <text class="tk-note t-ink t-serif" y="200" font-size="17">ChatGPT relabels its input as its own family</text>
+      <text class="tk-note" y="222" font-size="13" fill="#aab5c7">{{ dsRange }}</text>
     </g>
     <g transform="translate(640,526)"><g class="question">
       <text text-anchor="middle" font-size="25" class="t-ink t-serif" font-style="italic">What if the original identity is not simply disappearing, but being replaced?</text>

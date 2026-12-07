@@ -15,11 +15,11 @@ const groups = ['rq1', 'rq2', 'rq3', 'corpus'].map(g => ({ g, n: checks.filter(c
     <div class="col">
       <div class="h">Consistency checks: {{ checks.filter(c => c.ok).length }}/{{ checks.length }} passed</div>
       <div class="chk" v-for="g in groups" :key="g.g">{{ g.g.toUpperCase() }} · {{ g.n }} checks</div>
-      <div class="chk ink3">e.g. style = mean of 5 family means (per paraphraser); Samer's confusion counts reproduce his macro-F1;
+      <div class="chk ink3">e.g. style = mean of 5 family means (per paraphraser); the RQ2 confusion counts reproduce macro-F1 0.70;
         583,870 pairs; per-dataset originals sum to 16,682; 178 × 4 × 3 RQ3 texts.</div>
       <div class="h" style="margin-top:18px">Computed for this deck</div>
-      <div class="chk">PCA (slides 13, 15): {{ pca._generator }} · {{ pca.cohort.documents }} documents rebuilt with RQ3's cohort rule</div>
-      <div class="chk">Worked examples (slides 2, 4–6): scripts/build_examples.py (sacrebleu, bert_score, spaCy)</div>
+      <div class="chk">PCA (slides 11, 13): {{ pca._generator }} · {{ pca.cohort.documents }} documents rebuilt with RQ3's cohort rule</div>
+      <div class="chk">Worked examples (slides 2, 4–5): scripts/build_examples.py (sacrebleu, bert_score, spaCy)</div>
       <div class="h" style="margin-top:18px">Missing inputs</div>
       <div class="chk" v-for="m in meta.missing" :key="m">{{ m }} <span class="ink3">(full-corpus RQ3 not run)</span></div>
       <div class="chk ink3">Built {{ meta.generated }}</div>

@@ -84,75 +84,46 @@ Q&A: the statistical unit is the article; every CI resamples articles.
 -->
 
 ---
-clicks: 5
+clicks: 4
 section: RQ1
-kicker: RQ1 · Measuring wording
-heading: BLEU counts shared n-grams
+kicker: RQ1 · Measuring wording and meaning
+heading: BLEU counts shared words; BERTScore matches meaning
 badge: illustrative
-source: 'Toy pair; computed in the component and checked against sacrebleu 2.5.1 (examples.json) · Papineni et al. 2002'
+source: 'Toy pairs · BLEU checked against sacrebleu 2.5.1 · BERTScore: real roberta-large layer-17 cosines, score from bert_score 0.3.12 (scripts/build_examples.py) · Papineni et al. 2002; Zhang et al. 2020'
 ---
 
-<BleuExplainer />
+<WordingMeaning />
 
 <!--
-⏱ 0:25 · cumulative 1:25
+⏱ 0:35 · cumulative 1:35
 
-[click] Tokenize both texts.
-[click] Unigram precision: 6 of the 7 candidate words appear in the reference. (Clipping: a word only counts as often as it appears in the reference.)
-[click] Same for 2-, 3- and 4-grams: longer phrases reward preserved word order. 3/6, 2/5, 1/4.
-[click] Combine the four into one number: the geometric mean, 0.455. If any of the four were zero, BLEU would be zero.
-[click] The candidate is shorter than the reference, 7 words against 8, so a brevity penalty of 0.867 stops short outputs from scoring well on precision alone. BLEU = 0.394, exactly what sacrebleu gives. In plain words: plenty of exact words and short phrases, few long ones.
+[click] BLEU, our wording measure: which words and short phrases of the rewrite also appear in the original? Six of seven single words, but only one of four 4-word phrases.
+[click] Combined, BLEU 0.39: plenty of shared words, few shared long phrases. It only rewards exact surface overlap.
+[click] BERTScore, our meaning measure. This rewrite shares no word with the original. RoBERTa turns every token into a contextual vector, and we compare every word with every word: vessel against ship is 0.95.
+[click] Each word keeps its best match, and the matches are averaged: BERTScore 0.64. No word in common, yet close in meaning.
 
-BLEU only rewards exact surface overlap: it is our "wording" measure.
-Backup detail: geometric mean = exp(¼ Σ log pₙ); BP = min(1, e^(1 − r/c)).
+Backup: BLEU = brevity penalty × geometric mean of the clipped 1–4-gram precisions (0.867 × 0.455 = 0.394, same as sacrebleu). BERTScore: precision = mean over candidate words of their best cosine, recall the same over reference words, F1 = 0.940, identical to bert_score; rescaled with bert_score's baseline b = 0.831 → 0.645. The research then puts this on the retained scale (next slides).
 -->
 
 ---
-clicks: 5
-section: RQ1
-kicker: RQ1 · Measuring meaning
-heading: BERTScore matches tokens by meaning, not spelling
-badge: actual
-source: 'Real roberta-large layer-17 cosines incl. the ⟨s⟩ ⟨/s⟩ markers (bert_score 0.3.12, no idf); P, R, F1 identical to bert_score.score · scripts/build_examples.py · Zhang et al. 2020'
----
-
-<BertScoreExplainer />
-
-<!--
-⏱ 0:30 · cumulative 1:55
-
-[click] Every token becomes a contextual vector from RoBERTa-large, layer 17. Similar meanings point in similar directions. (The barcodes are schematic.)
-[click] Compare every candidate token with every reference token by cosine similarity. These are the real values; vessel against ship is 0.95.
-[click] Precision: each candidate word keeps its best match and we average: 0.937.
-[click] Recall: each reference word keeps its best match: 0.943. The thin strips are the sentence start and end markers. bert_score never scores them, but a word may match them, and here "the" does.
-[click] F1 = 0.940, identical to the bert_score library. Rescaled against the typical score of unrelated text, as in the research: 0.645. No word is shared, yet the pair is 64% of the way from unrelated to identical: different words, same meaning.
-
-Why the markers matter: computed over word tokens only, recall would be 0.932 and F1 0.934. Including the markers, as bert_score does, reproduces its output exactly; the slide shows the library's computation.
--->
-
----
-clicks: 6
+clicks: 3
 section: RQ1
 kicker: RQ1 · Measuring style
-heading: Style is a vector of habits, compared with T0
+heading: Style is how something is written
 badge: mixed
-source: 'A: spaCy en_core_web_sm parse of a toy sentence (examples.json) · B, C: ChatGPT T3 means, Sam/results/sot_analysis/style_components_T3.csv · docs/metric_standard.md'
+source: 'Toy sentence: spaCy en_core_web_sm parse (examples.json) · ChatGPT T3: Sam/results/sot_analysis/style_components_T3.csv · docs/metric_standard.md'
 ---
 
 <StyleExplainer />
 
 <!--
-⏱ 0:30 · cumulative 2:25
+⏱ 0:25 · cumulative 2:00
 
-Style is how something is written rather than what it says. We read it off a parse.
-[click] Part-of-speech tags from spaCy.
-[click] The dependency parse: who modifies whom.
-[click] Punctuation, function words and character n-grams.
-[click] Stage A, the features: each family becomes a list of rates. This is one toy sentence; RQ1 does it for every whole text.
-[click] Stage B, the comparison: for each pair of texts we compare T0's features with T3's using 11 measures (cosines, Jensen–Shannon, L1, Burrows' Delta) and put each one on the retained scale: 0 is as different as an unrelated text, 1 is the same as T0. These dots are the real ChatGPT T3 averages.
-[click] Stage C, the aggregation: average within each family, then across the five families: 0.454. Punctuation is the most fragile family.
+[click] We read style off a parse: parts of speech, punctuation, function words and character n-grams, plus sentence and word length. Measured on every whole text.
+[click] For each rewrite we compare these habits with the original's, family by family. Real result for ChatGPT after three rounds: punctuation is the most fragile family.
+[click] The style score is the mean of the five families: 0.45. ChatGPT keeps under half of the original style.
 
-Only stage A uses the toy sentence; B and C are actual results. Everything fitted (z-score means and SDs, word lists, n-gram vocabulary) uses held-out reference texts, never the analysed texts.
+Backup: 11 comparison measures (z-scored cosines, Jensen–Shannon, L1, Burrows' Delta), each on the retained scale, averaged within each family first so overlapping measures don't count twice. Everything fitted (z-score means and SDs, word lists, n-gram vocabulary) uses held-out reference texts.
 -->
 
 ---
@@ -167,100 +138,83 @@ source: 'Floors: Sam/results/sot_analysis/floors_by_dataset.csv (XSum) · formul
 <NormalizationScale />
 
 <!--
-⏱ 0:10 · cumulative 2:35
+⏱ 0:15 · cumulative 2:15
 
 Raw metrics live on different scales. [click] We anchor each one: identical text = 1, an unrelated original from the same dataset = 0. The distance metric flips direction.
-[click] The gold values were carried along: BERTScore 0.55 becomes 0.62 retained, 62% of the way from unrelated to identical. Similarities: (s − floor)/(1 − floor). Distances: (floor − d)/floor.
+[click] So BERTScore 0.55 becomes 0.62: 62% of the way from unrelated to identical. Every result from here on is on this scale.
+
+Backup: similarities (s − floor)/(1 − floor); distances (floor − d)/floor. Floor = per-dataset mean over 200 unrelated T0 pairs (median for word edit rate). Values below 0 are possible.
 -->
 
 ---
 clicks: 3
 section: RQ1
 kicker: RQ1 · Results
-heading: Wording and style decay; meaning is more resilient
+heading: Wording goes first; meaning lasts longest
 badge: actual
-source: 'Sam/results/sot_analysis/decay_curves.csv, style_vs_content.csv · 16,682 originals, 2,996 articles, 7 datasets · 95% article bootstrap CIs'
+source: 'Sam/results/sot_analysis/decay_curves.csv, style_vs_content.csv, convergence_round1_share.csv · 16,682 originals, 2,996 articles, 7 datasets · 95% article bootstrap CIs'
 ---
 
 <DecayCurves />
 
 <!--
-⏱ 0:25 · cumulative 3:00
+⏱ 0:30 · cumulative 2:45
 
 All seven datasets, on the retained scale.
-[click] Round 1 does most of the damage: 71–90% of the T3 loss is already there at T1.
-[click] T2 and T3. Exact wording collapses: BLEU ends at 0.07–0.31. Style fades too, to 0.36–0.57. BERTScore stays highest, but only just.
-[click] Put the T3 endpoints on one axis and add MPNet, a sentence-embedding view of meaning: 0.68–0.86. So the order is wording < style < meaning for every paraphraser, but be careful with the size. With BERTScore the lead over style is small, +0.01 for Dipper to +0.10 for ChatGPT (every CI excludes zero); with MPNet it is large. How much meaning survives depends on the metric and on the paraphraser: Dipper changes the most on every metric; PaLM keeps the most wording and style, ChatGPT the most MPNet meaning. ChatGPT keeps the meaning but rewrites in its own voice, which is our bridge to RQ2 and RQ3.
+[click] Round 1 does most of the damage: 74–85% of the BERTScore loss at T3 is already there at T1.
+[click] By T3 exact wording collapses (BLEU 0.07–0.31) and style fades (0.36–0.57). Meaning lasts longest, but how much depends on the metric: BERTScore stays only just above style, while MPNet, a sentence-embedding view of meaning, keeps 0.68–0.86.
+[click] BERTScore leads style by only +0.01 (Dipper) to +0.10 (ChatGPT), though every CI excludes zero. Dipper changes the most on every metric; PaLM keeps the most wording and style. ChatGPT keeps meaning (MPNet 0.87) but rewrites in its own voice, which is our bridge to RQ2.
+
+Backup: round-1 share of the T3 loss is 71–90% for chrF. PaLM also keeps the most BERTScore meaning (0.62); ChatGPT's MPNet lead over PaLM is narrow (0.865 vs 0.854).
 -->
 
 ---
-clicks: 5
+clicks: 2
 section: RQ2
 kicker: RQ2 · Who wrote the original?
 heading: From text to features
 badge: illustrative
-source: 'Representations as in pilot.attribution.make_model · toy TF-IDF corpus (sklearn formula) · 187-feature composition from the real column list'
+source: 'Representations as in pilot.attribution.make_model · 187-feature count from the real column list'
 ---
 
 <FeatureMatrixBuild />
 
 <!--
-⏱ 0:25 · cumulative 3:25
+⏱ 0:20 · cumulative 3:05
 
-RQ2: can a classifier trained on originals still name the original source (Human or one of six LLMs) after paraphrasing?
-[click] Character n-grams, 2 to 5 characters inside word boundaries: they capture spelling, morphology and punctuation habits.
-[click] Word unigrams and bigrams.
-[click] TF-IDF, intuition first: count each word in each text; note how many texts use it; then weigh. "the" and "ship" appear everywhere and weigh little; "new" or "and" appear once and weigh most. The formula just says that: log-damped count times rarity.
-[click] Plus 187 stylometric rates from spaCy: surface, punctuation, 100 function words, POS tags, dependency labels.
-[click] Four separate representations, each with its own logistic regression. Character n-grams is our headline model; length-only is a control.
+RQ2: can a classifier trained on originals still name the original source, Human or one of six LLMs, after paraphrasing?
+[click] Our headline features are character n-grams: small pieces of words, 2 to 5 characters, which pick up spelling, morphology and punctuation habits. Each is weighted by how distinctive it is (TF-IDF).
+[click] Four representations, each with its own logistic regression: character n-grams, word n-grams, 187 style rates from spaCy, and a length-only control.
 -->
 
 ---
 clicks: 4
 section: RQ2
-kicker: RQ2 · Protocol
+kicker: RQ2 · Protocol and score
 heading: Train on originals, test on unseen articles
-badge: illustrative
-source: 'docs/protocol_rq2.md · port of Samer Ahmed''s protocol (pilot.attribution), 100% identical T0 predictions'
+badge: mixed
+source: 'docs/protocol_rq2.md · port of Samer Ahmed''s protocol (pilot.attribution) · matrix: Sam/results/rq2_attribution/full_confusion.csv (char n-grams, T0, shared opening removed, 7 datasets × 5 repeats pooled)'
 ---
 
 <ClassifierPipeline />
 
 <!--
-⏱ 0:25 · cumulative 3:50
+⏱ 0:35 · cumulative 3:40
 
-Each column is an article; T0 holds its seven source versions, T1–T3 the four paraphrasers' rewrites.
-[click] We split by article: a held-out article takes every one of its texts to the test side, so the classifier never matches a rewrite to content it trained on.
-[click] Training uses T0 originals only: it never sees a paraphrase. It learns one weight per feature for each source.
-[click] Then it scores the held-out originals and each paraphraser's T1, T2 and T3: seven probabilities, and the highest is the prediction. That is all the softmax formula says.
-[click] Repeat for every fold and five shufflings, 25 splits, with separate classifiers per dataset; macro-F1 over 7 sources, chance 0.143.
--->
+Each column is an article: T0 holds its seven source versions, T1–T3 the four paraphrasers' rewrites.
+[click] We split by article, so the classifier never meets a rewrite of something it trained on.
+[click] It trains on the originals only. It never sees a paraphrase.
+[click] Then it predicts the source of the held-out originals and of every paraphrase round. Five folds, five repeats, a separate classifier for each dataset.
+[click] On the originals it gets the diagonal right far more often than chance: macro-F1 0.70 against 0.14. Macro-F1 averages the F1 of the seven sources, so every source counts equally. LLaMA, Tsinghua and Human are confused with each other most.
 
----
-clicks: 4
-section: RQ2
-kicker: RQ2 · Evaluation
-heading: Precision, recall, F1 and macro-F1
-badge: mixed
-source: 'Toy 3-class example computed in the component · real matrix: Samer/results/rq2/confusion_counts.csv (char n-grams, T0)'
----
-
-<ConfusionExplainer />
-
-<!--
-⏱ 0:30 · cumulative 4:20
-
-[click] Twelve test texts drop into true-by-predicted cells. Gold dots are correct.
-[click] Precision for Human: of the texts we called Human, how many were? 4/6. Recall: of the truly Human texts, how many did we find? 4/5.
-[click] F1 is their harmonic mean; macro-F1 averages F1 over classes, so a rare class counts as much as a common one. Here 0.68.
-[click] The real task has seven sources. On XSum originals the classifier gets the diagonal right far more often than chance: macro-F1 0.43 vs 0.14. (Full corpus, with ~2,000 training originals per dataset: 0.70.)
+Backup: logistic regression, C = 10 for TF-IDF and 1 for stylometric, balanced class weights, never tuned; seed 6120. 16,682 originals × 5 repeats = 83,410 predictions in the matrix.
 -->
 
 ---
 clicks: 4
 section: RQ2
 kicker: RQ2 · Results
-heading: Paraphrasing erases the source
+heading: Paraphrasing weakens the source signal
 badge: actual
 source: 'Sam/results/rq2_attribution/full_scores.csv, full_rewriter_takeover.csv · 7 datasets pooled · char 2–5-grams · shared opening removed · 95% article bootstrap CIs'
 ---
@@ -268,15 +222,16 @@ source: 'Sam/results/rq2_attribution/full_scores.csv, full_rewriter_takeover.csv
 <AttributionCurves />
 
 <!--
-⏱ 0:40 · cumulative 5:00
+⏱ 0:40 · cumulative 4:20
 
-All seven datasets, 16,682 originals. Originals are identified at macro-F1 0.70.
+All seven datasets, 16,682 originals. Every LLM text starts with the first ~30 words of the human article, so we remove that shared opening from every text. Originals are identified at macro-F1 0.70.
 [click] After paraphrasing: Pegasus 0.46, PaLM 0.37, Dipper 0.30, ChatGPT 0.26 at T3. Round 1 does most of it, but the decline continues to T3 for every paraphraser.
 [click] Dotted lines: a classifier that only sees length. For Dipper, the text model is no better than length alone at T3: what survives is mostly length.
 [click] And ChatGPT does something different. 55% of its rewrites of non-OpenAI texts are attributed to OpenAI, against 4% of the originals, in every dataset (33–74%). The classifier is not just losing the source.
 [click] So: what if the original identity is not simply disappearing, but being replaced?
--->
 
+Backup: PaLM T3 rewrites are also attributed to OpenAI more often (18%); Dipper and Pegasus stay near the originals' rate (6%).
+-->
 ---
 clicks: 5
 section: RQ3
@@ -289,7 +244,7 @@ source: 'Steps 0–4: 60 synthetic documents, 3 features (data/illustrative_clou
 <FeatureSpace3D />
 
 <!--
-⏱ 0:20 · cumulative 5:20
+⏱ 0:20 · cumulative 4:40
 
 RQ3 flips the question: given a rewrite, which paraphraser produced it? To answer it we describe each text by numbers.
 [click] One feature, average sentence length: the document is a position on a line.
@@ -305,13 +260,13 @@ section: RQ3
 kicker: RQ3 · A lens, not the classifier
 heading: How PCA flattens a cloud
 badge: illustrative
-source: 'The 60 synthetic documents of slide 13 · standardisation, correlation matrix, eigenvectors, variances and projections computed exactly in the component (utils/geom3d.ts)'
+source: 'The 60 synthetic documents of slide 11 · standardisation, correlation matrix, eigenvectors, variances and projections computed exactly in the component (utils/geom3d.ts)'
 ---
 
 <Pca3D />
 
 <!--
-⏱ 0:35 · cumulative 5:55
+⏱ 0:35 · cumulative 5:15
 
 Same 60 synthetic documents as before.
 [click] First, centre the cloud on its mean and put every feature in standard-deviation units, so no feature dominates because of its unit.
@@ -334,7 +289,7 @@ source: 'PCA scores from presentation/data/pca_rq3.json (scripts/compute_pca.py)
 <PcaFingerprints />
 
 <!--
-⏱ 0:30 · cumulative 6:25
+⏱ 0:30 · cumulative 5:45
 
 Now the real data: 2,136 rewrites from the matched XSum cohort, 187 features each, PCA fitted once on all of them, without labels. The first two components hold under 10% of the variance.
 [click] Colour each rewrite by its paraphraser, after the fit. They overlap heavily: in an ordinary PCA you can't see the fingerprints.
@@ -357,7 +312,7 @@ source: 'Sam/results/rq3_fingerprint/scores_main.csv, scores_cross_round.csv, pe
 <FingerprintResults />
 
 <!--
-⏱ 0:35 · cumulative 7:00
+⏱ 0:35 · cumulative 6:20
 
 Note the scope: this is the matched XSum cohort, 178 documents, not the full corpus of RQ1 and RQ2. Chance is 0.25.
 [click] Every model identifies the paraphraser well above chance, and every model improves round by round: stylometric 0.67 → 0.70 → 0.73. Adjacent-round CIs overlap: 31 articles.
@@ -378,7 +333,7 @@ source: 'Design only: presentation/data/manual/multilingual_extension.json · no
 <CrossLingualFlow />
 
 <!--
-⏱ 0:30 · cumulative 7:30
+⏱ 0:30 · cumulative 6:50
 
 Everything so far stayed in English. The next step we propose:
 [click] Take English documents with known authorship, Human or AI.
@@ -399,7 +354,7 @@ source: 'Design only · results slots read from data/manual/multilingual_extensi
 <CrossLingualDesign />
 
 <!--
-⏱ 0:30 · cumulative 8:00
+⏱ 0:30 · cumulative 7:20
 
 [click] Condition 1, the reference: train and test in English.
 [click] Condition 2, zero-shot: train in English, test on translations. Does the authorship signal survive translation without retraining?
@@ -411,13 +366,13 @@ source: 'Design only · results slots read from data/manual/multilingual_extensi
 clicks: 4
 section: Conclusion
 bare: true
-source: 'Summary of slides 8, 12 and 16 · the qualified numbers are in the speaker notes'
+source: 'Summary of slides 7, 10 and 14 · the qualified numbers are in the speaker notes'
 ---
 
 <ShipScene mode="finale" />
 
 <!--
-⏱ 1:00 · cumulative 9:00 (+1:00 buffer = 10:00)
+⏱ 1:00 · cumulative 8:20 (+1:40 buffer = 10:00)
 
 Back to the ship. Every plank has been replaced.
 [click] Meaning survives. After three paraphrases, sentence-embedding similarity (MPNet) still keeps 0.68–0.86 of the way from an unrelated text to the original, while exact wording (BLEU) keeps 0.07–0.31. BERTScore sits only slightly above style (+0.01 to +0.10), so "meaning" here means the overall content, not the exact phrasing.
@@ -441,21 +396,6 @@ source: 'Sam/results/sot_analysis/decay_curves.csv · all 7 datasets · retained
 
 <!--
 Supplementary. Meaning metrics (MPNet, E5) compress differences; BERTScore and lexical metrics separate paraphrasers more. Entity/number recall are heuristics: a paraphrased name counts as a loss.
--->
-
----
-clicks: 1
-section: Appendix
-kicker: Supplementary · translation vs paraphrase
-heading: Round-trip translation keeps more
-badge: actual
-source: 'Sam/results/sot_analysis/translation_vs_paraphrase_T3_gap.csv · Sam/results/rq2_attribution/family_gap_T3.csv · 178 XSum originals'
----
-
-<FamilyGapChart />
-
-<!--
-Supplementary. On the same 178 XSum originals, EN→ES→EN translation preserves more on every RQ1 metric and keeps more of the source signal (RQ2). Narrow comparison: one dataset, one language pair, 31 articles.
 -->
 
 ---

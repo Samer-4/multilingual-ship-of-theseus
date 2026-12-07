@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Slide 18: the three detection conditions of the proposed extension. Reads results.multilingual (copied from
+// Slide 16: the three detection conditions of the proposed extension. Reads results.multilingual (copied from
 // data/manual/multilingual_extension.json). While a result is null the slot is drawn as an empty dashed frame labelled
 // "not run"; add {f1, lo, hi} to the JSON and re-run build_data.py and it becomes a bar with a CI, no code change.
 import { computed, ref } from 'vue'

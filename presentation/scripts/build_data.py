@@ -8,7 +8,7 @@ Standard library only (no pandas), so it runs with any Python >= 3.9:
     python3 presentation/scripts/build_data.py            # from the repo root
     npm run data                                          # from presentation/
 
-Inputs (read-only): Sam/results/{sot_analysis,rq2_attribution,rq3_fingerprint}/*.csv, Samer/results/rq2/*.csv
+Inputs (read-only): Sam/results/{sot_analysis,rq2_attribution,rq3_fingerprint}/*.csv
 and the hand-maintained presentation/data/manual/multilingual_extension.json. Optional inputs that do not exist yet
 (for example full-corpus RQ3 scores) are reported under _meta.missing and leave the matching field null.
 
@@ -23,7 +23,6 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 SAM = REPO / "Sam" / "results"
-SAMER = REPO / "Samer" / "results"
 OUT = REPO / "presentation" / "data" / "results.json"
 MANUAL = REPO / "presentation" / "data" / "manual"
 
@@ -115,7 +114,6 @@ def rq1():
     share = {PARAPHRASERS.get(r["variant"], r["variant"]): {"chrf": num(r["round-1 share of T3 loss (chrf)"], 3),
                                                             "bertscore": num(r["round-1 share of T3 loss (bertscore_f1_rescaled)"], 3)}
              for r in read(SAM / "sot_analysis/convergence_round1_share.csv")}
-    tvp = read(SAM / "sot_analysis/translation_vs_paraphrase_T3_gap.csv")
     return {
         "curves": curves,
         "n_originals": n_orig.pop(),
@@ -125,10 +123,6 @@ def rq1():
         "decay_gap": decay_gap,
         "floors": floors,
         "round1_share": share,
-        "translation_vs_paraphrase_T3": [{"metric": r["metric"], "translation": num(r["translation"]),
-                                          "paraphrase": num(r["paraphrase"]), "gap": num(r["gap"]),
-                                          "lo": num(r["ci_low"]), "hi": num(r["ci_high"]), "n_docs": int(r["n_docs"])}
-                                         for r in tvp],
     }
 
 
@@ -172,21 +166,22 @@ def rq2():
             trunc.setdefault(r["ablation"], {}).setdefault(r["model"], {}).setdefault(
                 PARAPHRASERS.get(r["rewriter"], r["rewriter"]), {})[r["stage"]] = num(r["macro_f1"])
 
-    # Samer's confusion counts: char n-grams, full text, his 193-document matched cohort, T0, 5 repeats pooled.
-    conf_rows = read(SAMER / "rq2/confusion_counts.csv")
-    cm = {(r["true"], r["predicted"]): int(r["count"]) for r in conf_rows
-          if r["translator"] == "original" and r["stage"] == "T0" and r["model"] == "tfidf_char"}
-    counts = [[cm[(t, p)] for p in SOURCES] for t in SOURCES]
+    # Full-corpus confusion counts: char n-grams, shared opening removed, originals (T0), 7 datasets and 5 repeats
+    # pooled (Sam/scripts/rq2_confusion.py from the out-of-fold predictions of rq2_full.py).
+    cm = {(r["true"], r["predicted"]): int(r["count"]) for r in read(SAM / "rq2_attribution/full_confusion.csv")
+          if r["dataset"] == "all" and r["model"] == "tfidf_char" and r["ablation"] == "opening_removed"
+          and r["rewriter"] == "original" and r["stage"] == "T0"}
+    counts = [[cm.get((t, p), 0) for p in SOURCES] for t in SOURCES]
     f1s = []
     for i in range(7):
         tp, col, row = counts[i][i], sum(counts[k][i] for k in range(7)), sum(counts[i])
         pr, rc = (tp / col if col else 0), tp / row
         f1s.append(2 * pr * rc / (pr + rc) if pr + rc else 0)
-    samer_scores = read(SAMER / "rq2/scores.csv")
-    reported = next(float(r["macro_f1"]) for r in samer_scores if r["model"] == "tfidf_char" and
-                    r["translator"] == "original" and r["cohort"] == "matched")
-    check("rq2: Samer confusion counts reproduce his T0 macro-F1", abs(sum(f1s) / 7 - reported) < 0.01,
+    reported = out["opening_removed"]["tfidf_char"]["original"][0]["f1"]
+    check("rq2: full-corpus confusion counts reproduce the T0 macro-F1", abs(sum(f1s) / 7 - reported) < 0.005,
           f"{sum(f1s) / 7:.4f} pooled vs {reported:.4f} mean over repeats")
+    check("rq2: confusion counts = originals x repeats", sum(map(sum, counts)) == n_texts * repeats,
+          f"{sum(map(sum, counts))} vs {n_texts} x {repeats}")
 
     matched = {}
     for r in read(SAM / "rq2_attribution/scores.csv"):
@@ -194,9 +189,6 @@ def rq2():
         matched.setdefault(r["ablation"], {}).setdefault(r["model"], {}).setdefault(rw, []).append(
             {"stage": r["stage"], "f1": num(r["macro_f1"]), "lo": num(r["macro_f1_ci_low"]),
              "hi": num(r["macro_f1_ci_high"]), "retained": num(r["retained"])})
-    fam_gap = [{"ablation": r["ablation"], "model": r["model"], "translation": num(r["translation"]),
-                "paraphrase": num(r["paraphrase"]), "gap": num(r["gap"]), "lo": num(r["ci_low"]),
-                "hi": num(r["ci_high"])} for r in read(SAM / "rq2_attribution/family_gap_T3.csv")]
     return {
         "chance": chance,
         "full": out,
@@ -209,10 +201,9 @@ def rq2():
         "truncated": trunc,
         "confusion_T0": {"labels": SOURCES, "counts": counts, "per_class_f1": [round(f, 4) for f in f1s],
                          "macro_f1_pooled": round(sum(f1s) / 7, 4), "macro_f1_reported": round(reported, 4),
-                         "scope": "Samer's RQ2: XSum matched cohort (193 documents, 31 articles), char 2-5-gram "
-                                  "TF-IDF + logistic regression, full text, originals (T0), 5 repeats pooled"},
+                         "scope": "full corpus: 7 datasets, 16,682 originals (T0), char 2-5-gram TF-IDF + logistic "
+                                  "regression, shared opening removed, 5 repeats pooled"},
         "matched": matched,
-        "family_gap_T3": fam_gap,
     }
 
 
@@ -261,7 +252,19 @@ def rq3():
 
 
 if __name__ == "__main__":
-    r1, r2, r3 = rq1(), rq2(), rq3()
+    r1, r2 = rq1(), rq2()
+    stale = []
+    try:
+        r3 = rq3()
+    except (KeyError, FileNotFoundError) as e:
+        # Sam/results/rq3_fingerprint was re-run paraphrase-only (184-document XSum set, no translator tables), so the
+        # RQ3 builder no longer matches its inputs. Until the RQ3 slides are rebuilt, keep the previous RQ3 block (and
+        # its checks) from the existing results.json, and say so in _meta.stale.
+        prev = json.loads(OUT.read_text())
+        r3 = prev["rq3"]
+        checks.extend(c for c in prev["_meta"]["checks"] if c["check"].startswith("rq3"))
+        stale.append({"section": "rq3", "reason": f"{type(e).__name__}: {e}", "kept_from": prev["_meta"]["generated"]})
+        print(f"WARNING: rq3 inputs changed ({type(e).__name__}: {e}); kept the previous rq3 block")
     check("corpus: RQ1 and RQ2 cohorts are the same originals", r1["n_originals"] == r2["full_meta"]["n_originals"],
           f'{r1["n_originals"]} vs {r2["full_meta"]["n_originals"]}')
     n_variants = 4 + len(VARIANTS)
@@ -271,7 +274,7 @@ if __name__ == "__main__":
     out = {
         "_meta": {"generated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                   "generator": "presentation/scripts/build_data.py", "sources": sources, "missing": missing,
-                  "checks": checks},
+                  "stale": stale, "checks": checks},
         "corpus": {
             "datasets": DATASETS, "sources": SOURCES, "paraphrasers": list(PARAPHRASERS.values()),
             "intensity_variants": VARIANTS, "rounds": ["T0", "T1", "T2", "T3"],

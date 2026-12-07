@@ -1,15 +1,14 @@
 <script setup lang="ts">
-// Slide 7: the retained scale (docs/metric_standard.md, pilot.metrics.retained). Three raw metric axes with their
+// Slide 6: the retained scale (docs/metric_standard.md, pilot.metrics.retained). Three raw metric axes with their
 // actual XSum floors (mean over 200 unrelated T0 pairs; median for word edit rate) slide and stretch so that
 // "unrelated" lands on 0 and "identical" on 1. The distance axis flips. The gold example values are illustrative;
-// they are visible from the start so the audience sees them carried onto the shared scale. The formula's terms are
-// coloured like the marks they refer to (gold = the score, grey ring = floor, ivory = identical).
+// they are visible from the start so the audience sees them carried onto the shared scale. The formulas
+// ((s - floor)/(1 - floor) for similarities, (floor - d)/floor for distances) are in the speaker notes.
 import { ref } from 'vue'
 import { gsap } from 'gsap'
 import { useStepTimeline } from '../../composables/useStepTimeline'
 import { C } from '../../theme/tokens'
 import { results } from '../../data'
-import Tex from '../core/Tex.vue'
 
 const root = ref<SVGSVGElement>()
 const F = results.rq1.floors.xsum
@@ -81,17 +80,15 @@ useStepTimeline(root, (tl) => {
       <text :x="X1" y="398" text-anchor="middle" font-size="15" fill="#efe6d2">1 = identical to T0</text>
       <text x="64" y="377" font-size="15" letter-spacing="1.5" fill="#6f7d94">RETAINED</text>
     </g>
-    <foreignObject x="64" y="414" width="1150" height="126">
-      <div class="formula fr"><Tex :expr="`\\text{similarity: }\\ \\text{retained}=\\dfrac{{\\color{#f2c14e}s}-{\\color{#aab5c7}\\text{floor}}}{{\\color{#efe6d2}1}-{\\color{#aab5c7}\\text{floor}}}`" /></div>
-      <div class="formula fr2"><Tex :expr="`\\text{distance: }\\ \\text{retained}=\\dfrac{{\\color{#aab5c7}\\text{floor}}-{\\color{#f2c14e}d}}{{\\color{#aab5c7}\\text{floor}}}`" /></div>
-      <div class="formula plainN">In plain words: retained 0.62 means the rewrite sits 62% of the way from an unrelated text (0) to an identical copy (1).</div>
-      <div class="formula fn">floor = per-dataset mean over 200 unrelated T0 pairs (median for word edit rate); XSum shown. Values below 0 are possible. Gold values are illustrative.</div>
+    <foreignObject x="64" y="430" width="1150" height="100">
+      <div class="formula plainN">Every metric now reads the same way: <b>0.62</b> means the rewrite sits 62% of the way from an unrelated text to an identical copy.</div>
+      <div class="formula fn">0 = the typical score between two unrelated originals of the same dataset (XSum floors shown). Gold values are illustrative.</div>
     </foreignObject>
   </svg>
 </template>
 
 <style scoped>
-.fr, .fr2 { display: inline-block; font-size: 22px; margin-right: 60px; color: var(--ink); }
-.plainN { font-size: 15.5px; color: var(--ink); margin-top: 4px; font-family: var(--sans); }
-.fn { font-size: 13.5px; color: var(--ink3); margin-top: 6px; font-family: var(--sans); }
+.plainN { font-size: 17px; color: var(--ink); font-family: var(--sans); }
+.plainN b { color: var(--gold); font-weight: 600; }
+.fn { font-size: 13.5px; color: var(--ink3); margin-top: 8px; font-family: var(--sans); }
 </style>
