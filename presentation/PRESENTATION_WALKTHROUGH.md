@@ -6,25 +6,25 @@ A click-by-click description of the deck as implemented (`slides.md` + `componen
 
 - *Click n* is the state Slidev reaches after the n-th press of → (or space). Going back plays the same step in reverse. Entering a slide from the next one shows its last state.
 - Every number below is the one displayed on the slide, read from `data/results.json`, `data/examples.json` or `data/pca_rq3.json` (or computed in the component from those files). If the data files are regenerated, the numbers on the slides change with them. This document then needs the same update.
-- **Evidence** uses the badge vocabulary of the deck: *actual* (a committed research result), *computed* (computed from research data for this deck), *exploratory* (computed for this deck as a visual exploration, not a research result), *illustrative* (a toy or synthetic example), *proposed* (a design with no results).
+- Only the exploratory (slide 11) and proposed (slides 13–14) slides carry a badge; the others have none.
 - Paraphraser colours and markers are fixed on every slide: ChatGPT green circle, PaLM blue square, Dipper orange triangle, Pegasus pink diamond. Ivory always means "the original (T0)", gold means "the thing to look at" (a match, a maximum, a principal component).
 
-**Timing.** 8:10 of content + 1:50 buffer (the method slides are in the appendix).
+**Timing.** 7:20 of content + 2:40 buffer (methods and two extra findings are in the appendix).
 
 | Section | Slides | Time |
 |---|---|---|
 | Intro | 1–3 | 1:00 |
-| RQ1 | 4–6 | 1:20 |
-| RQ2 | 7–10 | 1:50 |
-| RQ3 | 11–14 | 2:00 |
-| Multilingual | 15–16 | 1:00 |
-| Conclusion | 17 | 1:00 |
+| RQ1 | 4–5 | 0:55 |
+| RQ2 | 6–8 | 1:25 |
+| RQ3 | 9–12 | 2:00 |
+| Multilingual | 13–14 | 1:00 |
+| Conclusion | 15 | 1:00 |
 
 ---
 
 ## 1 · The Ship of Theseus
 
-- **Section:** Intro · **Time:** 0:20 (cumulative 0:20) · **Clicks:** 4 · **Evidence:** original illustration (no data)
+- **Section:** Intro · **Time:** 0:20 (cumulative 0:20) · **Clicks:** 4
 - **Initially visible:** full-bleed title slide. Left: "CS 6120 · Natural Language Processing", title *The Ship of Theseus*, subtitle *What remains of a text after it is rewritten?*, authors. Below: "ORIGINAL PLANKS REMAINING 42 / 42" and a row of four round markers T0–T3 (T0 dark wood, T1–T3 faint). Right: an SVG sailing ship whose hull is made of 42 dark (old) planks, sails and an ivory flag, waves underneath.
 
 | Click | What happens |
@@ -40,7 +40,7 @@ A click-by-click description of the deck as implemented (`slides.md` + `componen
 
 ## 2 · What if the ship were a document?
 
-- **Section:** Intro · **Time:** 0:20 (0:40) · **Clicks:** 4 · **Evidence:** actual (a real corpus chain; retention computed with the research definition)
+- **Section:** Intro · **Time:** 0:20 (0:40) · **Clicks:** 4
 - **Initially visible:** a simplified ship: an ivory sail and four stacked wooden planks in the middle of the stage.
 
 | Click | What happens |
@@ -58,7 +58,7 @@ A click-by-click description of the deck as implemented (`slides.md` + `componen
 
 ## 3 · 7 datasets · 7 sources · 4 paraphrasers · 3 rounds
 
-- **Section:** Intro · **Time:** 0:20 (1:00) · **Clicks:** 4 · **Evidence:** actual counts
+- **Section:** Intro · **Time:** 0:20 (1:00) · **Clicks:** 4
 - **Initially visible:** heading only (empty stage).
 
 | Click | What happens |
@@ -73,7 +73,7 @@ A click-by-click description of the deck as implemented (`slides.md` + `componen
 
 ## 4 · Wording goes first; meaning lasts longest
 
-- **Section:** RQ1 · **Time:** 0:30 (1:30) · **Clicks:** 3 · **Evidence:** actual (7 datasets, 16,682 originals, 95% article-bootstrap CIs)
+- **Section:** RQ1 · **Time:** 0:30 (1:30) · **Clicks:** 3
 - **Initially visible:** four empty panels, T0 = 1: Wording · BLEU, Style, Meaning · BERTScore, Meaning · MPNet, and the scale note "Every metric is rescaled: 1 = identical to T0, 0 = as different as an unrelated original · bands: 95% CIs".
 
 | Click | What happens |
@@ -86,7 +86,7 @@ A click-by-click description of the deck as implemented (`slides.md` + `componen
 
 ## 5 · Punctuation goes first; names and numbers thin out
 
-- **Section:** RQ1 · **Time:** 0:25 (1:55) · **Clicks:** 2 · **Evidence:** actual (T3, retained scale, 7 datasets)
+- **Section:** RQ1 · **Time:** 0:25 (1:55) · **Clicks:** 2
 - **Initially visible:** paraphraser legend; left "STYLE KEPT AT T3" with five empty tracks (surface, function words, syntax, character, punctuation).
 
 | Click | What happens |
@@ -96,21 +96,9 @@ A click-by-click description of the deck as implemented (`slides.md` + `componen
 
 - **Caveats:** entity and number recall are heuristics: a paraphrased name counts as a loss.
 
-## 6 · How hard you paraphrase matters
+## 6 · Four classifiers guess the source
 
-- **Section:** RQ1 · **Time:** 0:25 (2:20) · **Clicks:** 2 · **Evidence:** actual (intensity settings and per-round edit rates)
-- **Initially visible:** headings only.
-
-| Click | What happens |
-|---|---|
-| 1 | Left "KEPT AT T3, BY PARAPHRASE STRENGTH": bars for wording / style / meaning: Pegasus slight 0.64 / 0.80 / 0.92, Pegasus full 0.26 / 0.47 / 0.80, Dipper low 0.32 / 0.64 / 0.88, Dipper default 0.07 / 0.36 / 0.68, Dipper high 0.00 / −0.23 / −0.11. "A light paraphrase keeps most of the text · Dipper's strongest setting ends no closer to the original than an unrelated text". |
-| 2 | Right "WORDS CHANGED EACH ROUND": T0→T1, T1→T2, T2→T3 lines (ChatGPT 71 → 41 → 36%, PaLM 53 → 26 → 19%, Pegasus 53 → 39 → 33%, Dipper 88 → 86 → 83%). "Dipper never settles · It rewrites 83–88% of the words every round; the others slow down". |
-
-- **Transition:** "ChatGPT keeps the meaning but rewrites in its own voice. Can we still tell who wrote the original?"
-
-## 7 · Four classifiers guess the source
-
-- **Section:** RQ2 · **Time:** 0:25 (2:45) · **Clicks:** 3 · **Evidence:** actual (one real item, eli5-16773, written by a Human; real features computed with `pilot.attribution`; real full-corpus predictions, vote over 5 repeats; `data/rq2_example.json`)
+- **Section:** RQ2 · **Time:** 0:25 (2:20) · **Clicks:** 3
 - **Initially visible:** "ELI5 ANSWER · WRITTEN BY A HUMAN · ORIGINAL (T0)" and the text, with the shared opening in grey ("removed before classifying"); four empty cards: Character n-grams (gold, headline), Word n-grams, Style rates, Length only.
 
 | Click | What happens |
@@ -121,9 +109,9 @@ A click-by-click description of the deck as implemented (`slides.md` + `componen
 
 - **Caveats:** an illustrative pick (chosen because it shows the pattern); the n-grams shown occur in the text but are not the model's top weights.
 
-## 8 · Paraphrasing weakens the source signal
+## 7 · Paraphrasing weakens the source signal
 
-- **Section:** RQ2 · **Time:** 0:30 (3:15) · **Clicks:** 2 · **Evidence:** actual (7 datasets pooled, char 2–5-grams, shared opening removed, 95% article-bootstrap CIs)
+- **Section:** RQ2 · **Time:** 0:30 (2:50) · **Clicks:** 2
 - **Initially visible:** an empty chart: source macro-F1 vs T0–T3, chance at 0.14, "originals 0.70" at T0, footnote "char n-grams · 16,682 originals, 7 datasets · the opening every text shares with the human article is removed".
 
 | Click | What happens |
@@ -131,22 +119,9 @@ A click-by-click description of the deck as implemented (`slides.md` + `componen
 | 1 | Four curves draw: T1 / T2 / T3 = ChatGPT 0.304 / 0.281 / **0.258** · PaLM 0.425 / 0.386 / **0.370** · Dipper 0.389 / 0.329 / **0.296** · Pegasus 0.521 / 0.476 / **0.456**. "Round 1 removes most of the signal; it keeps falling to T3". |
 | 2 | Right "Source signal kept at T3 · share of the originals' lead over chance": Pegasus **56%**, PaLM 41%, Dipper 28%, ChatGPT **21%**. "Pegasus keeps about half; ChatGPT about a fifth · Pegasus keeps the most in every dataset; ChatGPT the least in 6 of 7". |
 
-## 9 · The leftover source signal is mostly text length
+## 8 · ChatGPT relabels its input as its own family
 
-- **Section:** RQ2 · **Time:** 0:25 (3:40) · **Clicks:** 3 · **Evidence:** actual (full corpus, macro-F1 at T3; originals at T0)
-- **Initially visible:** legend (full text · length only · cut to 50 words), axis, chance line, rows for originals and each paraphraser.
-
-| Click | What happens |
-|---|---|
-| 1 | Full-text bars: originals 0.70, ChatGPT 0.26, PaLM 0.37, Dipper 0.30, Pegasus 0.46. |
-| 2 | Dashed length-only bars: 0.42, 0.19, 0.26, 0.30, 0.35. "Length alone gets most of the way · For Dipper the text adds nothing: gain 0.00 at T3". |
-| 3 | Faded "cut to 50 words" bars: 0.50, 0.16, 0.22, 0.19, 0.34. "Cut to 50 words, only Pegasus keeps a clear signal · ChatGPT, PaLM and Dipper fall to 0.16–0.22, near chance (0.14)". |
-
-- **Caveats:** truncation doesn't remove length completely (short texts, sentence statistics), so cut originals still reach 0.50.
-
-## 10 · ChatGPT relabels its input as its own family
-
-- **Section:** RQ2 · **Time:** 0:30 (4:10) · **Clicks:** 4 · **Evidence:** actual (T3, char n-grams, shared opening removed)
+- **Section:** RQ2 · **Time:** 0:30 (3:20) · **Clicks:** 4
 - **Initially visible:** "TEXTS ATTRIBUTED TO OPENAI · TRUE SOURCE NOT OPENAI" with dataset rows (eli5, cmv, wp, tldr, sci_gen, xsum, yelp, all 7).
 
 | Click | What happens |
@@ -158,9 +133,9 @@ A click-by-click description of the deck as implemented (`slides.md` + `componen
 
 - **Transition:** the question itself → RQ3: "Can we identify the paraphraser?"
 
-## 11 · Every document is a point in feature space
+## 9 · Every document is a point in feature space
 
-- **Section:** RQ3 · **Time:** 0:20 (4:30) · **Clicks:** 5 · **Evidence:** mixed. Clicks 0–4 are illustrative (60 synthetic documents, `data/illustrative_cloud.ts`; label at top right: "illustrative: synthetic documents, 3 features"). Click 5 shows actual dimensionality and one real feature row.
+- **Section:** RQ3 · **Time:** 0:20 (3:40) · **Clicks:** 5
 - **Initially visible:** left, a schematic card "DOCUMENT A" (grey text lines) with an arrow to an empty column vector. Caption: "A document is a list of numbers: its features."
 
 | Click | What happens |
@@ -173,11 +148,11 @@ A click-by-click description of the deck as implemented (`slides.md` + `componen
 
 - **Intuition:** a feature = a dimension; a text = a point; many texts = a cloud; 187 dimensions cannot be seen directly.
 - **Caveats:** the three features, their values and the cloud are synthetic. The 187-axis "hedgehog" is a picture of high dimensionality, not data. The strip is real (`pca_rq3.json → matrix_sample`, z-scores clipped to ±3).
-- **Transition:** slide 12 opens on exactly this cloud and camera (without the 187 axes): "So how do we look at it?"
+- **Transition:** slide 10 opens on exactly this cloud and camera (without the 187 axes): "So how do we look at it?"
 
-## 12 · How PCA flattens a cloud
+## 10 · How PCA flattens a cloud
 
-- **Section:** RQ3 · **Time:** 0:35 (5:05) · **Clicks:** 6 · **Evidence:** illustrative (the same 60 synthetic documents; standardisation, correlation matrix, eigenvectors, variances and projections computed exactly in the component). Label at bottom right: "illustrative: the 60 synthetic documents of the previous slide · PCA computed exactly".
+- **Section:** RQ3 · **Time:** 0:35 (4:15) · **Clicks:** 6
 - **Initially visible:** the 3-D cloud on its three raw feature axes (same camera as the end of slide 11). Left: a five-step recipe, all steps dimmed.
 
 | Click | What happens |
@@ -194,9 +169,9 @@ A click-by-click description of the deck as implemented (`slides.md` + `componen
 - **Caveats:** illustrative data. PCA is unsupervised: it uses no paraphraser labels and does not try to separate groups.
 - **Transition:** "Now the real cloud: 187 dimensions, 2,136 rewrites."
 
-## 13 · PCA on our rewrites
+## 11 · PCA on our rewrites
 
-- **Section:** RQ3 · **Time:** 0:30 (5:35) · **Clicks:** 4 · **Evidence:** exploratory (real PCA computed for this deck from the research features, `scripts/compute_pca.py`; not a committed research result)
+- **Section:** RQ3 · **Time:** 0:30 (4:45) · **Clicks:** 4
 - **Initially visible:** left, a scatter of all **2,136** real rewrites in grey (178 documents × 4 paraphrasers × T1–T3), positioned by the raw PCA. Axes "PC1 · 5.9% of the variance", "PC2 · 3.8%"; under the frame "full range shown: no point clipped". Right: "187 stylometric features per rewrite → 2 components · 2,136 rewrites = 178 documents × 4 paraphrasers × 3 rounds · matched XSum cohort, 31 articles · PCA fitted once, without labels". Caption: "Each dot is one real rewrite… Together they hold only 9.7% of the variance."
 
 | Click | What happens |
@@ -210,9 +185,9 @@ A click-by-click description of the deck as implemented (`slides.md` + `componen
 - **Caveats:** 2-D views hold ~10% of the variance; colours are applied after fitting. Document-centring needs all of a document's rewrites, so it is a visualisation device, not something the classifier does. The last view is a disclosed zoom: 9 extreme rewrites are clipped by the frame, never pinned to its edge.
 - **Transition:** "Pictures suggest; the classifier measures."
 
-## 14 · The rewriter leaves its own signature
+## 12 · The rewriter leaves its own signature
 
-- **Section:** RQ3 · **Time:** 0:35 (6:10) · **Clicks:** 4 · **Evidence:** actual (matched XSum cohort: 178 documents, 31 articles; chance 0.25)
+- **Section:** RQ3 · **Time:** 0:35 (5:20) · **Clicks:** 4
 - **Initially visible:** axes "Which paraphraser wrote it? macro-F1 by round" (T1–T3), chance line 0.25; footer note "Matched XSum cohort: 178 documents · 31 articles · 2,136 rewritten texts · 5 folds × 5 shufflings · 95% article-bootstrap CIs (≈ ±0.04). Full-corpus RQ3 has not been run yet."
 
 | Click | What happens |
@@ -225,9 +200,9 @@ A click-by-click description of the deck as implemented (`slides.md` + `componen
 - **Caveats:** one dataset (XSum), 31 articles, so adjacent-round CIs overlap. Part of the fingerprint is length. The paraphraser-vs-translator difference holds for stylometric features but not for char n-grams (−0.05, CI includes 0). Full-corpus RQ3 is not yet available.
 - **Transition:** "Everything so far stayed in English. What happens across languages?"
 
-## 15 · Can linguistic identity cross languages?
+## 13 · Can linguistic identity cross languages?
 
-- **Section:** Multilingual · **Time:** 0:30 (6:40) · **Clicks:** 4 · **Evidence:** proposed (design only; no forward-translation experiment has been run)
+- **Section:** Multilingual · **Time:** 0:30 (5:50) · **Clicks:** 4
 - **Initially visible:** heading only.
 
 | Click | What happens |
@@ -240,9 +215,9 @@ A click-by-click description of the deck as implemented (`slides.md` + `componen
 - **Caveats:** languages other than Spanish, the translators, the Human-vs-AI task and the metric are placeholders (`data/manual/multilingual_extension.json`).
 - **Transition:** "How would we test it?"
 
-## 16 · Three ways to test cross-lingual detection
+## 14 · Three ways to test cross-lingual detection
 
-- **Section:** Multilingual · **Time:** 0:30 (7:10) · **Clicks:** 4 · **Evidence:** proposed (all result slots empty)
+- **Section:** Multilingual · **Time:** 0:30 (6:20) · **Clicks:** 4
 - **Initially visible:** heading only.
 
 | Click | What happens |
@@ -255,9 +230,9 @@ A click-by-click description of the deck as implemented (`slides.md` + `componen
 - **Caveats:** a design, not a finding. Filling `conditions[*].results` in the JSON and running `npm run data` turns the slots into bars with CIs automatically.
 - **Transition:** "Back to the ship."
 
-## 17 · What remains of the ship?
+## 15 · What remains of the ship?
 
-- **Section:** Conclusion · **Time:** 1:00 (8:10) · **Clicks:** 4 · **Evidence:** summary only (no numbers on the slide; the qualified numbers are in the speaker notes). No badge.
+- **Section:** Conclusion · **Time:** 1:00 (7:20) · **Clicks:** 4
 - **Initially visible:** the ship from slide 1, in the same position, but with every plank new (light wood) and the original ivory flag on the mast. Left: "CONCLUSION", *What remains of the ship?*, "Every plank replaced: 0 of 42 originals remain".
 
 | Click | What happens |
@@ -277,9 +252,9 @@ A click-by-click description of the deck as implemented (`slides.md` + `componen
 
 Moved out of the main talk (every group shares this setup). Same content as before; no time budget.
 
-### A1 (slide 18) · BLEU counts shared words; BERTScore matches meaning
+### A1 (slide 16) · BLEU counts shared words; BERTScore matches meaning
 
-- **Section:** RQ1 · **Clicks:** 4 · **Evidence:** illustrative (toy pairs; BLEU computed in the component and checked against sacrebleu 2.5.1; BERTScore cells are real roberta-large layer-17 cosines and the score is bert_score 0.3.12's own output)
+- **Section:** RQ1 · **Clicks:** 4
 - **Initially visible:** two halves. Left, "WORDING · BLEU": T0 *"the old ship sailed across the dark sea"* and T1 *"the old ship sailed over the sea"* as boxed tokens. Right, "MEANING · BERTSCORE": T0 *"The old ship crossed the stormy sea."* and T1 *"An ancient vessel sailed across rough waters."* as plain text.
 
 | Click | What happens |
@@ -293,9 +268,9 @@ Moved out of the main talk (every group shares this setup). Same content as befo
 - **Caveats:** sentence-level toy pairs; the research scores whole documents and reports both on the retained scale (slide 4 note). The BLEU formula (brevity penalty × geometric mean) and the BERTScore P/R/F1 details are in the speaker notes.
 - **Transition:** "Wording and meaning are two things a rewrite can keep. The third is style."
 
-### A2 (slide 19) · Style is how something is written
+### A2 (slide 17) · Style is how something is written
 
-- **Section:** RQ1 · **Clicks:** 3 · **Evidence:** illustrative → actual (real spaCy parse of a toy sentence; actual ChatGPT T3 family scores)
+- **Section:** RQ1 · **Clicks:** 3
 - **Initially visible:** the toy sentence *"However, the old ship still sails the same sea."* as boxed tokens.
 
 | Click | What happens |
@@ -307,9 +282,9 @@ Moved out of the main talk (every group shares this setup). Same content as befo
 - **Caveats:** the 11 underlying comparison measures are in the speaker notes; everything fitted uses held-out reference texts.
 - **Transition:** "So what survives three rounds?"
 
-### A3 (slide 20) · Train on originals, test on unseen articles
+### A3 (slide 18) · Train on originals, test on unseen articles
 
-- **Section:** RQ2 · **Clicks:** 4 · **Evidence:** schematic → actual (full-corpus T0 confusion matrix)
+- **Section:** RQ2 · **Clicks:** 4
 - **Initially visible:** 15 article columns; T0 holds each article's 7 source versions, T1–T3 the 4 paraphrasers' rewrites.
 
 | Click | What happens |
@@ -320,6 +295,35 @@ Moved out of the main talk (every group shares this setup). Same content as befo
 | 4 | Right: the real 7 × 7 matrix "Originals: true source → predicted source" (row %, diagonal Human 65, BigScience 81, Eleuther-AI 84, LLAMA 53, OpenAI 89, PaLM 61, Tsinghua 55). "macro-F1 **0.70** on originals · chance 0.14 · macro-F1 averages the F1 of the 7 sources, so every source counts equally." |
 
 - **Caveats:** the matrix pools 7 datasets × 5 repeats (83,410 predictions); char n-grams, shared opening removed. LLaMA, Tsinghua and Human are confused most.
+
+## Appendix: extra findings
+
+Moved out of the main talk; no time budget.
+
+### E1 (slide 19) · How hard you paraphrase matters
+
+- **Section:** RQ1 · **Clicks:** 2
+- **Initially visible:** headings only.
+
+| Click | What happens |
+|---|---|
+| 1 | Left "KEPT AT T3, BY PARAPHRASE STRENGTH": bars for wording / style / meaning: Pegasus slight 0.64 / 0.80 / 0.92, Pegasus full 0.26 / 0.47 / 0.80, Dipper low 0.32 / 0.64 / 0.88, Dipper default 0.07 / 0.36 / 0.68, Dipper high 0.00 / −0.23 / −0.11. "A light paraphrase keeps most of the text · Dipper's strongest setting ends no closer to the original than an unrelated text". |
+| 2 | Right "WORDS CHANGED EACH ROUND": T0→T1, T1→T2, T2→T3 lines (ChatGPT 71 → 41 → 36%, PaLM 53 → 26 → 19%, Pegasus 53 → 39 → 33%, Dipper 88 → 86 → 83%). "Dipper never settles · It rewrites 83–88% of the words every round; the others slow down". |
+
+- **Transition:** "ChatGPT keeps the meaning but rewrites in its own voice. Can we still tell who wrote the original?"
+
+### E2 (slide 20) · The leftover source signal is mostly text length
+
+- **Section:** RQ2 · **Clicks:** 3
+- **Initially visible:** legend (full text · length only · cut to 50 words), axis, chance line, rows for originals and each paraphraser.
+
+| Click | What happens |
+|---|---|
+| 1 | Full-text bars: originals 0.70, ChatGPT 0.26, PaLM 0.37, Dipper 0.30, Pegasus 0.46. |
+| 2 | Dashed length-only bars: 0.42, 0.19, 0.26, 0.30, 0.35. "Length alone gets most of the way · For Dipper the text adds nothing: gain 0.00 at T3". |
+| 3 | Faded "cut to 50 words" bars: 0.50, 0.16, 0.22, 0.19, 0.34. "Cut to 50 words, only Pegasus keeps a clear signal · ChatGPT, PaLM and Dipper fall to 0.16–0.22, near chance (0.14)". |
+
+- **Caveats:** truncation doesn't remove length completely (short texts, sentence statistics), so cut originals still reach 0.50.
 
 ## Supplementary slides (Q&A only, ≤ 1 click each)
 

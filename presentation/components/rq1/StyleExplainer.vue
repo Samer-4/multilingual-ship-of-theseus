@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Slide 19: style. A real spaCy parse of one toy sentence shows what is measured (POS tags, punctuation, function
+// Slide 17: style. A real spaCy parse of one toy sentence shows what is measured (POS tags, punctuation, function
 // words, character n-grams); then the ACTUAL ChatGPT T3 result: the 5 family scores on the retained scale and the
 // combined style score, their mean (results.json <- Sam/results/sot_analysis/style_components_T3.csv).
 import { ref } from 'vue'

@@ -18,8 +18,8 @@ const groups = ['rq1', 'rq2', 'rq3', 'corpus'].map(g => ({ g, n: checks.filter(c
       <div class="chk ink3">e.g. style = mean of 5 family means (per paraphraser); the RQ2 confusion counts reproduce macro-F1 0.70;
         583,870 pairs; per-dataset originals sum to 16,682; 178 × 4 × 3 RQ3 texts.</div>
       <div class="h" style="margin-top:18px">Computed for this deck</div>
-      <div class="chk">PCA (slides 11, 13): {{ pca._generator }} · {{ pca.cohort.documents }} documents rebuilt with RQ3's cohort rule</div>
-      <div class="chk">Worked examples (slides 2, 7, 18–19): scripts/build_examples.py (sacrebleu, bert_score, spaCy)</div>
+      <div class="chk">PCA (slides 9, 11): {{ pca._generator }} · {{ pca.cohort.documents }} documents rebuilt with RQ3's cohort rule</div>
+      <div class="chk">Worked examples (slides 2, 6, 16–17): scripts/build_examples.py (sacrebleu, bert_score, spaCy)</div>
       <div class="h" style="margin-top:18px">Missing inputs</div>
       <div class="chk" v-for="m in meta.missing" :key="m">{{ m }} <span class="ink3">(full-corpus RQ3 not run)</span></div>
       <div class="chk ink3">Built {{ meta.generated }}</div>

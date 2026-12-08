@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Slide 6: how strongly a text is paraphrased matters.
+// Slide 19: how strongly a text is paraphrased matters.
 //   Left: retained BLEU, style and MPNet at T3 for the corpus's intensity settings (Pegasus slight/full, Dipper
 //   low/default/high), on the retained scale (decay_curves.csv). Values below 0 are drawn to the left of 0.
 //   Right: word edit rate of each round against the previous one (convergence_steps.csv): Dipper never settles.

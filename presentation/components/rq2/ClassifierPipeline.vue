@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Slide 20: the RQ2 protocol and score (docs/protocol_rq2.md). Articles are the unit of splitting: a held-out
+// Slide 18: the RQ2 protocol and score (docs/protocol_rq2.md). Articles are the unit of splitting: a held-out
 // article takes ALL its texts (every source, paraphraser and round) to the test side. The classifier is trained on
 // T0 originals only, then predicts held-out T0 and each paraphraser's T1-T3. The 15 articles are schematic; the
 // 7x7 matrix is the ACTUAL full-corpus T0 confusion (char n-grams, shared opening removed, 7 datasets and 5 repeats
