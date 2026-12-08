@@ -162,7 +162,7 @@ A click-by-click description of the deck as implemented (`slides.md` + `componen
 | 1 | Four curves draw: T1 / T2 / T3 = ChatGPT 0.304 / 0.281 / **0.258** · PaLM 0.425 / 0.386 / **0.370** · Dipper 0.389 / 0.329 / **0.296** · Pegasus 0.521 / 0.476 / **0.456**. "Round 1 removes most of the signal; it keeps falling to T3". |
 | 2 | Right "Source signal kept at T3 · share of the originals' lead over chance": Pegasus **56%**, PaLM 41%, Dipper 28%, ChatGPT **21%**. "Pegasus keeps about half; ChatGPT about a fifth · Pegasus keeps the most in every dataset; ChatGPT the least in 6 of 7". |
 
-## 11 · What survives is mostly length
+## 11 · The leftover source signal is mostly text length
 
 - **Section:** RQ2 · **Time:** 0:25 (4:50) · **Clicks:** 3 · **Evidence:** actual (full corpus, macro-F1 at T3; originals at T0)
 - **Initially visible:** legend (full text · length only · cut to 50 words), axis, chance line, rows for originals and each paraphraser.

@@ -236,7 +236,7 @@ Backup: removing the shared opening leaves T0 scores the same or higher, so the 
 clicks: 3
 section: RQ2
 kicker: RQ2 · Results
-heading: What survives is mostly length
+heading: The leftover source signal is mostly text length
 badge: actual
 source: 'Sam/results/rq2_attribution/full_scores.csv (opening_removed: tfidf_char, length_only; truncated_50: tfidf_char) · 7 datasets pooled'
 ---
@@ -246,7 +246,7 @@ source: 'Sam/results/rq2_attribution/full_scores.csv (opening_removed: tfidf_cha
 <!--
 ⏱ 0:25 · cumulative 4:50
 
-How much of what survives is real writing style, and how much is just how long the text is?
+After three paraphrases the classifier can still name the source better than chance. How much of that comes from writing style, and how much just from how long the text is?
 [click] The character n-gram classifier on the full texts, as on the previous slide.
 [click] A classifier that sees only length (dashed) gets most of the way. For Dipper, the text adds nothing at T3: gain 0.00.
 [click] Cut every text to its first 50 words, so length can't help: ChatGPT, PaLM and Dipper fall to 0.16–0.22, near chance 0.14. Only Pegasus keeps a clear signal (0.34).
