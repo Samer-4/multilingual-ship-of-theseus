@@ -3,11 +3,13 @@
 import examplesJson from './examples.json'
 import pcaJson from './pca_rq3.json'
 import resultsJson from './results.json'
+import rq2ExampleJson from './rq2_example.json'
 import type { ParaKey } from '../theme/tokens'
 
 export const results = resultsJson as any
 export const examples = examplesJson as any
 export const pca = pcaJson as any
+export const rq2Example = rq2ExampleJson as any
 
 export interface CurvePoint { round: number; mean: number; lo: number; hi: number; n?: number; definitional?: boolean }
 export interface StagePoint { stage: string; f1: number; lo: number; hi: number; retained?: number | null; gain?: number | null }

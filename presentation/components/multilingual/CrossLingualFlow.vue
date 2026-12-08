@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Slide 17: PROPOSED forward-translation extension. English documents keep their original authorship label (Human /
+// Slide 18: PROPOSED forward-translation extension. English documents keep their original authorship label (Human /
 // AI) when machine-translated into several target languages; every translation also acquires a translator
 // fingerprint. Languages come from data/manual/multilingual_extension.json (placeholders are marked).
 import { ref } from 'vue'

@@ -1,0 +1,86 @@
+{
+ "_generated": "2026-12-08T00:12:32+00:00",
+ "_generator": "presentation/scripts/build_rq2_example.py",
+ "item": "eli5|Human|eli5-16773",
+ "dataset": "eli5",
+ "true_source": "Human",
+ "n_style_features": 187,
+ "T0": {
+  "text_id": "eli5|Human|eli5-16773|original|T0",
+  "opening": "Are you wanting to limit the damage caused by acid rain, rather than an explanation of how to reduce the formation of acid rain? If so, neutralisation would be about the only",
+  "rest": "method. Adding an alkali to the things being damaged. Farmers already add alkali to soil to reduce the acidity. Its not really practical for most things though.",
+  "predictions": {
+   "tfidf_char": {
+    "label": "Human",
+    "votes": 5,
+    "of": 5
+   },
+   "tfidf_word": {
+    "label": "Human",
+    "votes": 5,
+    "of": 5
+   },
+   "stylometric": {
+    "label": "Human",
+    "votes": 5,
+    "of": 5
+   },
+   "length_only": {
+    "label": "PaLM",
+    "votes": 5,
+    "of": 5
+   }
+  },
+  "style": {
+   "words per sentence": 6.8,
+   "letters per word": 4.8,
+   "commas per token": 0.0,
+   "capitalised words": 0.111
+  },
+  "length": {
+   "words": 27,
+   "sentences": 4,
+   "words per sentence": 6.8,
+   "letters per word": 4.8
+  }
+ },
+ "chatgpt_T3": {
+  "text_id": "eli5|Human|eli5-16773|chatgpt|T3",
+  "opening": "If your",
+  "rest": "aim is to decrease the adverse effects of acid rain rather than primarily focusing on decreasing its creation, neutralization seems to be the most feasible choice. This strategy entails introducing an alkaline substance to the affected materials. For example, farmers presently use alkaline substances to lower the acidity of soil. Nevertheless, it may not be feasible to apply this method in different situations.",
+  "predictions": {
+   "tfidf_char": {
+    "label": "OpenAI",
+    "votes": 5,
+    "of": 5
+   },
+   "tfidf_word": {
+    "label": "OpenAI",
+    "votes": 5,
+    "of": 5
+   },
+   "stylometric": {
+    "label": "OpenAI",
+    "votes": 5,
+    "of": 5
+   },
+   "length_only": {
+    "label": "OpenAI",
+    "votes": 5,
+    "of": 5
+   }
+  },
+  "style": {
+   "words per sentence": 15.8,
+   "letters per word": 5.5,
+   "commas per token": 0.043,
+   "capitalised words": 0.048
+  },
+  "length": {
+   "words": 63,
+   "sentences": 4,
+   "words per sentence": 15.8,
+   "letters per word": 5.5
+  }
+ }
+}

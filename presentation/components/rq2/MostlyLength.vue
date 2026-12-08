@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Slide 11: how much of the surviving source signal is text length. Full corpus, macro-F1 at T3 (originals at T0)
+// Slide 12: how much of the surviving source signal is text length. Full corpus, macro-F1 at T3 (originals at T0)
 // for three classifiers on the same texts (full_scores.csv): char n-grams on the full text (shared opening removed),
 // a length-only control, and char n-grams on every text cut to its first 50 words (ablation truncated_50).
 import { ref } from 'vue'

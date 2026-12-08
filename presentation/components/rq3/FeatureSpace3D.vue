@@ -1,8 +1,8 @@
 <script setup lang="ts">
-// Slide 13: what a "dimension" is. An ILLUSTRATIVE document gets three readable features, one at a time; each feature
+// Slide 14: what a "dimension" is. An ILLUSTRATIVE document gets three readable features, one at a time; each feature
 // adds an axis, and the document becomes a point on a line, in a plane, then in 3-D space. More (synthetic) documents
 // make a cloud. Finally the real scale: every rewrite in RQ3 has 187 features (one real standardised row from
-// data/pca_rq3.json), a 187-dimensional cloud that cannot be drawn: hence PCA (slide 14).
+// data/pca_rq3.json), a 187-dimensional cloud that cannot be drawn: hence PCA (slide 15).
 import { computed, reactive, ref } from 'vue'
 import { gsap } from 'gsap'
 import { useStepTimeline } from '../../composables/useStepTimeline'
@@ -14,7 +14,7 @@ import type { V3 } from '../../utils/geom3d'
 import { rng } from '../../utils/chart'
 
 const root = ref<SVGSVGElement>()
-const AXC = ['#8fb8de', '#efe6d2', '#b8a7d9'] // feature axes: sky, ivory, lavender (gold is kept for PCA on slide 14)
+const AXC = ['#8fb8de', '#efe6d2', '#b8a7d9'] // feature axes: sky, ivory, lavender (gold is kept for PCA on slide 15)
 const { cx: CX, cy: CY, scale: SC } = PLOT3D
 const S = reactive<Record<string, number>>({ yaw: 0, pitch: 0, ax0: 0, ax1: 0, ax2: 0, a0: 0, a1: 0, a2: 0, others: 0, hedge: 0, guides: 0 })
 const ax = (i: number) => S[`ax${i}`]

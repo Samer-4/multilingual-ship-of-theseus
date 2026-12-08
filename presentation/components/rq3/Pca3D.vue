@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Slide 14: PCA as geometry, on the ILLUSTRATIVE 3-D cloud of slide 13 (data/illustrative_cloud.ts).
+// Slide 15: PCA as geometry, on the ILLUSTRATIVE 3-D cloud of slide 14 (data/illustrative_cloud.ts).
 // Everything is computed exactly from those 60 points: standardisation (sample mean / SD), the correlation matrix,
 // its eigenvectors (Jacobi, utils/geom3d.ts), the variance along every candidate direction (u' S u), the orthogonal
 // projections onto the PC1-PC2 plane, and the final camera, whose rows are PC1, PC2 and their cross product, so the

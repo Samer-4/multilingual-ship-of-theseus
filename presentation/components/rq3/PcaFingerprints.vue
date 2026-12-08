@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Slide 15: the REAL PCA of the RQ3 cohort (data/pca_rq3.json, scripts/compute_pca.py): 187 stylometric features of
+// Slide 16: the REAL PCA of the RQ3 cohort (data/pca_rq3.json, scripts/compute_pca.py): 187 stylometric features of
 // 2,136 rewrites (178 documents x 4 paraphrasers x T1-T3). Positions are the stored PCA scores; nothing is moved by hand.
 //   view "raw":   PCA of the standardised features (fitted once on the 2,136 rewrites, no labels).
 //   view "shift": the same raw axes after subtracting each document's mean over its 12 rewrites. Because PCA is a

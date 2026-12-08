@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // Slide 1 (mode="intro"): an original SVG ship whose 42 hull planks are replaced in three rounds (T1-T3).
-// Slide 19 (mode="finale"): the same ship, same place, every plank replaced. Three short findings appear one by one:
+// Slide 20 (mode="finale"): the same ship, same place, every plank replaced. Three short findings appear one by one:
 // the hull outline is traced (meaning survives), the original flag comes down (the source's identity fades) and a new,
 // neutral flag goes up (the paraphraser's fingerprint). The closing sentence then stays on screen with the ship.
 // The finale deliberately shows no numbers; the speaker notes carry the qualified results.

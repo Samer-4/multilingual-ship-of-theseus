@@ -2,7 +2,7 @@
 // console errors and elements that overflow the 1280x720 canvas.
 //
 //   npm run dev                      # in another terminal (or point --url at a built/served deck)
-//   node scripts/check_render.mjs [--url http://localhost:3030] [--out <dir>] [--slides 1-19] [--final-only] [--overlap]
+//   node scripts/check_render.mjs [--url http://localhost:3030] [--out <dir>] [--slides 1-20] [--final-only] [--overlap]
 //
 // --overlap also reports pairs of visible text boxes (SVG <text>, HTML text blocks, KaTeX formulas) that intersect.
 //

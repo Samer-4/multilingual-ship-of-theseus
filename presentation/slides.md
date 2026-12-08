@@ -189,9 +189,31 @@ The corpus also has lighter and heavier settings of Pegasus and Dipper.
 -->
 
 ---
-clicks: 4
+clicks: 3
 section: RQ2
 kicker: RQ2 · Who wrote the original?
+heading: Four classifiers guess the source
+badge: actual
+source: 'One real eli5 item (eli5-16773, Human) and its ChatGPT T3 rewrite · features: pilot.attribution · predictions: rq2_full.py, opening removed, vote over 5 repeats · presentation/scripts/build_rq2_example.py'
+---
+
+<FourClassifiers />
+
+<!--
+⏱ 0:25 · cumulative 3:45
+
+RQ2: can a classifier trained on originals still name the original source, Human or one of six LLMs, after paraphrasing? We use four classifiers, each a logistic regression on a different view of the text. Here is one real answer from ELI5, written by a human. The grey words are the opening that every version of this article shares, so we remove it first.
+[click] Character n-grams, our headline model, read small pieces of words like "its" without the apostrophe. Word n-grams read words and word pairs. The style model reads 187 rates such as words per sentence and commas per token. The length-only control reads just four numbers about length.
+[click] On the original, the three text classifiers all say Human, correctly. Length alone guesses PaLM.
+[click] Now the same answer after three ChatGPT rewrites. Longer sentences, longer words, "nevertheless", "feasible". All four classifiers now say OpenAI. That's RQ2 in one example.
+
+Backup: an illustrative pick: on the original, the three text models are right and length-only wrong in all 5 repeats; on the T3 rewrite the char model says OpenAI in all 5. The n-grams shown occur in the text but are examples, not the model's top weights.
+-->
+
+---
+clicks: 4
+section: RQ2
+kicker: RQ2 · Protocol and score
 heading: Train on originals, test on unseen articles
 badge: mixed
 source: 'docs/protocol_rq2.md · port of Samer Ahmed''s protocol (pilot.attribution) · matrix: Sam/results/rq2_attribution/full_confusion.csv (char n-grams, T0, shared opening removed, 7 datasets × 5 repeats pooled)'
@@ -200,15 +222,15 @@ source: 'docs/protocol_rq2.md · port of Samer Ahmed''s protocol (pilot.attribut
 <ClassifierPipeline />
 
 <!--
-⏱ 0:35 · cumulative 3:55
+⏱ 0:30 · cumulative 4:15
 
-RQ2: can a classifier trained on originals still name the original source, Human or one of six LLMs, after paraphrasing? Each column is an article: T0 holds its seven source versions, T1–T3 the four paraphrasers' rewrites.
+How we test it. Each column is an article: T0 holds its seven source versions, T1–T3 the four paraphrasers' rewrites.
 [click] We split by article, so the classifier never meets a rewrite of something it trained on.
-[click] It trains on the originals only, here a logistic regression on character n-grams: small 2–5-letter pieces that pick up spelling and punctuation habits. It never sees a paraphrase.
+[click] It trains on the originals only. It never sees a paraphrase.
 [click] Then it predicts the source of the held-out originals and of every paraphrase round. Five folds, five repeats, a separate classifier for each dataset.
 [click] On the originals it gets the diagonal right far more often than chance: macro-F1 0.70 against 0.14. Macro-F1 averages the F1 of the seven sources, so every source counts equally. LLaMA, Tsinghua and Human are confused with each other most.
 
-Backup: also word 1–2-grams, 187 spaCy style rates and a 4-feature length-only control, each with its own logistic regression; C = 10 for TF-IDF and 1 for stylometric, balanced class weights, never tuned; seed 6120. 16,682 originals × 5 repeats = 83,410 predictions in the matrix.
+Backup: C = 10 for TF-IDF and 1 for stylometric, balanced class weights, never tuned; seed 6120. 16,682 originals × 5 repeats = 83,410 predictions in the matrix.
 -->
 
 ---
@@ -223,7 +245,7 @@ source: 'Sam/results/rq2_attribution/full_scores.csv, full_retained_by_dataset.c
 <AttributionCurves />
 
 <!--
-⏱ 0:30 · cumulative 4:25
+⏱ 0:30 · cumulative 4:45
 
 All seven datasets, 16,682 originals. Every LLM text starts with the first ~30 words of the human article, so we remove that shared opening from every text. Originals are identified at macro-F1 0.70.
 [click] After paraphrasing: Pegasus 0.46, PaLM 0.37, Dipper 0.30, ChatGPT 0.26 at T3. Round 1 does most of it, but the decline continues to T3 for every paraphraser.
@@ -244,7 +266,7 @@ source: 'Sam/results/rq2_attribution/full_scores.csv (opening_removed: tfidf_cha
 <MostlyLength />
 
 <!--
-⏱ 0:25 · cumulative 4:50
+⏱ 0:25 · cumulative 5:10
 
 After three paraphrases the classifier can still name the source better than chance. How much of that comes from writing style, and how much just from how long the text is?
 [click] The character n-gram classifier on the full texts, as on the previous slide.
@@ -266,7 +288,7 @@ source: 'Sam/results/rq2_attribution/full_rewriter_takeover.csv · T3 · char n-
 <ChatGPTRelabels />
 
 <!--
-⏱ 0:30 · cumulative 5:20
+⏱ 0:30 · cumulative 5:40
 
 The classifier isn't only losing the source. Look at where ChatGPT's rewrites go.
 [click] Among texts whose true source is not OpenAI, the originals are attributed to OpenAI 1–10% of the time (4% overall).
@@ -286,7 +308,7 @@ source: 'Steps 0–4: 60 synthetic documents, 3 features (data/illustrative_clou
 <FeatureSpace3D />
 
 <!--
-⏱ 0:20 · cumulative 5:40
+⏱ 0:20 · cumulative 6:00
 
 RQ3 flips the question: given a rewrite, which paraphraser produced it? To answer it we describe each text by numbers.
 [click] One feature, average sentence length: the document is a position on a line.
@@ -302,13 +324,13 @@ section: RQ3
 kicker: RQ3 · A lens, not the classifier
 heading: How PCA flattens a cloud
 badge: illustrative
-source: 'The 60 synthetic documents of slide 13 · standardisation, correlation matrix, eigenvectors, variances and projections computed exactly in the component (utils/geom3d.ts)'
+source: 'The 60 synthetic documents of slide 14 · standardisation, correlation matrix, eigenvectors, variances and projections computed exactly in the component (utils/geom3d.ts)'
 ---
 
 <Pca3D />
 
 <!--
-⏱ 0:35 · cumulative 6:15
+⏱ 0:35 · cumulative 6:35
 
 Same 60 synthetic documents as before.
 [click] First, centre the cloud on its mean and put every feature in standard-deviation units, so no feature dominates because of its unit.
@@ -331,7 +353,7 @@ source: 'PCA scores from presentation/data/pca_rq3.json (scripts/compute_pca.py)
 <PcaFingerprints />
 
 <!--
-⏱ 0:30 · cumulative 6:45
+⏱ 0:30 · cumulative 7:05
 
 Now the real data: 2,136 rewrites from the matched XSum cohort, 187 features each, PCA fitted once on all of them, without labels. The first two components hold under 10% of the variance.
 [click] Colour each rewrite by its paraphraser, after the fit. They overlap heavily: in an ordinary PCA you can't see the fingerprints.
@@ -354,7 +376,7 @@ source: 'Sam/results/rq3_fingerprint/scores_main.csv, scores_cross_round.csv, pe
 <FingerprintResults />
 
 <!--
-⏱ 0:35 · cumulative 7:20
+⏱ 0:35 · cumulative 7:40
 
 Note the scope: this is the matched XSum cohort, 178 documents, not the full corpus of RQ1 and RQ2. Chance is 0.25.
 [click] Every model identifies the paraphraser well above chance, and every model improves round by round: stylometric 0.67 → 0.70 → 0.73. Adjacent-round CIs overlap: 31 articles.
@@ -375,7 +397,7 @@ source: 'Design only: presentation/data/manual/multilingual_extension.json · no
 <CrossLingualFlow />
 
 <!--
-⏱ 0:30 · cumulative 7:50
+⏱ 0:30 · cumulative 8:10
 
 Everything so far stayed in English. The next step we propose:
 [click] Take English documents with known authorship, Human or AI.
@@ -396,7 +418,7 @@ source: 'Design only · results slots read from data/manual/multilingual_extensi
 <CrossLingualDesign />
 
 <!--
-⏱ 0:30 · cumulative 8:20
+⏱ 0:30 · cumulative 8:40
 
 [click] Condition 1, the reference: train and test in English.
 [click] Condition 2, zero-shot: train in English, test on translations. Does the authorship signal survive translation without retraining?
@@ -408,13 +430,13 @@ source: 'Design only · results slots read from data/manual/multilingual_extensi
 clicks: 4
 section: Conclusion
 bare: true
-source: 'Summary of slides 6, 10 and 16 · the qualified numbers are in the speaker notes'
+source: 'Summary of slides 6, 11 and 17 · the qualified numbers are in the speaker notes'
 ---
 
 <ShipScene mode="finale" />
 
 <!--
-⏱ 1:00 · cumulative 9:20 (+0:40 buffer = 10:00)
+⏱ 1:00 · cumulative 9:40 (+0:20 buffer = 10:00)
 
 Back to the ship. Every plank has been replaced.
 [click] Meaning survives. After three paraphrases, sentence-embedding similarity (MPNet) still keeps 0.68–0.86 of the way from an unrelated text to the original, while exact wording (BLEU) keeps 0.07–0.31. BERTScore sits only slightly above style (+0.01 to +0.10), so "meaning" here means the overall content, not the exact phrasing.
