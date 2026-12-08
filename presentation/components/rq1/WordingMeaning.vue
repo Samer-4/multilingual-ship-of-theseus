@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Slide 4: wording vs meaning on two toy pairs.
+// Slide 18: wording vs meaning on two toy pairs.
 //   Left, BLEU: clipped 1-4-gram precision of a close rewrite, computed here and checked against sacrebleu
 //   (examples.json).
 //   Right, BERTScore: a rewrite that shares no word, with the REAL roberta-large layer-17 cosines (word tokens only;

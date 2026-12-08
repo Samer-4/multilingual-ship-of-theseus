@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Slide 6: RQ1 results. Actual retained-scale curves T0 -> T3 (all 7 datasets, 16,682 originals, 95% article
+// Slide 4: RQ1 results. Actual retained-scale curves T0 -> T3 (all 7 datasets, 16,682 originals, 95% article
 // bootstrap CIs) for wording, style and two meaning metrics, drawn round by round, each panel captioned with its
 // T3 range. All numbers come from results.json.
 import { computed, ref } from 'vue'

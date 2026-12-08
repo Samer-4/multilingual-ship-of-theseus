@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Slide 7: what is lost first, at T3, on the retained scale (all 7 datasets, 16,682 originals).
+// Slide 5: what is lost first, at T3, on the retained scale (all 7 datasets, 16,682 originals).
 //   Left: the 5 style families for every paraphraser (results.rq1.style_families_T3 <- style_blocks_T3.csv).
 //   Right: facts kept: entity recall, number recall, sentence coverage (decay_curves.csv), and the raw share of T3
 //   rewrites with at least one heuristic content warning (information_curves.csv).

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Slide 9: the four RQ2 classifiers on ONE REAL example (data/rq2_example.json <- scripts/build_rq2_example.py):
+// Slide 7: the four RQ2 classifiers on ONE REAL example (data/rq2_example.json <- scripts/build_rq2_example.py):
 // an eli5 answer written by a Human, and its third ChatGPT rewrite. Each card shows what that classifier reads from
 // the text (example n-grams that occur in it; real stylometric and length values computed with pilot.attribution) and
 // its actual prediction in the full-corpus run (vote over 5 repeats, shared opening removed).

@@ -1,6 +1,6 @@
 # The Ship of Theseus: animated research presentation
 
-A 10-minute Slidev deck for the Multilingual Ship of Theseus project (CS 6120). It has 20 main slides and 3 supplementary ones. Every chart is hand-built SVG animated with GSAP, formulas use KaTeX, and every result comes from `data/results.json`, which a script builds from the committed result tables. Fonts, KaTeX and all data are bundled, so the deck runs **offline**.
+A 10-minute Slidev deck for the Multilingual Ship of Theseus project (CS 6120). It has 17 main slides, 3 method slides in the appendix and 3 more supplementary ones. Every chart is hand-built SVG animated with GSAP, formulas use KaTeX, and every result comes from `data/results.json`, which a script builds from the committed result tables. Fonts, KaTeX and all data are bundled, so the deck runs **offline**.
 
 ## Run it
 
@@ -13,31 +13,31 @@ npm run build      # static site in dist/ (open with any static server; works wi
 
 Navigate with ←/→ or space. Each click plays one animation step forward. Going back plays it in reverse. Entering a slide from the next slide shows its final state.
 
-## Slide map (9:40 of content + 0:20 buffer)
+## Slide map (8:10 of content + 1:50 buffer; A1–A3 are method slides moved to the appendix)
 
 | # | Slide | Component | Clicks | Time | Evidence |
 |---|---|---|---|---|---|
 | 1 | The Ship of Theseus | `intro/ShipScene` (intro) | 4 | 0:20 | illustration |
 | 2 | What if the ship were a document? | `intro/ShipToText` | 4 | 0:20 | real chain (sci_gen-694, ChatGPT), retention 8 → 6 → 5 → 4 of 8, checked with `lexical_scores` |
 | 3 | 7 datasets · 7 sources · 4 paraphrasers · 3 rounds | `intro/ScaleTree` | 4 | 0:20 | actual counts |
-| 4 | Wording and meaning | `rq1/WordingMeaning` | 4 | 0:35 | toy pairs: BLEU checked against sacrebleu; real roberta-large L17 cosines, score from `bert_score` |
-| 5 | Style | `rq1/StyleExplainer` | 3 | 0:25 | real spaCy parse of a toy sentence → actual ChatGPT T3 family scores |
-| 6 | RQ1 results | `rq1/DecayCurves` | 3 | 0:30 | actual (BLEU, style, BERTScore, MPNet); retained scale explained in the caption |
-| 7 | What gets lost first | `rq1/WhatGetsLost` | 2 | 0:25 | actual (style families, entity/number recall, sentence coverage at T3) |
-| 8 | Paraphrase strength | `rq1/IntensityMatters` | 2 | 0:25 | actual (intensity settings, per-round word edit rate) |
-| 9 | Four classifiers | `rq2/FourClassifiers` | 3 | 0:25 | one real item and its ChatGPT T3 rewrite: real features and full-corpus predictions |
-| 10 | Protocol and score | `rq2/ClassifierPipeline` | 4 | 0:30 | schematic split → actual full-corpus 7×7 T0 matrix |
-| 11 | RQ2 results | `rq2/AttributionCurves` | 2 | 0:30 | actual (curves, retained share at T3) |
-| 12 | Mostly length | `rq2/MostlyLength` | 3 | 0:25 | actual (full text vs length-only vs 50-word truncation) |
-| 13 | ChatGPT relabels | `rq2/ChatGPTRelabels` | 4 | 0:30 | actual (OpenAI takeover by dataset, PaLM check) |
-| 14 | Every document is a point in feature space | `rq3/FeatureSpace3D` | 5 | 0:20 | illustrative 3-D cloud → actual dimensionality (187) and one real feature row |
-| 15 | How PCA flattens a cloud | `rq3/Pca3D` | 6 | 0:35 | illustrative cloud, PCA computed exactly |
-| 16 | PCA on our rewrites | `rq3/PcaFingerprints` | 4 | 0:30 | exploratory: real PCA computed for this deck |
-| 17 | RQ3 results | `rq3/FingerprintResults` | 4 | 0:35 | actual (matched XSum) |
-| 18 | Can identity cross languages? | `multilingual/CrossLingualFlow` | 4 | 0:30 | proposed |
-| 19 | Cross-lingual design | `multilingual/CrossLingualDesign` | 4 | 0:30 | proposed, empty slots |
-| 20 | What remains of the ship? | `intro/ShipScene` (finale) | 4 | 1:00 | summary without numbers; qualified results in the notes |
-| S1–S3 | Every metric at T3 · RQ2 by dataset · provenance | `core/*` | ≤1 | Q&A | actual |
+| 4 | RQ1 results | `rq1/DecayCurves` | 3 | 0:30 | actual (BLEU, style, BERTScore, MPNet); retained scale explained in the caption |
+| 5 | What gets lost first | `rq1/WhatGetsLost` | 2 | 0:25 | actual (style families, entity/number recall, sentence coverage at T3) |
+| 6 | Paraphrase strength | `rq1/IntensityMatters` | 2 | 0:25 | actual (intensity settings, per-round word edit rate) |
+| 7 | Four classifiers | `rq2/FourClassifiers` | 3 | 0:25 | one real item and its ChatGPT T3 rewrite: real features and full-corpus predictions |
+| 8 | RQ2 results | `rq2/AttributionCurves` | 2 | 0:30 | actual (curves, retained share at T3) |
+| 9 | Mostly length | `rq2/MostlyLength` | 3 | 0:25 | actual (full text vs length-only vs 50-word truncation) |
+| 10 | ChatGPT relabels | `rq2/ChatGPTRelabels` | 4 | 0:30 | actual (OpenAI takeover by dataset, PaLM check) |
+| 11 | Every document is a point in feature space | `rq3/FeatureSpace3D` | 5 | 0:20 | illustrative 3-D cloud → actual dimensionality (187) and one real feature row |
+| 12 | How PCA flattens a cloud | `rq3/Pca3D` | 6 | 0:35 | illustrative cloud, PCA computed exactly |
+| 13 | PCA on our rewrites | `rq3/PcaFingerprints` | 4 | 0:30 | exploratory: real PCA computed for this deck |
+| 14 | RQ3 results | `rq3/FingerprintResults` | 4 | 0:35 | actual (matched XSum) |
+| 15 | Can identity cross languages? | `multilingual/CrossLingualFlow` | 4 | 0:30 | proposed |
+| 16 | Cross-lingual design | `multilingual/CrossLingualDesign` | 4 | 0:30 | proposed, empty slots |
+| 17 | What remains of the ship? | `intro/ShipScene` (finale) | 4 | 1:00 | summary without numbers; qualified results in the notes |
+| 18 (A1) | Wording and meaning | `rq1/WordingMeaning` | 4 | 0:35 | toy pairs: BLEU checked against sacrebleu; real roberta-large L17 cosines, score from `bert_score` |
+| 19 (A2) | Style | `rq1/StyleExplainer` | 3 | 0:25 | real spaCy parse of a toy sentence → actual ChatGPT T3 family scores |
+| 20 (A3) | Protocol and score | `rq2/ClassifierPipeline` | 4 | 0:30 | schematic split → actual full-corpus 7×7 T0 matrix |
+| 21–23 (S1–S3) | Every metric at T3 · RQ2 by dataset · provenance | `core/*` | ≤1 | Q&A | actual |
 
 `PRESENTATION_WALKTHROUGH.md` describes every slide click by click (what appears, what moves, the numbers shown, the evidence type, caveats and transitions), for writing the speaking script.
 
@@ -56,9 +56,9 @@ data/manual/multilingual_extension.json ─────────┘
 2. Run `npm run data` (standard-library Python, no environment needed).
 3. Reload the deck. Curves, bars, labels and the finale recap all recompute.
 
-`build_data.py` runs 32 consistency checks and stops on a failure. Among them: style = mean of the 5 family means, the full-corpus confusion counts reproduce the T0 macro-F1 (0.70), 583,870 pairs, per-dataset originals sum to the pooled count, and 178 × 4 × 3 RQ3 texts. Sources (with hashes), checks and missing inputs are written to `results.json → _meta`. The RQ2 example (slide 9, `data/rq2_example.json`) comes from `scripts/build_rq2_example.py` (needs spaCy and Sam's derived RQ2 parquet files). The RQ2 confusion counts come from `Sam/scripts/rq2_confusion.py` (needs `Sam/data/derived/rq2_full_predictions.parquet`). `Sam/results/rq3_fingerprint` has been re-run paraphrase-only and no longer matches the RQ3 builder; until the RQ3 slides are rebuilt, `build_data.py` keeps the previous RQ3 block and records it under `_meta.stale` and shown on the provenance slide.
+`build_data.py` runs 32 consistency checks and stops on a failure. Among them: style = mean of the 5 family means, the full-corpus confusion counts reproduce the T0 macro-F1 (0.70), 583,870 pairs, per-dataset originals sum to the pooled count, and 178 × 4 × 3 RQ3 texts. Sources (with hashes), checks and missing inputs are written to `results.json → _meta`. The RQ2 example (slide 7, `data/rq2_example.json`) comes from `scripts/build_rq2_example.py` (needs spaCy and Sam's derived RQ2 parquet files). The RQ2 confusion counts come from `Sam/scripts/rq2_confusion.py` (needs `Sam/data/derived/rq2_full_predictions.parquet`). `Sam/results/rq3_fingerprint` has been re-run paraphrase-only and no longer matches the RQ3 builder; until the RQ3 slides are rebuilt, `build_data.py` keeps the previous RQ3 block and records it under `_meta.stale` and shown on the provenance slide.
 
-**Forward-translation results (slide 19):** fill `conditions[*].results[<lang>]` in `data/manual/multilingual_extension.json` with `{"f1": .., "lo": .., "hi": ..}`, then run `npm run data`. Empty slots turn into bars automatically. Languages and translators marked `placeholder: true` are shown with an asterisk.
+**Forward-translation results (slide 16):** fill `conditions[*].results[<lang>]` in `data/manual/multilingual_extension.json` with `{"f1": .., "lo": .., "hi": ..}`, then run `npm run data`. Empty slots turn into bars automatically. Languages and translators marked `placeholder: true` are shown with an asterisk.
 
 **Full-corpus RQ3:** when `Sam/results/rq3_fingerprint/full_scores_main.csv` exists, `build_data.py` imports it into `results.rq3.full_corpus`. Slide 16 still shows the matched cohort until it is switched over.
 

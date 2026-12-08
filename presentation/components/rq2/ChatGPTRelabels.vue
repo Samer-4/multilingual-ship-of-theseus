@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Slide 13: "rewriter takeover", full corpus, char n-grams, shared opening removed (full_rewriter_takeover.csv).
+// Slide 10: "rewriter takeover", full corpus, char n-grams, shared opening removed (full_rewriter_takeover.csv).
 //   Left: share of texts whose true source is NOT OpenAI that the classifier attributes to OpenAI, per dataset:
 //   originals (T0) vs ChatGPT T3.
 //   Right: the same test for PaLM (share attributed to PaLM, true source not PaLM): no PaLM-specific takeover.

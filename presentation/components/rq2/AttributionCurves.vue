@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Slide 11: RQ2 results, full corpus (7 datasets pooled, char 2-5-gram TF-IDF, shared opening removed).
+// Slide 8: RQ2 results, full corpus (7 datasets pooled, char 2-5-gram TF-IDF, shared opening removed).
 // Macro-F1 T0 -> T3 with 95% article-bootstrap CIs, then the share of the source signal above chance kept at T3
 // ("retained" = (F1_T3 - chance) / (F1_T0 - chance), full_scores.csv). All values from results.json.
 import { computed, ref } from 'vue'
