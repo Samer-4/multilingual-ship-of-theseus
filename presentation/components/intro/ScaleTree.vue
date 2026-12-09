@@ -4,7 +4,7 @@
 import { ref } from 'vue'
 import { gsap } from 'gsap'
 import { countTo, useStepTimeline } from '../../composables/useStepTimeline'
-import { C, markerPath, PARA_ORDER, PARAPHRASERS, SOURCES } from '../../theme/tokens'
+import { C, DATASET_LABEL, markerPath, PARA_ORDER, PARAPHRASERS, SOURCES } from '../../theme/tokens'
 import { corpus } from '../../data'
 
 const root = ref<SVGSVGElement>()
@@ -66,7 +66,7 @@ useStepTimeline(root, (tl) => {
     <!-- A: datasets -->
     <text class="head-a" x="64" y="20" font-size="13" letter-spacing="2" fill="#6f7d94">7 DATASETS · ORIGINALS</text>
     <g v-for="d in ds" :key="d.name">
-      <text class="ds-label t-mono" x="64" :y="d.y + 5" font-size="16" fill="#aab5c7">{{ d.name }}</text>
+      <text class="ds-label" x="64" :y="d.y + 5" font-size="16" fill="#aab5c7">{{ DATASET_LABEL[d.name] ?? d.name }}</text>
       <rect class="ds-bar" x="150" :y="d.y - 9" :width="(d.n / maxN) * BAR" height="18" rx="2" :fill="C.ivory" fill-opacity="0.85">
         <title>{{ d.name }}: {{ d.n }} originals, {{ d.a }} articles</title>
       </rect>

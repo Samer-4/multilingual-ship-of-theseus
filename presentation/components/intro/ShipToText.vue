@@ -8,7 +8,7 @@
 import { computed, ref } from 'vue'
 import { gsap } from 'gsap'
 import { countTo, useStepTimeline } from '../../composables/useStepTimeline'
-import { C, PARAPHRASERS } from '../../theme/tokens'
+import { C, DATASET_LABEL, PARAPHRASERS } from '../../theme/tokens'
 import { examples } from '../../data'
 
 const root = ref<HTMLDivElement>()
@@ -105,7 +105,7 @@ useStepTimeline(root, (tl) => {
       <span class="lg"><i :style="{ background: C.ivory }" />T0 content word, still there</span>
       <span class="lg"><i :style="{ background: PC.color }" />new content word</span>
       <span class="lg"><i :style="{ background: C.ink3 }" />stop word (not counted)</span>
-      <span class="src">Real chain: {{ chain.dataset }} article <span class="mono">{{ chain.key }}</span> ({{ chain.source }} original),
+      <span class="src">A real example: one {{ DATASET_LABEL[chain.dataset] ?? chain.dataset }} article ({{ chain.source }} original),
         rewritten three times by {{ PC.label }}. First sentence of each version.</span>
     </div>
   </div>

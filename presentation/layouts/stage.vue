@@ -10,6 +10,7 @@ const props = defineProps<{
   heading?: string
   section?: string
   source?: string
+  provenance?: string // data and code behind the slide; kept in the slide file for reproducibility, not shown
   badge?: 'actual' | 'illustrative' | 'computed' | 'exploratory' | 'proposed' | 'mixed'
   bare?: boolean
 }>()

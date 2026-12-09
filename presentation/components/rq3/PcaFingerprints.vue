@@ -184,7 +184,7 @@ useStepTimeline(root, (tl) => {
     <div class="facts">
       <div><b class="num">{{ pca.n_features }}</b> stylometric features per rewrite → <b>2</b> components</div>
       <div><b class="num">{{ ids.length.toLocaleString('en-US') }}</b> rewrites = {{ nDocs }} documents × 4 paraphrasers × 3 rounds</div>
-      <div class="dim">matched XSum cohort, {{ pca.cohort.articles }} articles · PCA fitted once, without labels</div>
+      <div class="dim">XSum subset, {{ pca.cohort.articles }} articles · PCA fitted once, without labels</div>
     </div>
     <div class="legend">
       <span v-for="p in PARA_ORDER" :key="p" class="li">

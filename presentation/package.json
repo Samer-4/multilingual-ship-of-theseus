@@ -7,11 +7,17 @@
     "build": "slidev build",
     "export": "slidev export",
     "data": "python3 scripts/build_data.py",
+    "data:translation": "python3 scripts/build_translation_data.py",
+    "sync:rq3": "python3 scripts/sync_rq3_sources.py",
+    "sync:shushruth": "python3 scripts/sync_shushruth_sources.py",
     "data:pca": "PYTHONPATH=../Sam/src ${PYTHON:-python3} scripts/compute_pca.py",
     "data:examples": "PYTHONPATH=../Sam/src ${PYTHON:-python3} scripts/build_examples.py",
     "data:chain": "PYTHONPATH=../Sam/src ${PYTHON:-python3} scripts/find_chain_example.py",
     "check": "node scripts/check_render.mjs",
-    "check:reverse": "node scripts/check_reverse.mjs --slides 2,4,5,6,7,8,9,10,15,16,17,18,19,20"
+    "check:reverse": "node scripts/check_reverse.mjs --slides 2,4,5,6,7,8,9,10,11,12,13,14,16,17,18,19,20,21,22",
+    "dev:jttw": "slidev journey-to-the-west.md --port 3031 --open",
+    "build:jttw": "slidev build journey-to-the-west.md --out dist-jttw",
+    "data:jttw": "python3 scripts/build_degree_zero.py"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.0",

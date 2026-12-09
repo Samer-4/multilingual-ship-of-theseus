@@ -41,7 +41,10 @@ export const TRANSLATORS = {
 
 export const SOURCES = ['Human', 'BigScience', 'Eleuther-AI', 'LLAMA', 'OpenAI', 'PaLM', 'Tsinghua'] as const
 
-export const SECTIONS = ['Intro', 'RQ1', 'RQ2', 'RQ3', 'Multilingual', 'Conclusion'] as const
+// audience-facing names of the corpus' seven datasets (the data keys stay as they are)
+export const DATASET_LABEL: Record<string, string> = { cmv: 'CMV', eli5: 'ELI5', sci_gen: 'SciGen', tldr: 'TL;DR', wp: 'WP', xsum: 'XSum', yelp: 'Yelp' }
+
+export const SECTIONS = ['Intro', 'RQ1', 'RQ2', 'RQ3', 'Multilingual'] as const // 'Conclusion' was used only by the archived collective conclusion
 
 // SVG path for a marker centred on (0,0) with "radius" r: used in legends, scatter points and line ends.
 export function markerPath(m: Marker, r = 5): string {

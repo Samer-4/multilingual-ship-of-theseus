@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // Slide 1 (mode="intro"): an original SVG ship whose 42 hull planks are replaced in three rounds (T1-T3).
-// Slide 15 (mode="finale"): the same ship, same place, every plank replaced. Three short findings appear one by one:
+// Slide 13 (mode="finale", the Part I conclusion): the same ship, same place, every plank replaced. Three short findings appear one by one:
 // the hull outline is traced (meaning survives), the original flag comes down (the source's identity fades) and a new,
 // neutral flag goes up (the paraphraser's fingerprint). The closing sentence then stays on screen with the ship.
 // The finale deliberately shows no numbers; the speaker notes carry the qualified results.
@@ -201,7 +201,7 @@ useStepTimeline(root, (tl) => {
       <text x="64" y="118" class="t-ink3" font-size="14" letter-spacing="2.4">CS 6120 · NATURAL LANGUAGE PROCESSING</text>
       <text x="64" y="186" class="t-ink t-serif" font-size="60" font-weight="500">The Ship of Theseus</text>
       <text x="64" y="236" class="t-serif" font-size="27" font-style="italic" fill="#aab5c7">What remains of a text after it is rewritten?</text>
-      <text x="64" y="292" font-size="17" fill="#6f7d94">Sam Wong · Samer Ahmed</text>
+      <text x="64" y="292" font-size="17" fill="#aab5c7">Sam Wong<tspan fill="#6f7d94" dx="10" dy="0">·</tspan><tspan dx="10">Samer Ahmed</tspan><tspan fill="#6f7d94" dx="10">·</tspan><tspan dx="10">Shushruth Vijay Kallutla</tspan></text>
 
       <text x="64" y="440" font-size="15" fill="#6f7d94" letter-spacing="1.5">ORIGINAL PLANKS REMAINING</text>
       <text x="64" y="512" class="t-ink num t-serif" font-size="72"><tspan ref="counter">42</tspan><tspan font-size="22" fill="#6f7d94" dx="10">/ {{ N }}</tspan></text>
@@ -221,7 +221,7 @@ useStepTimeline(root, (tl) => {
     <!-- finale: three findings, then one sentence -->
     <g v-else>
       <g class="f-head">
-        <text x="64" y="118" class="t-ink3" font-size="14" letter-spacing="2.4">CONCLUSION</text>
+        <text x="64" y="118" class="t-ink3" font-size="14" letter-spacing="2.4">PART I · CONCLUSION</text>
         <text x="64" y="176" class="t-ink t-serif" font-size="44" font-weight="500">What remains of the ship?</text>
         <text x="64" y="214" font-size="17" fill="#6f7d94">Every plank replaced: 0 of {{ N }} originals remain</text>
       </g>

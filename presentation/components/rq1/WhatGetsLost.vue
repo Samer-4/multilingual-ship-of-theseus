@@ -14,17 +14,33 @@ const root = ref<SVGSVGElement>()
 const fam = results.rq1.style_families_T3
 const families = ['surface', 'function words', 'syntax', 'character', 'punctuation']
 const styleRows = families.map(f => ({ label: f, pts: PARA_ORDER.map(p => ({ p, v: fam[p][f] as number })) }))
+  .map(r => ({ ...r, pts: dodge(r.pts, v => 250 + v * 330) }))
 const facts = [
   { key: 'entity_recall', label: 'names (entities)' },
   { key: 'number_recall', label: 'numbers' },
   { key: 'sent_coverage', label: 'sentences covered' },
 ]
 const factRows = facts.map(f => ({ label: f.label, pts: PARA_ORDER.map(p => ({ p, v: rq1Curve(f.key, p)[3].mean })) }))
+  .map(r => ({ ...r, pts: dodge(r.pts, v => 880 + v * 330) }))
 const warn = results.rq1.content_warning_T3
 const warnRange = `${Math.round(Math.min(...PARA_ORDER.map(p => warn[p])) * 100)}–${Math.round(Math.max(...PARA_ORDER.map(p => warn[p])) * 100)}%`
 const SX = linear([0, 1], [250, 580])
 const FX = linear([0, 1], [880, 1210])
 const RY = (i: number) => 76 + i * 50
+// markers whose x positions nearly coincide are spread vertically (values and x positions unchanged)
+function dodge<T extends { v: number }>(pts: T[], X: (v: number) => number): (T & { dy: number })[] {
+  const order = [...pts].sort((a, b) => a.v - b.v)
+  const dy = new Map<T, number>()
+  let group: T[] = []
+  const flush = () => { group.forEach((p, i) => dy.set(p, group.length > 1 ? (i - (group.length - 1) / 2) * 13 : 0)); group = [] }
+  for (const p of order) {
+    if (group.length && X(p.v) - X(group[group.length - 1].v) >= 12) flush()
+    group.push(p)
+  }
+  flush()
+  return pts.map(p => ({ ...p, dy: dy.get(p)! }))
+}
+const LEGEND_X = [0, 106, 186, 274]
 const v = (p: string, k: string) => Math.round(rq1Curve(k, p as any)[3].mean * 100)
 
 useStepTimeline(root, (tl) => {
@@ -51,7 +67,7 @@ useStepTimeline(root, (tl) => {
   <svg ref="root" viewBox="0 0 1280 544" width="100%" height="100%">
     <!-- legend -->
     <g transform="translate(64,6)">
-      <g v-for="(p, i) in PARA_ORDER" :key="p" :transform="`translate(${i * 110},0)`">
+      <g v-for="(p, i) in PARA_ORDER" :key="p" :transform="`translate(${LEGEND_X[i]},0)`">
         <path transform="translate(6,0)" :d="markerPath(PARAPHRASERS[p].marker, 5.5)" :fill="PARAPHRASERS[p].color" />
         <text x="18" y="5" font-size="14" fill="#aab5c7">{{ PARAPHRASERS[p].label }}</text>
       </g>
@@ -63,7 +79,7 @@ useStepTimeline(root, (tl) => {
     <g v-for="(r, i) in styleRows" :key="r.label">
       <text x="64" :y="RY(i) + 5" font-size="16" class="t-ink">{{ r.label }}</text>
       <line :x1="SX(0)" :x2="SX(1)" :y1="RY(i)" :y2="RY(i)" :stroke="C.grid" stroke-width="4" stroke-linecap="round" />
-      <g v-for="pt in r.pts" :key="pt.p" :transform="`translate(${SX(pt.v)},${RY(i)})`">
+      <g v-for="pt in r.pts" :key="pt.p" :transform="`translate(${SX(pt.v)},${RY(i) + pt.dy})`">
         <path class="sp" :d="markerPath(PARAPHRASERS[pt.p].marker, 6)" :fill="PARAPHRASERS[pt.p].color" :stroke="C.bg" stroke-width="1.2">
           <title>{{ PARAPHRASERS[pt.p].label }} · {{ r.label }}: {{ pt.v.toFixed(3) }}</title>
         </path>
@@ -85,7 +101,7 @@ useStepTimeline(root, (tl) => {
       <line :x1="FX(0)" :x2="FX(1)" :y1="RY(i)" :y2="RY(i)" :stroke="C.grid" stroke-width="4" stroke-linecap="round" />
     </g>
     <template v-for="(r, i) in factRows" :key="`f${r.label}`">
-      <g v-for="pt in r.pts" :key="pt.p" :transform="`translate(${FX(pt.v)},${RY(i)})`">
+      <g v-for="pt in r.pts" :key="pt.p" :transform="`translate(${FX(pt.v)},${RY(i) + pt.dy})`">
         <path class="fp" :d="markerPath(PARAPHRASERS[pt.p].marker, 6)" :fill="PARAPHRASERS[pt.p].color" :stroke="C.bg" stroke-width="1.2">
           <title>{{ PARAPHRASERS[pt.p].label }} · {{ r.label }}: {{ pt.v.toFixed(3) }}</title>
         </path>
@@ -103,6 +119,6 @@ useStepTimeline(root, (tl) => {
       <text y="80" font-size="13" fill="#6f7d94">{{ warnRange }} of T3 rewrites trigger at least one content warning</text>
       <text y="98" font-size="13" fill="#6f7d94">(a lost name, a changed number or an uncovered sentence: heuristic flags)</text>
     </g></g>
-    <text x="64" y="530" font-size="12" fill="#6f7d94">Retained scale: 1 = same as T0, 0 = like an unrelated original · all 7 datasets, 16,682 originals</text>
+    <text x="64" y="470" font-size="12" fill="#6f7d94">Retained scale: 1 = same as T0, 0 = like an unrelated original · all 7 datasets, 16,682 originals</text>
   </svg>
 </template>

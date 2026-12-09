@@ -1,0 +1,254 @@
+{
+ "_generated": "2026-12-08T00:21:27+00:00",
+ "_generator": "presentation/scripts/find_fingerprint_example.py",
+ "_procedure": "Ship of Theseus corpus (paraphrased_datasets/<dataset>_paraphrased.csv via pilot.metrics.load_corpus), one text per (document, version); originals whose 4 research paraphrasers completed T1-T3 (the RQ3 cohort rule); excerpts = first whole sentences, verbatim; filters and ranking in this script's docstring; chosen by hand from the printed candidates.",
+ "status": "illustration of aggregate tendencies, not proof that every rewrite behaves this way",
+ "dataset": "yelp",
+ "source": "LLAMA",
+ "key": "yelp-34509",
+ "item_id": "yelp|LLAMA|yelp-34509",
+ "verified_against_research_texts": {
+  "original": true,
+  "chatgpt": true,
+  "palm": true,
+  "dipper": true,
+  "pegasus(full)": true
+ },
+ "versions": {
+  "original": {
+   "round": "T0",
+   "version_name": "original",
+   "excerpt": "not the typical mexi food.... this place is more like gourmet style mexi food. and delicious. way out in east mesa (the boon docks as far as I'm concerned), this place is worth the drive. the sopas de mariscos are a favorite of mine.",
+   "continues": false,
+   "spans": [
+    {
+     "start": 155,
+     "end": 156,
+     "why": "comma"
+    }
+   ],
+   "excerpt_stats": {
+    "word_len_mean": 4.023,
+    "n_sentences": 5,
+    "sent_len_mean": 9.0,
+    "commas_per_100_tokens": 1.887,
+    "curly_per_100_tokens": 0.0,
+    "full_stops_per_100_tokens": 15.094,
+    "but_very_per_100_words": 0.0,
+    "n_tokens": 53
+   },
+   "full_text_stats": {
+    "word_len_mean": 4.023,
+    "n_sentences": 5,
+    "sent_len_mean": 9.0,
+    "commas_per_100_tokens": 1.887,
+    "curly_per_100_tokens": 0.0,
+    "full_stops_per_100_tokens": 15.094,
+    "but_very_per_100_words": 0.0,
+    "n_tokens": 53
+   },
+   "full_text_sha256": "b8a26c237c7cc76b",
+   "full_text_chars": 233
+  },
+  "chatgpt": {
+   "round": "T3",
+   "version_name": "chatgpt_chatgpt_chatgpt",
+   "excerpt": "This restaurant offers a unique twist on traditional Mexican food. It serves gourmet Mexican dishes that are packed with flavor and deliciousness.",
+   "continues": true,
+   "spans": [
+    {
+     "start": 5,
+     "end": 15,
+     "why": "long word (≥ 8 letters)"
+    },
+    {
+     "start": 41,
+     "end": 52,
+     "why": "long word (≥ 8 letters)"
+    },
+    {
+     "start": 132,
+     "end": 145,
+     "why": "long word (≥ 8 letters)"
+    }
+   ],
+   "excerpt_stats": {
+    "word_len_mean": 5.591,
+    "n_sentences": 2,
+    "sent_len_mean": 11.0,
+    "commas_per_100_tokens": 0.0,
+    "curly_per_100_tokens": 0.0,
+    "full_stops_per_100_tokens": 8.333,
+    "but_very_per_100_words": 0.0,
+    "n_tokens": 24
+   },
+   "full_text_stats": {
+    "word_len_mean": 5.154,
+    "n_sentences": 4,
+    "sent_len_mean": 13.0,
+    "commas_per_100_tokens": 3.448,
+    "curly_per_100_tokens": 0.0,
+    "full_stops_per_100_tokens": 6.897,
+    "but_very_per_100_words": 0.0,
+    "n_tokens": 58
+   },
+   "full_text_sha256": "30df9abeed8be157",
+   "full_text_chars": 325
+  },
+  "palm": {
+   "round": "T3",
+   "version_name": "palm_palm_palm",
+   "excerpt": "Although this eatery is not like your typical Mexican restaurant, it serves gourmet Mexican food.",
+   "continues": true,
+   "spans": [],
+   "excerpt_stats": {
+    "word_len_mean": 5.4,
+    "n_sentences": 1,
+    "sent_len_mean": 15.0,
+    "commas_per_100_tokens": 5.882,
+    "curly_per_100_tokens": 0.0,
+    "full_stops_per_100_tokens": 5.882,
+    "but_very_per_100_words": 0.0,
+    "n_tokens": 17
+   },
+   "full_text_stats": {
+    "word_len_mean": 4.395,
+    "n_sentences": 2,
+    "sent_len_mean": 21.5,
+    "commas_per_100_tokens": 4.082,
+    "curly_per_100_tokens": 0.0,
+    "full_stops_per_100_tokens": 4.082,
+    "but_very_per_100_words": 0.0,
+    "n_tokens": 49
+   },
+   "full_text_sha256": "3bad41738586dc2b",
+   "full_text_chars": 237
+  },
+  "dipper": {
+   "round": "T3",
+   "version_name": "dipper_dipper_dipper",
+   "excerpt": "“I like the shrimp soup very much.” And he continued: “The food is really delicious. Even though it is in the East Mesa, where I never go, it’s worth the trip, and the food is really great, Mexican, not ‘chic’ Mexican.”",
+   "continues": false,
+   "spans": [
+    {
+     "start": 0,
+     "end": 1,
+     "why": "curly quote / apostrophe"
+    },
+    {
+     "start": 24,
+     "end": 28,
+     "why": "function word"
+    },
+    {
+     "start": 34,
+     "end": 35,
+     "why": "curly quote / apostrophe"
+    },
+    {
+     "start": 54,
+     "end": 55,
+     "why": "curly quote / apostrophe"
+    },
+    {
+     "start": 141,
+     "end": 142,
+     "why": "curly quote / apostrophe"
+    },
+    {
+     "start": 203,
+     "end": 204,
+     "why": "curly quote / apostrophe"
+    },
+    {
+     "start": 208,
+     "end": 209,
+     "why": "curly quote / apostrophe"
+    },
+    {
+     "start": 218,
+     "end": 219,
+     "why": "curly quote / apostrophe"
+    }
+   ],
+   "excerpt_stats": {
+    "word_len_mean": 3.951,
+    "n_sentences": 3,
+    "sent_len_mean": 14.0,
+    "commas_per_100_tokens": 8.772,
+    "curly_per_100_tokens": 12.281,
+    "full_stops_per_100_tokens": 5.263,
+    "but_very_per_100_words": 2.381,
+    "n_tokens": 57
+   },
+   "full_text_stats": {
+    "word_len_mean": 3.951,
+    "n_sentences": 3,
+    "sent_len_mean": 14.0,
+    "commas_per_100_tokens": 8.772,
+    "curly_per_100_tokens": 12.281,
+    "full_stops_per_100_tokens": 5.263,
+    "but_very_per_100_words": 2.381,
+    "n_tokens": 57
+   },
+   "full_text_sha256": "0ce4f7d2653d89d1",
+   "full_text_chars": 220
+  },
+  "pegasus": {
+   "round": "T3",
+   "version_name": "pegasus(full)_pegasus(full)_pegasus(full)",
+   "excerpt": "The place is like a restaurant. And delicious. The drive out in east mesa is worth it. I like the sopas de mariscos.",
+   "continues": false,
+   "spans": [
+    {
+     "start": 30,
+     "end": 31,
+     "why": "sentence end"
+    },
+    {
+     "start": 45,
+     "end": 46,
+     "why": "sentence end"
+    },
+    {
+     "start": 85,
+     "end": 86,
+     "why": "sentence end"
+    },
+    {
+     "start": 115,
+     "end": 116,
+     "why": "sentence end"
+    }
+   ],
+   "excerpt_stats": {
+    "word_len_mean": 3.913,
+    "n_sentences": 4,
+    "sent_len_mean": 5.75,
+    "commas_per_100_tokens": 0.0,
+    "curly_per_100_tokens": 0.0,
+    "full_stops_per_100_tokens": 14.815,
+    "but_very_per_100_words": 0.0,
+    "n_tokens": 27
+   },
+   "full_text_stats": {
+    "word_len_mean": 3.913,
+    "n_sentences": 4,
+    "sent_len_mean": 5.75,
+    "commas_per_100_tokens": 0.0,
+    "curly_per_100_tokens": 0.0,
+    "full_stops_per_100_tokens": 14.815,
+    "but_very_per_100_words": 0.0,
+    "n_tokens": 27
+   },
+   "full_text_sha256": "01c67273b4a1d2df",
+   "full_text_chars": 116
+  }
+ },
+ "checks": {
+  "chatgpt longer words than T0 (full text)": true,
+  "dipper curly quotes (full text)": true,
+  "pegasus shorter sentences than T0 (full text)": true,
+  "pegasus fewer commas than T0 (full text)": true
+ }
+}

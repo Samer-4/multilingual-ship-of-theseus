@@ -1,0 +1,153 @@
+{
+ "_note": "Snapshot of validated full-corpus RQ3 result tables read by presentation/scripts/build_data.py. Regenerate with presentation/scripts/sync_rq3_sources.py; do not edit by hand.",
+ "copied": "2026-12-09T05:20:38+00:00",
+ "provenance": {
+  "sam_tables": "Sam Wong's published full-corpus RQ3 tables (scripts/rq3_full.py, GCP VM 2026-12-02; 5 article-grouped folds x 1 repeat), committed on branch refactor (601c565) in Sam/results/rq3_fingerprint/",
+  "extended": "Extended RQ3 analysis v2 (scripts/rq3_full_extended.py, worktree rq3-full-extended) run on Sam's cached full-corpus files (commit 44ff5e0, rq2_rq3_data/); reproduces all 7 of Sam's tables exactly"
+ },
+ "extended_script_sha256": "e78d47c2539eb50a14a48ab2bfaa958cc1bad8ada21d1f4b60923629c953618a",
+ "gates": {
+  "reproduction": {
+   "full_scores_main": "match",
+   "full_identifiability_by_dataset": "match",
+   "full_per_class": "match",
+   "full_descriptives": "match",
+   "full_scores_cross_round": "match",
+   "full_scores_leave_one_source_out": "match",
+   "full_typography_controls": "match"
+  },
+  "internal_checks": "50 of 50 exact",
+  "refit_agreement": 0.9998351516604723,
+  "refit_n": 200184
+ },
+ "files": [
+  {
+   "file": "full_scores_main.csv",
+   "origin": "sam_tables",
+   "origin_path": "Sam/results/rq3_fingerprint/full_scores_main.csv",
+   "sha256": "a9c492362ec85cc01f49311d235c1d0f1090007e95c1a3396e8ad5071f96f66d",
+   "bytes": 33716
+  },
+  {
+   "file": "full_scores_cross_round.csv",
+   "origin": "sam_tables",
+   "origin_path": "Sam/results/rq3_fingerprint/full_scores_cross_round.csv",
+   "sha256": "ce3ed0b8be7f4b3dc11868806bafc35a3da36497d3afd0537909ce8450c1c5ec",
+   "bytes": 3883
+  },
+  {
+   "file": "full_scores_leave_one_source_out.csv",
+   "origin": "sam_tables",
+   "origin_path": "Sam/results/rq3_fingerprint/full_scores_leave_one_source_out.csv",
+   "sha256": "d8e91910a803f0660a953ea39d6d1dd397c8ce8d254c82cc0088a0b8e6a69df9",
+   "bytes": 3087
+  },
+  {
+   "file": "full_per_class.csv",
+   "origin": "sam_tables",
+   "origin_path": "Sam/results/rq3_fingerprint/full_per_class.csv",
+   "sha256": "be3d6df6d4fe1f158b3704d4172421af5656c7094e3dacce4d88b8096be7b184",
+   "bytes": 1755
+  },
+  {
+   "file": "full_identifiability_by_dataset.csv",
+   "origin": "sam_tables",
+   "origin_path": "Sam/results/rq3_fingerprint/full_identifiability_by_dataset.csv",
+   "sha256": "4d1a45212a91e6355ab7ebd465e8ded4d6edb81ac6df125005b2a71f97e6ffe4",
+   "bytes": 390
+  },
+  {
+   "file": "full_typography_controls.csv",
+   "origin": "sam_tables",
+   "origin_path": "Sam/results/rq3_fingerprint/full_typography_controls.csv",
+   "sha256": "32d65d248503fc894e57d44d2e4ff93e0d211d4f72b53f19e43700f8764fff0c",
+   "bytes": 180
+  },
+  {
+   "file": "full_descriptives.csv",
+   "origin": "sam_tables",
+   "origin_path": "Sam/results/rq3_fingerprint/full_descriptives.csv",
+   "sha256": "53acb16f1780c23b577f937a3a5b1a66b6df6ec1cb48d98e0e82b75d6d5d9f17",
+   "bytes": 752
+  },
+  {
+   "file": "full_ext_reproduction.csv",
+   "origin": "extended",
+   "origin_path": "Sam/results/rq3_fingerprint/full_ext_reproduction.csv",
+   "transform": "column 'reference' made repo-relative; all other cells verbatim",
+   "origin_sha256": "c44a722a94da8dbc50db711e2ec2b680de8066684167afae97f418df6f2a5f76",
+   "sha256": "f89ed3635b6a67822fdedf55a2c9fa2cad7de32eaca9fe972ca19823a7490e56",
+   "bytes": 935
+  },
+  {
+   "file": "full_ext_checks.csv",
+   "origin": "extended",
+   "origin_path": "Sam/results/rq3_fingerprint/full_ext_checks.csv",
+   "sha256": "ee4d0160c298c58ef6345e7d87fabf0146897b0189e7e787adbf6f82289e55b0",
+   "bytes": 4644
+  },
+  {
+   "file": "full_ext_refit_check.csv",
+   "origin": "extended",
+   "origin_path": "Sam/results/rq3_fingerprint/full_ext_refit_check.csv",
+   "sha256": "492b9cc02fb9d0870b3da451e4275e80c7fc661d606627c45394eb32e69288af",
+   "bytes": 138
+  },
+  {
+   "file": "full_ext_round_effects.csv",
+   "origin": "extended",
+   "origin_path": "Sam/results/rq3_fingerprint/full_ext_round_effects.csv",
+   "sha256": "1910753a0feff01aff240971ca54bd14f61baffe24b99de2fdd363ffc903d2e3",
+   "bytes": 124669
+  },
+  {
+   "file": "full_ext_length_comparison.csv",
+   "origin": "extended",
+   "origin_path": "Sam/results/rq3_fingerprint/full_ext_length_comparison.csv",
+   "sha256": "a53b08af101a9995137e0f31c6d7a448e7a7c0cb9bc9699b3deca6ed224ae03c",
+   "bytes": 26114
+  },
+  {
+   "file": "full_ext_confusion.csv",
+   "origin": "extended",
+   "origin_path": "Sam/results/rq3_fingerprint/full_ext_confusion.csv",
+   "sha256": "7cdf5a7839e64c605459623615455f2808edc84640dc9e6498e37820be29104b",
+   "bytes": 264599
+  },
+  {
+   "file": "full_ext_per_class_by_round.csv",
+   "origin": "extended",
+   "origin_path": "Sam/results/rq3_fingerprint/full_ext_per_class_by_round.csv",
+   "sha256": "9da4e9062f3c296f9d32f4e3ddfa2d71b4ada9e22c6d6777dd5c2a3b73e2f6e0",
+   "bytes": 44294
+  },
+  {
+   "file": "full_ext_permutation_importance.csv",
+   "origin": "extended",
+   "origin_path": "Sam/results/rq3_fingerprint/full_ext_permutation_importance.csv",
+   "sha256": "70df8f364bfacd7a0391ce79f8c62b320188853a8c87929d2baf337bd40cb0c3",
+   "bytes": 185021
+  },
+  {
+   "file": "full_ext_fingerprints.csv",
+   "origin": "extended",
+   "origin_path": "Sam/results/rq3_fingerprint/full_ext_fingerprints.csv",
+   "sha256": "9398e294aa06bdeac964fff845bb4bc213e22aaaf450cf51f8651abde4136e35",
+   "bytes": 415929
+  },
+  {
+   "file": "full_ext_feature_patterns.csv",
+   "origin": "extended",
+   "origin_path": "Sam/results/rq3_fingerprint/full_ext_feature_patterns.csv",
+   "sha256": "ff2a328059a2a1d2b41d6d4ab1d7c133488b1042a2505f253fccccb4563b4ce7",
+   "bytes": 20270
+  },
+  {
+   "file": "full_ext_refit_disagreements.json",
+   "origin": "extended",
+   "origin_path": "Sam/results/rq3_fingerprint/full_ext_refit_disagreements.json",
+   "sha256": "af1a913522c404267b0cf33255a7d2f00d550347daaff4b73dbcb10307917e5f",
+   "bytes": 1117
+  }
+ ]
+}

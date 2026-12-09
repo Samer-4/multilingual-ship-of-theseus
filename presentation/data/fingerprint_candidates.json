@@ -1,0 +1,203 @@
+{
+ "_generator": "presentation/scripts/find_fingerprint_example.py",
+ "n_cohort": 16682,
+ "n_pass_excerpt_filters": 308,
+ "n_listed": 3,
+ "candidates": [
+  {
+   "dataset": "wp",
+   "source": "Tsinghua",
+   "key": "wp-6369",
+   "score": 9.596,
+   "excerpts": {
+    "original": "\"Between us is 2000 a day, Isaac.\" \"That's a silly way to think about it,\" Isaac began \"I have my thousand and you have your thousand.\"",
+    "chatgpt": "Arthur told Isaac that they both earned 2000 units of currency every day. Isaac disagreed and clarified that they each received their own separate thousand.",
+    "palm": "\"Between us is 2,000 dollars a day, Isaac,\" said Arthur. \"That's a silly way to think about it,\" Isaac replied.",
+    "dipper": "“You’re an idiot, that is to say,” said Arthur. “I’ll find another,” replied Isaac. “I’ve got my thousand, you’ve got your thousand, so we’ve got two thousand a day.”",
+    "pegasus(full)": "We are 2000 a day apart. It's silly to think that I have more than you. Arthur exhales a sigh. \"How about it?\""
+   },
+   "full_text_stats": {
+    "original": {
+     "word_len_mean": 3.788,
+     "n_sentences": 103,
+     "sent_len_mean": 7.641,
+     "commas_per_100_tokens": 2.817,
+     "curly_per_100_tokens": 0.0,
+     "full_stops_per_100_tokens": 9.96,
+     "but_very_per_100_words": 0.254,
+     "n_tokens": 994
+    },
+    "chatgpt": {
+     "word_len_mean": 5.191,
+     "n_sentences": 12,
+     "sent_len_mean": 15.417,
+     "commas_per_100_tokens": 7.512,
+     "curly_per_100_tokens": 0.0,
+     "full_stops_per_100_tokens": 5.634,
+     "but_very_per_100_words": 1.081,
+     "n_tokens": 213
+    },
+    "palm": {
+     "word_len_mean": 3.905,
+     "n_sentences": 86,
+     "sent_len_mean": 7.07,
+     "commas_per_100_tokens": 3.995,
+     "curly_per_100_tokens": 0.0,
+     "full_stops_per_100_tokens": 10.237,
+     "but_very_per_100_words": 0.328,
+     "n_tokens": 801
+    },
+    "dipper": {
+     "word_len_mean": 3.829,
+     "n_sentences": 64,
+     "sent_len_mean": 8.375,
+     "commas_per_100_tokens": 6.078,
+     "curly_per_100_tokens": 8.828,
+     "full_stops_per_100_tokens": 9.407,
+     "but_very_per_100_words": 0.746,
+     "n_tokens": 691
+    },
+    "pegasus(full)": {
+     "word_len_mean": 3.777,
+     "n_sentences": 100,
+     "sent_len_mean": 6.02,
+     "commas_per_100_tokens": 1.754,
+     "curly_per_100_tokens": 0.0,
+     "full_stops_per_100_tokens": 13.09,
+     "but_very_per_100_words": 0.166,
+     "n_tokens": 741
+    }
+   }
+  },
+  {
+   "dataset": "yelp",
+   "source": "LLAMA",
+   "key": "yelp-34509",
+   "score": 8.135,
+   "excerpts": {
+    "original": "not the typical mexi food.... this place is more like gourmet style mexi food. and delicious. way out in east mesa (the boon docks as far as I'm concerned), this place is worth the drive. the sopas de mariscos are a favorite of mine.",
+    "chatgpt": "This restaurant offers a unique twist on traditional Mexican food. It serves gourmet Mexican dishes that are packed with flavor and deliciousness.",
+    "palm": "Although this eatery is not like your typical Mexican restaurant, it serves gourmet Mexican food.",
+    "dipper": "“I like the shrimp soup very much.” And he continued: “The food is really delicious. Even though it is in the East Mesa, where I never go, it’s worth the trip, and the food is really great, Mexican, not ‘chic’ Mexican.”",
+    "pegasus(full)": "The place is like a restaurant. And delicious. The drive out in east mesa is worth it. I like the sopas de mariscos."
+   },
+   "full_text_stats": {
+    "original": {
+     "word_len_mean": 4.023,
+     "n_sentences": 5,
+     "sent_len_mean": 9.0,
+     "commas_per_100_tokens": 1.887,
+     "curly_per_100_tokens": 0.0,
+     "full_stops_per_100_tokens": 15.094,
+     "but_very_per_100_words": 0.0,
+     "n_tokens": 53
+    },
+    "chatgpt": {
+     "word_len_mean": 5.154,
+     "n_sentences": 4,
+     "sent_len_mean": 13.0,
+     "commas_per_100_tokens": 3.448,
+     "curly_per_100_tokens": 0.0,
+     "full_stops_per_100_tokens": 6.897,
+     "but_very_per_100_words": 0.0,
+     "n_tokens": 58
+    },
+    "palm": {
+     "word_len_mean": 4.395,
+     "n_sentences": 2,
+     "sent_len_mean": 21.5,
+     "commas_per_100_tokens": 4.082,
+     "curly_per_100_tokens": 0.0,
+     "full_stops_per_100_tokens": 4.082,
+     "but_very_per_100_words": 0.0,
+     "n_tokens": 49
+    },
+    "dipper": {
+     "word_len_mean": 3.951,
+     "n_sentences": 3,
+     "sent_len_mean": 14.0,
+     "commas_per_100_tokens": 8.772,
+     "curly_per_100_tokens": 12.281,
+     "full_stops_per_100_tokens": 5.263,
+     "but_very_per_100_words": 2.381,
+     "n_tokens": 57
+    },
+    "pegasus(full)": {
+     "word_len_mean": 3.913,
+     "n_sentences": 4,
+     "sent_len_mean": 5.75,
+     "commas_per_100_tokens": 0.0,
+     "curly_per_100_tokens": 0.0,
+     "full_stops_per_100_tokens": 14.815,
+     "but_very_per_100_words": 0.0,
+     "n_tokens": 27
+    }
+   }
+  },
+  {
+   "dataset": "wp",
+   "source": "BigScience",
+   "key": "wp-708",
+   "score": 7.337,
+   "excerpts": {
+    "original": "Pick one. Pick one what? Pick a life. One in which you are Mr. Anderson, a wealthy programmer, with money and power.",
+    "chatgpt": "Choose one. Choose what? Choose a life. A life as Mr. Anderson, a prosperous programmer, with riches and influence.",
+    "palm": "Here are your options. Choose one. Imagine a life where you are Mr. Anderson, a wealthy programmer with money and power.",
+    "dipper": "“Then it’s time to go, isn’t it?” said Vermeer. “I see you’ve got your trunks under your arm, but what’s this about your heart?”",
+    "pegasus(full)": "Pick one. Pick one? Pick a life. Mr. Anderson has a lot of money. Help the landlady get her grocries in."
+   },
+   "full_text_stats": {
+    "original": {
+     "word_len_mean": 4.317,
+     "n_sentences": 35,
+     "sent_len_mean": 11.886,
+     "commas_per_100_tokens": 3.909,
+     "curly_per_100_tokens": 0.0,
+     "full_stops_per_100_tokens": 7.407,
+     "but_very_per_100_words": 0.481,
+     "n_tokens": 486
+    },
+    "chatgpt": {
+     "word_len_mean": 4.642,
+     "n_sentences": 32,
+     "sent_len_mean": 11.75,
+     "commas_per_100_tokens": 7.407,
+     "curly_per_100_tokens": 0.0,
+     "full_stops_per_100_tokens": 6.972,
+     "but_very_per_100_words": 0.267,
+     "n_tokens": 459
+    },
+    "palm": {
+     "word_len_mean": 4.371,
+     "n_sentences": 34,
+     "sent_len_mean": 12.265,
+     "commas_per_100_tokens": 5.295,
+     "curly_per_100_tokens": 0.0,
+     "full_stops_per_100_tokens": 6.314,
+     "but_very_per_100_words": 0.478,
+     "n_tokens": 491
+    },
+    "dipper": {
+     "word_len_mean": 3.842,
+     "n_sentences": 29,
+     "sent_len_mean": 14.621,
+     "commas_per_100_tokens": 7.099,
+     "curly_per_100_tokens": 5.68,
+     "full_stops_per_100_tokens": 5.274,
+     "but_very_per_100_words": 1.887,
+     "n_tokens": 493
+    },
+    "pegasus(full)": {
+     "word_len_mean": 3.798,
+     "n_sentences": 34,
+     "sent_len_mean": 8.147,
+     "commas_per_100_tokens": 0.322,
+     "curly_per_100_tokens": 0.0,
+     "full_stops_per_100_tokens": 9.968,
+     "but_very_per_100_words": 0.0,
+     "n_tokens": 311
+    }
+   }
+  }
+ ]
+}

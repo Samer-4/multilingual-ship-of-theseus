@@ -6,7 +6,7 @@
 import { ref } from 'vue'
 import { gsap } from 'gsap'
 import { useStepTimeline } from '../../composables/useStepTimeline'
-import { C, PARAPHRASERS } from '../../theme/tokens'
+import { C, DATASET_LABEL, PARAPHRASERS } from '../../theme/tokens'
 import { results } from '../../data'
 import { pct } from '../../utils/chart'
 
@@ -60,7 +60,7 @@ useStepTimeline(root, (tl) => {
     </g>
     <line :x1="BX - 10" :x2="BX + BW + 50" :y1="RY(rows.length - 1) - 10" :y2="RY(rows.length - 1) - 10" :stroke="C.rule" />
     <g v-for="(r, i) in rows" :key="r.d" :transform="`translate(0,${RY(i)})`">
-      <text x="64" y="23" font-size="15" :font-weight="r.d === 'all' ? 700 : 400" class="t-ink">{{ r.d === 'all' ? 'all 7' : r.d }}</text>
+      <text x="64" y="23" font-size="15" :font-weight="r.d === 'all' ? 700 : 400" class="t-ink">{{ r.d === 'all' ? 'all 7' : (DATASET_LABEL[r.d] ?? r.d) }}</text>
       <rect class="bo" :x="BX" y="8" :width="r.o * BW" height="9" rx="2" :fill="C.ivory" />
       <text class="vo num" :x="BX + r.o * BW + 6" y="17" font-size="11.5" fill="#efe6d2">{{ pct(r.o) }}</text>
       <rect class="bc" :x="BX" y="20" :width="r.c * BW" height="13" rx="2" :fill="PARAPHRASERS.chatgpt.color" />

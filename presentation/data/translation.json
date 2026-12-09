@@ -1,0 +1,1306 @@
+{
+ "_meta": {
+  "generated": "2026-12-09T05:20:52+00:00",
+  "generator": "presentation/scripts/build_translation_data.py",
+  "rule": "translation pathway only; never pooled or compared with the paraphrase results",
+  "sources": [
+   {
+    "path": "Samer/results/rq3/scores_main.csv",
+    "sha256": "8456df80859ffe11",
+    "rows": 28
+   },
+   {
+    "path": "Samer/results/rq3/per_class.csv",
+    "sha256": "2780343f99450f2c",
+    "rows": 45
+   },
+   {
+    "path": "Samer/results/rq3/scores_typography_controls.csv",
+    "sha256": "2551749148eadfb1",
+    "rows": 8
+   },
+   {
+    "path": "Samer/results/rq3/scores_cross_round.csv",
+    "sha256": "c448b3f93d9d91dd",
+    "rows": 18
+   },
+   {
+    "path": "presentation/data/sources/rq3_translation_shushruth/theseus_summary.json",
+    "sha256": "0bcebda7ad7e2fa8",
+    "rows": null,
+    "origin": "PR #2 @ 31d87491d7:Shushruth/results/theseus_summary.json"
+   },
+   {
+    "path": "presentation/data/sources/rq3_translation_shushruth/identification_protocol.txt",
+    "sha256": "694d9f20db96852a",
+    "rows": null,
+    "origin": "PR #2 @ 31d87491d7:Shushruth/notebooks/degree_zero_theseus.ipynb"
+   }
+  ],
+  "checks": [
+   {
+    "check": "round trip: chance = 1/3 (3 translators) and 579 = 193 documents x 3 translators per round",
+    "ok": true,
+    "detail": "0.333333 579"
+   },
+   {
+    "check": "round trip: every model and round scored on the same 31 articles with 5 repeats",
+    "ok": true,
+    "detail": "31 articles, 5 repeats"
+   },
+   {
+    "check": "round trip: per-class F1 average to macro-F1 (length_only T1)",
+    "ok": true,
+    "detail": "0.4489 vs 0.4489"
+   },
+   {
+    "check": "round trip: per-class F1 average to macro-F1 (length_only T2)",
+    "ok": true,
+    "detail": "0.4776 vs 0.4775"
+   },
+   {
+    "check": "round trip: per-class F1 average to macro-F1 (length_only T3)",
+    "ok": true,
+    "detail": "0.5006 vs 0.5006"
+   },
+   {
+    "check": "round trip: per-class F1 average to macro-F1 (stylometric T1)",
+    "ok": true,
+    "detail": "0.5879 vs 0.5879"
+   },
+   {
+    "check": "round trip: per-class F1 average to macro-F1 (stylometric T2)",
+    "ok": true,
+    "detail": "0.6097 vs 0.6097"
+   },
+   {
+    "check": "round trip: per-class F1 average to macro-F1 (stylometric T3)",
+    "ok": true,
+    "detail": "0.6111 vs 0.6112"
+   },
+   {
+    "check": "round trip: per-class F1 average to macro-F1 (stylometric_no_sentence T1)",
+    "ok": true,
+    "detail": "0.5971 vs 0.5971"
+   },
+   {
+    "check": "round trip: per-class F1 average to macro-F1 (stylometric_no_sentence T2)",
+    "ok": true,
+    "detail": "0.6178 vs 0.6178"
+   },
+   {
+    "check": "round trip: per-class F1 average to macro-F1 (stylometric_no_sentence T3)",
+    "ok": true,
+    "detail": "0.6181 vs 0.6181"
+   },
+   {
+    "check": "round trip: per-class F1 average to macro-F1 (tfidf_char T1)",
+    "ok": true,
+    "detail": "0.7235 vs 0.7234"
+   },
+   {
+    "check": "round trip: per-class F1 average to macro-F1 (tfidf_char T2)",
+    "ok": true,
+    "detail": "0.7318 vs 0.7318"
+   },
+   {
+    "check": "round trip: per-class F1 average to macro-F1 (tfidf_char T3)",
+    "ok": true,
+    "detail": "0.7360 vs 0.7360"
+   },
+   {
+    "check": "round trip: per-class F1 average to macro-F1 (tfidf_word T1)",
+    "ok": true,
+    "detail": "0.5493 vs 0.5493"
+   },
+   {
+    "check": "round trip: per-class F1 average to macro-F1 (tfidf_word T2)",
+    "ok": true,
+    "detail": "0.5752 vs 0.5751"
+   },
+   {
+    "check": "round trip: per-class F1 average to macro-F1 (tfidf_word T3)",
+    "ok": true,
+    "detail": "0.5831 vs 0.5830"
+   },
+   {
+    "check": "shushruth: snapshot theseus_summary.json matches MANIFEST.json",
+    "ok": true,
+    "detail": "0bcebda7ad7e"
+   },
+   {
+    "check": "shushruth: snapshot identification_protocol.txt matches MANIFEST.json",
+    "ok": true,
+    "detail": "694d9f20db96"
+   },
+   {
+    "check": "shushruth: 3,047 XSum texts",
+    "ok": true,
+    "detail": "3047"
+   },
+   {
+    "check": "shushruth: 8 cells = 4 translators x 2 pivots",
+    "ok": true,
+    "detail": "['Gemma3-4B·es', 'Gemma3-4B·zh', 'NLLB-600M·es', 'NLLB-600M·zh', 'Phi4-mini·es', 'Phi4-mini·zh', 'Qwen3-4B·es', 'Qwen3-4B·zh']"
+   },
+   {
+    "check": "shushruth: protocol evidence found in the notebook (classifier, folds, grouping, typography, filter)",
+    "ok": true,
+    "detail": "11"
+   },
+   {
+    "check": "shushruth: translator-ID (all cells) | char 2-4: 4 classes",
+    "ok": true,
+    "detail": "4.0"
+   },
+   {
+    "check": "shushruth: translator-ID (all cells) | char 2-4: accuracy x 24,376 predictions is a whole number (balanced classes)",
+    "ok": true,
+    "detail": "16450.000000"
+   },
+   {
+    "check": "shushruth: translator-ID (all cells) | char 2-4: reported kappa = (acc - 1/k) / (1 - 1/k)",
+    "ok": true,
+    "detail": "0.5664588119461765"
+   },
+   {
+    "check": "shushruth: translator-ID within es | char 2-4: 4 classes",
+    "ok": true,
+    "detail": "4.0"
+   },
+   {
+    "check": "shushruth: translator-ID within es | char 2-4: accuracy x 12,188 predictions is a whole number (balanced classes)",
+    "ok": true,
+    "detail": "8130.000000"
+   },
+   {
+    "check": "shushruth: translator-ID within es | char 2-4: reported kappa = (acc - 1/k) / (1 - 1/k)",
+    "ok": true,
+    "detail": "0.5560660759216716"
+   },
+   {
+    "check": "shushruth: translator-ID within zh | char 2-4: 4 classes",
+    "ok": true,
+    "detail": "4.0"
+   },
+   {
+    "check": "shushruth: translator-ID within zh | char 2-4: accuracy x 12,188 predictions is a whole number (balanced classes)",
+    "ok": true,
+    "detail": "8791.000000"
+   },
+   {
+    "check": "shushruth: translator-ID within zh | char 2-4: reported kappa = (acc - 1/k) / (1 - 1/k)",
+    "ok": true,
+    "detail": "0.6283776392079642"
+   },
+   {
+    "check": "shushruth: pivot-ID (all cells) | char 2-4: 2 classes",
+    "ok": true,
+    "detail": "2.0"
+   },
+   {
+    "check": "shushruth: pivot-ID (all cells) | char 2-4: accuracy x 24,376 predictions is a whole number (balanced classes)",
+    "ok": true,
+    "detail": "19264.000000"
+   },
+   {
+    "check": "shushruth: pivot-ID (all cells) | char 2-4: reported kappa = (acc - 1/k) / (1 - 1/k)",
+    "ok": true,
+    "detail": "0.5805710534952413"
+   },
+   {
+    "check": "shushruth: pivot-ID within Qwen3-4B | char 2-4: 2 classes",
+    "ok": true,
+    "detail": "2.0"
+   },
+   {
+    "check": "shushruth: pivot-ID within Qwen3-4B | char 2-4: accuracy x 6,094 predictions is a whole number (balanced classes)",
+    "ok": true,
+    "detail": "5142.000000"
+   },
+   {
+    "check": "shushruth: pivot-ID within Qwen3-4B | char 2-4: reported kappa = (acc - 1/k) / (1 - 1/k)",
+    "ok": true,
+    "detail": "0.6875615359369871"
+   },
+   {
+    "check": "shushruth: pivot-ID within Gemma3-4B | char 2-4: 2 classes",
+    "ok": true,
+    "detail": "2.0"
+   },
+   {
+    "check": "shushruth: pivot-ID within Gemma3-4B | char 2-4: accuracy x 6,094 predictions is a whole number (balanced classes)",
+    "ok": true,
+    "detail": "5050.000000"
+   },
+   {
+    "check": "shushruth: pivot-ID within Gemma3-4B | char 2-4: reported kappa = (acc - 1/k) / (1 - 1/k)",
+    "ok": true,
+    "detail": "0.6573679028552675"
+   },
+   {
+    "check": "shushruth: pivot-ID within Phi4-mini | char 2-4: 2 classes",
+    "ok": true,
+    "detail": "2.0"
+   },
+   {
+    "check": "shushruth: pivot-ID within Phi4-mini | char 2-4: accuracy x 6,094 predictions is a whole number (balanced classes)",
+    "ok": true,
+    "detail": "5014.000000"
+   },
+   {
+    "check": "shushruth: pivot-ID within Phi4-mini | char 2-4: reported kappa = (acc - 1/k) / (1 - 1/k)",
+    "ok": true,
+    "detail": "0.6455530029537251"
+   },
+   {
+    "check": "shushruth: pivot-ID within NLLB-600M | char 2-4: 2 classes",
+    "ok": true,
+    "detail": "2.0"
+   },
+   {
+    "check": "shushruth: pivot-ID within NLLB-600M | char 2-4: accuracy x 6,094 predictions is a whole number (balanced classes)",
+    "ok": true,
+    "detail": "4874.000000"
+   },
+   {
+    "check": "shushruth: pivot-ID within NLLB-600M | char 2-4: reported kappa = (acc - 1/k) / (1 - 1/k)",
+    "ok": true,
+    "detail": "0.599606170003282"
+   },
+   {
+    "check": "shushruth: translator-ID (all cells) | MFW-500: 4 classes",
+    "ok": true,
+    "detail": "4.0"
+   },
+   {
+    "check": "shushruth: translator-ID (all cells) | MFW-500: accuracy x 24,376 predictions is a whole number (balanced classes)",
+    "ok": true,
+    "detail": "12061.000000"
+   },
+   {
+    "check": "shushruth: translator-ID (all cells) | MFW-500: reported kappa = (acc - 1/k) / (1 - 1/k)",
+    "ok": true,
+    "detail": "0.3263866097801116"
+   },
+   {
+    "check": "shushruth: translator-ID within es | MFW-500: 4 classes",
+    "ok": true,
+    "detail": "4.0"
+   },
+   {
+    "check": "shushruth: translator-ID within es | MFW-500: accuracy x 12,188 predictions is a whole number (balanced classes)",
+    "ok": true,
+    "detail": "6151.000000"
+   },
+   {
+    "check": "shushruth: translator-ID within es | MFW-500: reported kappa = (acc - 1/k) / (1 - 1/k)",
+    "ok": true,
+    "detail": "0.33956897494803623"
+   },
+   {
+    "check": "shushruth: translator-ID within zh | MFW-500: 4 classes",
+    "ok": true,
+    "detail": "4.0"
+   },
+   {
+    "check": "shushruth: translator-ID within zh | MFW-500: accuracy x 12,188 predictions is a whole number (balanced classes)",
+    "ok": true,
+    "detail": "6660.000000"
+   },
+   {
+    "check": "shushruth: translator-ID within zh | MFW-500: reported kappa = (acc - 1/k) / (1 - 1/k)",
+    "ok": true,
+    "detail": "0.3952521605951209"
+   },
+   {
+    "check": "shushruth: pivot-ID (all cells) | MFW-500: 2 classes",
+    "ok": true,
+    "detail": "2.0"
+   },
+   {
+    "check": "shushruth: pivot-ID (all cells) | MFW-500: accuracy x 24,376 predictions is a whole number (balanced classes)",
+    "ok": true,
+    "detail": "17503.000000"
+   },
+   {
+    "check": "shushruth: pivot-ID (all cells) | MFW-500: reported kappa = (acc - 1/k) / (1 - 1/k)",
+    "ok": true,
+    "detail": "0.43608467344929447"
+   },
+   {
+    "check": "shushruth: pivot-ID within Qwen3-4B | MFW-500: 2 classes",
+    "ok": true,
+    "detail": "2.0"
+   },
+   {
+    "check": "shushruth: pivot-ID within Qwen3-4B | MFW-500: accuracy x 6,094 predictions is a whole number (balanced classes)",
+    "ok": true,
+    "detail": "4584.000000"
+   },
+   {
+    "check": "shushruth: pivot-ID within Qwen3-4B | MFW-500: reported kappa = (acc - 1/k) / (1 - 1/k)",
+    "ok": true,
+    "detail": "0.5044305874630783"
+   },
+   {
+    "check": "shushruth: pivot-ID within Gemma3-4B | MFW-500: 2 classes",
+    "ok": true,
+    "detail": "2.0"
+   },
+   {
+    "check": "shushruth: pivot-ID within Gemma3-4B | MFW-500: accuracy x 6,094 predictions is a whole number (balanced classes)",
+    "ok": true,
+    "detail": "4555.000000"
+   },
+   {
+    "check": "shushruth: pivot-ID within Gemma3-4B | MFW-500: reported kappa = (acc - 1/k) / (1 - 1/k)",
+    "ok": true,
+    "detail": "0.494913029209058"
+   },
+   {
+    "check": "shushruth: pivot-ID within Phi4-mini | MFW-500: 2 classes",
+    "ok": true,
+    "detail": "2.0"
+   },
+   {
+    "check": "shushruth: pivot-ID within Phi4-mini | MFW-500: accuracy x 6,094 predictions is a whole number (balanced classes)",
+    "ok": true,
+    "detail": "4616.000000"
+   },
+   {
+    "check": "shushruth: pivot-ID within Phi4-mini | MFW-500: reported kappa = (acc - 1/k) / (1 - 1/k)",
+    "ok": true,
+    "detail": "0.5149327207088941"
+   },
+   {
+    "check": "shushruth: pivot-ID within NLLB-600M | MFW-500: 2 classes",
+    "ok": true,
+    "detail": "2.0"
+   },
+   {
+    "check": "shushruth: pivot-ID within NLLB-600M | MFW-500: accuracy x 6,094 predictions is a whole number (balanced classes)",
+    "ok": true,
+    "detail": "4406.000000"
+   },
+   {
+    "check": "shushruth: pivot-ID within NLLB-600M | MFW-500: reported kappa = (acc - 1/k) / (1 - 1/k)",
+    "ok": true,
+    "detail": "0.4460124712832294"
+   },
+   {
+    "check": "shushruth: all 16 C_identification entries read",
+    "ok": true,
+    "detail": "16"
+   },
+   {
+    "check": "shushruth: translator all cells accuracy rounds to the quoted 67.5%",
+    "ok": true,
+    "detail": "67.48%"
+   },
+   {
+    "check": "shushruth: translator within Spanish accuracy rounds to the quoted 66.7%",
+    "ok": true,
+    "detail": "66.70%"
+   },
+   {
+    "check": "shushruth: translator within Chinese accuracy rounds to the quoted 72.1%",
+    "ok": true,
+    "detail": "72.13%"
+   },
+   {
+    "check": "shushruth: pivot all cells accuracy rounds to the quoted 79.0%",
+    "ok": true,
+    "detail": "79.03%"
+   }
+  ]
+ },
+ "round_trip": {
+  "experiment": "EN -> ES -> EN round trips, iterated T1-T3 (Samer Ahmed)",
+  "translators": [
+   "madlad",
+   "nllb",
+   "qwen"
+  ],
+  "documents": 193,
+  "articles": 31,
+  "repeats": 5,
+  "chance": 0.333333,
+  "metric": "macro-F1",
+  "main": {
+   "length_only": {
+    "T1": {
+     "f1": 0.448896,
+     "lo": 0.416961,
+     "hi": 0.476775,
+     "acc": 0.450086,
+     "n_texts": 579,
+     "n_articles": 31,
+     "repeats": 5,
+     "chance": 0.333333
+    },
+    "T2": {
+     "f1": 0.477501,
+     "lo": 0.450309,
+     "hi": 0.507334,
+     "acc": 0.478411,
+     "n_texts": 579,
+     "n_articles": 31,
+     "repeats": 5,
+     "chance": 0.333333
+    },
+    "T3": {
+     "f1": 0.500608,
+     "lo": 0.466154,
+     "hi": 0.5327,
+     "acc": 0.501209,
+     "n_texts": 579,
+     "n_articles": 31,
+     "repeats": 5,
+     "chance": 0.333333
+    },
+    "T1-T3": {
+     "f1": 0.475687,
+     "lo": 0.445005,
+     "hi": 0.504402,
+     "acc": 0.476569,
+     "n_texts": 1737,
+     "n_articles": 31,
+     "repeats": 5,
+     "chance": 0.333333
+    }
+   },
+   "stylometric": {
+    "T1": {
+     "f1": 0.58789,
+     "lo": 0.548406,
+     "hi": 0.625537,
+     "acc": 0.588256,
+     "n_texts": 579,
+     "n_articles": 31,
+     "repeats": 5,
+     "chance": 0.333333
+    },
+    "T2": {
+     "f1": 0.609691,
+     "lo": 0.568586,
+     "hi": 0.646094,
+     "acc": 0.610708,
+     "n_texts": 579,
+     "n_articles": 31,
+     "repeats": 5,
+     "chance": 0.333333
+    },
+    "T3": {
+     "f1": 0.611164,
+     "lo": 0.56676,
+     "hi": 0.655724,
+     "acc": 0.611744,
+     "n_texts": 579,
+     "n_articles": 31,
+     "repeats": 5,
+     "chance": 0.333333
+    },
+    "T1-T3": {
+     "f1": 0.602954,
+     "lo": 0.565056,
+     "hi": 0.64227,
+     "acc": 0.603569,
+     "n_texts": 1737,
+     "n_articles": 31,
+     "repeats": 5,
+     "chance": 0.333333
+    }
+   },
+   "stylometric_no_sentence": {
+    "T1": {
+     "f1": 0.597085,
+     "lo": 0.558456,
+     "hi": 0.637071,
+     "acc": 0.597237,
+     "n_texts": 579,
+     "n_articles": 31,
+     "repeats": 5,
+     "chance": 0.333333
+    },
+    "T2": {
+     "f1": 0.617752,
+     "lo": 0.578522,
+     "hi": 0.658735,
+     "acc": 0.618653,
+     "n_texts": 579,
+     "n_articles": 31,
+     "repeats": 5,
+     "chance": 0.333333
+    },
+    "T3": {
+     "f1": 0.618129,
+     "lo": 0.573674,
+     "hi": 0.658089,
+     "acc": 0.618653,
+     "n_texts": 579,
+     "n_articles": 31,
+     "repeats": 5,
+     "chance": 0.333333
+    },
+    "T1-T3": {
+     "f1": 0.611026,
+     "lo": 0.569994,
+     "hi": 0.65066,
+     "acc": 0.611514,
+     "n_texts": 1737,
+     "n_articles": 31,
+     "repeats": 5,
+     "chance": 0.333333
+    }
+   },
+   "tfidf_char": {
+    "T1": {
+     "f1": 0.723441,
+     "lo": 0.676054,
+     "hi": 0.765823,
+     "acc": 0.726079,
+     "n_texts": 579,
+     "n_articles": 31,
+     "repeats": 5,
+     "chance": 0.333333
+    },
+    "T2": {
+     "f1": 0.731766,
+     "lo": 0.688871,
+     "hi": 0.771492,
+     "acc": 0.73437,
+     "n_texts": 579,
+     "n_articles": 31,
+     "repeats": 5,
+     "chance": 0.333333
+    },
+    "T3": {
+     "f1": 0.73597,
+     "lo": 0.693437,
+     "hi": 0.781937,
+     "acc": 0.738515,
+     "n_texts": 579,
+     "n_articles": 31,
+     "repeats": 5,
+     "chance": 0.333333
+    },
+    "T1-T3": {
+     "f1": 0.730388,
+     "lo": 0.689365,
+     "hi": 0.771987,
+     "acc": 0.732988,
+     "n_texts": 1737,
+     "n_articles": 31,
+     "repeats": 5,
+     "chance": 0.333333
+    }
+   },
+   "tfidf_word": {
+    "T1": {
+     "f1": 0.549341,
+     "lo": 0.506343,
+     "hi": 0.590304,
+     "acc": 0.577893,
+     "n_texts": 579,
+     "n_articles": 31,
+     "repeats": 5,
+     "chance": 0.333333
+    },
+    "T2": {
+     "f1": 0.575098,
+     "lo": 0.525557,
+     "hi": 0.621414,
+     "acc": 0.603109,
+     "n_texts": 579,
+     "n_articles": 31,
+     "repeats": 5,
+     "chance": 0.333333
+    },
+    "T3": {
+     "f1": 0.582989,
+     "lo": 0.535275,
+     "hi": 0.630555,
+     "acc": 0.609326,
+     "n_texts": 579,
+     "n_articles": 31,
+     "repeats": 5,
+     "chance": 0.333333
+    },
+    "T1-T3": {
+     "f1": 0.569167,
+     "lo": 0.523731,
+     "hi": 0.616184,
+     "acc": 0.596776,
+     "n_texts": 1737,
+     "n_articles": 31,
+     "repeats": 5,
+     "chance": 0.333333
+    }
+   },
+   "stylometric_no_typography": {
+    "T1": {
+     "f1": 0.539141,
+     "lo": 0.502015,
+     "hi": 0.573361,
+     "acc": 0.540587,
+     "n_texts": 579,
+     "n_articles": 31,
+     "repeats": 5,
+     "chance": 0.333333
+    },
+    "T2": {
+     "f1": 0.559954,
+     "lo": 0.518333,
+     "hi": 0.596829,
+     "acc": 0.562349,
+     "n_texts": 579,
+     "n_articles": 31,
+     "repeats": 5,
+     "chance": 0.333333
+    },
+    "T3": {
+     "f1": 0.561098,
+     "lo": 0.525154,
+     "hi": 0.600811,
+     "acc": 0.56304,
+     "n_texts": 579,
+     "n_articles": 31,
+     "repeats": 5,
+     "chance": 0.333333
+    },
+    "T1-T3": {
+     "f1": 0.5534,
+     "lo": 0.516058,
+     "hi": 0.587423,
+     "acc": 0.555325,
+     "n_texts": 1737,
+     "n_articles": 31,
+     "repeats": 5,
+     "chance": 0.333333
+    }
+   },
+   "tfidf_char_typography_normalised": {
+    "T1": {
+     "f1": 0.6663,
+     "lo": 0.622866,
+     "hi": 0.710025,
+     "acc": 0.667012,
+     "n_texts": 579,
+     "n_articles": 31,
+     "repeats": 5,
+     "chance": 0.333333
+    },
+    "T2": {
+     "f1": 0.669932,
+     "lo": 0.628321,
+     "hi": 0.712862,
+     "acc": 0.671157,
+     "n_texts": 579,
+     "n_articles": 31,
+     "repeats": 5,
+     "chance": 0.333333
+    },
+    "T3": {
+     "f1": 0.674341,
+     "lo": 0.630265,
+     "hi": 0.715934,
+     "acc": 0.675648,
+     "n_texts": 579,
+     "n_articles": 31,
+     "repeats": 5,
+     "chance": 0.333333
+    },
+    "T1-T3": {
+     "f1": 0.670216,
+     "lo": 0.626893,
+     "hi": 0.71405,
+     "acc": 0.671272,
+     "n_texts": 1737,
+     "n_articles": 31,
+     "repeats": 5,
+     "chance": 0.333333
+    }
+   }
+  },
+  "per_class": {
+   "length_only": {
+    "T1": {
+     "madlad": {
+      "recall": 0.423834,
+      "f1": 0.436499,
+      "precision": 0.449945
+     },
+     "nllb": {
+      "recall": 0.406218,
+      "f1": 0.415695,
+      "precision": 0.425624
+     },
+     "qwen": {
+      "recall": 0.520207,
+      "f1": 0.494581,
+      "precision": 0.471362
+     }
+    },
+    "T2": {
+     "madlad": {
+      "recall": 0.456995,
+      "f1": 0.474194,
+      "precision": 0.492737
+     },
+     "nllb": {
+      "recall": 0.439378,
+      "f1": 0.448203,
+      "precision": 0.457389
+     },
+     "qwen": {
+      "recall": 0.53886,
+      "f1": 0.510304,
+      "precision": 0.484623
+     }
+    },
+    "T3": {
+     "madlad": {
+      "recall": 0.476684,
+      "f1": 0.494358,
+      "precision": 0.513393
+     },
+     "nllb": {
+      "recall": 0.473575,
+      "f1": 0.478033,
+      "precision": 0.482577
+     },
+     "qwen": {
+      "recall": 0.553368,
+      "f1": 0.529499,
+      "precision": 0.507605
+     }
+    }
+   },
+   "stylometric": {
+    "T1": {
+     "madlad": {
+      "recall": 0.585492,
+      "f1": 0.604278,
+      "precision": 0.624309
+     },
+     "nllb": {
+      "recall": 0.525389,
+      "f1": 0.52648,
+      "precision": 0.527575
+     },
+     "qwen": {
+      "recall": 0.653886,
+      "f1": 0.632899,
+      "precision": 0.613217
+     }
+    },
+    "T2": {
+     "madlad": {
+      "recall": 0.635233,
+      "f1": 0.650743,
+      "precision": 0.667029
+     },
+     "nllb": {
+      "recall": 0.515026,
+      "f1": 0.528723,
+      "precision": 0.543169
+     },
+     "qwen": {
+      "recall": 0.681865,
+      "f1": 0.649556,
+      "precision": 0.62017
+     }
+    },
+    "T3": {
+     "madlad": {
+      "recall": 0.629016,
+      "f1": 0.649893,
+      "precision": 0.672204
+     },
+     "nllb": {
+      "recall": 0.526425,
+      "f1": 0.5353,
+      "precision": 0.54448
+     },
+     "qwen": {
+      "recall": 0.679793,
+      "f1": 0.648221,
+      "precision": 0.619452
+     }
+    }
+   },
+   "stylometric_no_sentence": {
+    "T1": {
+     "madlad": {
+      "recall": 0.588601,
+      "f1": 0.614386,
+      "precision": 0.642534
+     },
+     "nllb": {
+      "recall": 0.541969,
+      "f1": 0.539175,
+      "precision": 0.53641
+     },
+     "qwen": {
+      "recall": 0.66114,
+      "f1": 0.637681,
+      "precision": 0.61583
+     }
+    },
+    "T2": {
+     "madlad": {
+      "recall": 0.62487,
+      "f1": 0.650485,
+      "precision": 0.67829
+     },
+     "nllb": {
+      "recall": 0.532642,
+      "f1": 0.543628,
+      "precision": 0.555076
+     },
+     "qwen": {
+      "recall": 0.698446,
+      "f1": 0.659169,
+      "precision": 0.624074
+     }
+    },
+    "T3": {
+     "madlad": {
+      "recall": 0.622798,
+      "f1": 0.651138,
+      "precision": 0.682179
+     },
+     "nllb": {
+      "recall": 0.540933,
+      "f1": 0.548319,
+      "precision": 0.555911
+     },
+     "qwen": {
+      "recall": 0.692228,
+      "f1": 0.654902,
+      "precision": 0.621395
+     }
+    }
+   },
+   "tfidf_char": {
+    "T1": {
+     "madlad": {
+      "recall": 0.789637,
+      "f1": 0.710158,
+      "precision": 0.645216
+     },
+     "nllb": {
+      "recall": 0.574093,
+      "f1": 0.681008,
+      "precision": 0.836858
+     },
+     "qwen": {
+      "recall": 0.814508,
+      "f1": 0.779375,
+      "precision": 0.747148
+     }
+    },
+    "T2": {
+     "madlad": {
+      "recall": 0.798964,
+      "f1": 0.72191,
+      "precision": 0.658412
+     },
+     "nllb": {
+      "recall": 0.580311,
+      "f1": 0.694358,
+      "precision": 0.864198
+     },
+     "qwen": {
+      "recall": 0.823834,
+      "f1": 0.77903,
+      "precision": 0.738848
+     }
+    },
+    "T3": {
+     "madlad": {
+      "recall": 0.798964,
+      "f1": 0.724284,
+      "precision": 0.662371
+     },
+     "nllb": {
+      "recall": 0.587565,
+      "f1": 0.697846,
+      "precision": 0.859091
+     },
+     "qwen": {
+      "recall": 0.829016,
+      "f1": 0.785855,
+      "precision": 0.746965
+     }
+    }
+   },
+   "tfidf_word": {
+    "T1": {
+     "madlad": {
+      "recall": 0.706736,
+      "f1": 0.58092,
+      "precision": 0.493131
+     },
+     "nllb": {
+      "recall": 0.235233,
+      "f1": 0.335551,
+      "precision": 0.585052
+     },
+     "qwen": {
+      "recall": 0.79171,
+      "f1": 0.73145,
+      "precision": 0.679715
+     }
+    },
+    "T2": {
+     "madlad": {
+      "recall": 0.724352,
+      "f1": 0.602327,
+      "precision": 0.515487
+     },
+     "nllb": {
+      "recall": 0.26114,
+      "f1": 0.374443,
+      "precision": 0.661417
+     },
+     "qwen": {
+      "recall": 0.823834,
+      "f1": 0.74894,
+      "precision": 0.686528
+     }
+    },
+    "T3": {
+     "madlad": {
+      "recall": 0.736788,
+      "f1": 0.608733,
+      "precision": 0.5186
+     },
+     "nllb": {
+      "recall": 0.271503,
+      "f1": 0.385578,
+      "precision": 0.664975
+     },
+     "qwen": {
+      "recall": 0.819689,
+      "f1": 0.755131,
+      "precision": 0.7
+     }
+    }
+   }
+  },
+  "typography": {
+   "stylometric_no_typography": {
+    "T1": {
+     "f1": 0.539141,
+     "lo": 0.502015,
+     "hi": 0.573361
+    },
+    "T2": {
+     "f1": 0.559954,
+     "lo": 0.518333,
+     "hi": 0.596829
+    },
+    "T3": {
+     "f1": 0.561098,
+     "lo": 0.525154,
+     "hi": 0.600811
+    },
+    "T1-T3": {
+     "f1": 0.5534,
+     "lo": 0.516058,
+     "hi": 0.587423
+    }
+   },
+   "tfidf_char_typography_normalised": {
+    "T1": {
+     "f1": 0.6663,
+     "lo": 0.622866,
+     "hi": 0.710025
+    },
+    "T2": {
+     "f1": 0.669932,
+     "lo": 0.628321,
+     "hi": 0.712862
+    },
+    "T3": {
+     "f1": 0.674341,
+     "lo": 0.630265,
+     "hi": 0.715934
+    },
+    "T1-T3": {
+     "f1": 0.670216,
+     "lo": 0.626893,
+     "hi": 0.71405
+    }
+   }
+  },
+  "cross_round": {
+   "stylometric": {
+    "T1": {
+     "T1": {
+      "f1": 0.581928
+     },
+     "T2": {
+      "f1": 0.594768
+     },
+     "T3": {
+      "f1": 0.577859
+     }
+    },
+    "T2": {
+     "T1": {
+      "f1": 0.591359
+     },
+     "T2": {
+      "f1": 0.618225
+     },
+     "T3": {
+      "f1": 0.619043
+     }
+    },
+    "T3": {
+     "T1": {
+      "f1": 0.584391
+     },
+     "T2": {
+      "f1": 0.61054
+     },
+     "T3": {
+      "f1": 0.613774
+     }
+    }
+   },
+   "tfidf_char": {
+    "T1": {
+     "T1": {
+      "f1": 0.72922
+     },
+     "T2": {
+      "f1": 0.74038
+     },
+     "T3": {
+      "f1": 0.739248
+     }
+    },
+    "T2": {
+     "T1": {
+      "f1": 0.717397
+     },
+     "T2": {
+      "f1": 0.726987
+     },
+     "T3": {
+      "f1": 0.731698
+     }
+    },
+    "T3": {
+     "T1": {
+      "f1": 0.712674
+     },
+     "T2": {
+      "f1": 0.721351
+     },
+     "T3": {
+      "f1": 0.724771
+     }
+    }
+   }
+  }
+ },
+ "shushruth": {
+  "status": "pending teammate confirmation",
+  "status_note": "PROVISIONAL: pending Shushruth's confirmation of which run is authoritative. report/sigplan.tex on main describes an earlier run with different results (3 translators, 3,134 items); it is not reconciled or edited here.",
+  "experiment": "one round trip EN -> pivot -> EN, 4 translators x 2 pivots (Shushruth Vijay Kallutla)",
+  "source": {
+   "pull_request": {
+    "number": 2,
+    "url": "https://github.com/Samer-4/multilingual-ship-of-theseus/pull/2",
+    "ref": "refs/remotes/origin/pr/2",
+    "commit": "31d87491d7a473a66888475ae4f54252dbdc83aa",
+    "author": "Shushruth Vijay Kallutla"
+   },
+   "file": "Shushruth/results/theseus_summary.json",
+   "key": "C_identification",
+   "notebook_cells": [
+    3,
+    5,
+    43
+   ]
+  },
+  "n_texts": 3047,
+  "translators": [
+   "Qwen3-4B",
+   "Gemma3-4B",
+   "Phi4-mini",
+   "NLLB-600M"
+  ],
+  "translator_labels": {
+   "Qwen3-4B": "Qwen3-4B",
+   "Gemma3-4B": "Gemma-3-4B",
+   "Phi4-mini": "Phi-4-mini",
+   "NLLB-600M": "NLLB-200-600M"
+  },
+  "pivots": {
+   "es": "Spanish",
+   "zh": "Chinese"
+  },
+  "n_cells": 8,
+  "rounds": 1,
+  "dataset": "xsum (Ship of Theseus test texts, 7 source authors)",
+  "protocol": {
+   "features": "character 2-4-gram TF-IDF (char_wb, min_df 3, 50,000 features, sublinear tf)",
+   "classifier": "logistic regression, C = 1",
+   "folds": "5 grouped folds (scikit-learn GroupKFold, one run, no confidence intervals)",
+   "grouping": "GroupKFold groups on grid.key, the Ship of Theseus article key (e.g. 'xsum-4712'). Item ids are '<dataset>|<source>|<key>', and in the corpus every source's version of one article shares the key, so all versions and all round trips of one article stay in the same fold.",
+   "typography": "curly quotes, dashes and ellipses normalised in every round trip before analysis",
+   "metric": "accuracy (share of round trips whose translator, or pivot, is predicted correctly)",
+   "kappa": "the summary's 'kappa' is (accuracy - 1/k) / (1 - 1/k), a correction against fixed uniform chance. Because every text appears in all 8 cells, the true classes are exactly balanced, and under exact balance this equals Cohen's kappa; it is not computed from the predicted marginals."
+  },
+  "grouping_evidence": {
+   "evidence_in_pr": "Shushruth/results/examples/name_swap_candidates.csv: 576 item ids, 344 keys, 170 keys shared by more than one source author",
+   "evidence_in_corpus": "Tripto et al. corpus, paraphrased_datasets/xsum_paraphrased.csv: every key is written by 5-7 sources with a shared opening (checked 2026-12-08)"
+  },
+  "identification": {
+   "translator": {
+    "all": {
+     "accuracy": 0.674844,
+     "correct": 16450,
+     "n": 24376,
+     "classes": 4,
+     "chance": 0.25,
+     "uniform_chance_corrected": 0.566459
+    },
+    "es": {
+     "accuracy": 0.66705,
+     "correct": 8130,
+     "n": 12188,
+     "classes": 4,
+     "chance": 0.25,
+     "uniform_chance_corrected": 0.556066
+    },
+    "zh": {
+     "accuracy": 0.721283,
+     "correct": 8791,
+     "n": 12188,
+     "classes": 4,
+     "chance": 0.25,
+     "uniform_chance_corrected": 0.628378
+    }
+   },
+   "pivot": {
+    "all": {
+     "accuracy": 0.790286,
+     "correct": 19264,
+     "n": 24376,
+     "classes": 2,
+     "chance": 0.5,
+     "uniform_chance_corrected": 0.580571
+    },
+    "within": {
+     "Qwen3-4B": {
+      "accuracy": 0.843781,
+      "correct": 5142,
+      "n": 6094,
+      "classes": 2,
+      "chance": 0.5,
+      "uniform_chance_corrected": 0.687562
+     },
+     "Gemma3-4B": {
+      "accuracy": 0.828684,
+      "correct": 5050,
+      "n": 6094,
+      "classes": 2,
+      "chance": 0.5,
+      "uniform_chance_corrected": 0.657368
+     },
+     "Phi4-mini": {
+      "accuracy": 0.822777,
+      "correct": 5014,
+      "n": 6094,
+      "classes": 2,
+      "chance": 0.5,
+      "uniform_chance_corrected": 0.645553
+     },
+     "NLLB-600M": {
+      "accuracy": 0.799803,
+      "correct": 4874,
+      "n": 6094,
+      "classes": 2,
+      "chance": 0.5,
+      "uniform_chance_corrected": 0.599606
+     }
+    }
+   },
+   "mfw": {
+    "translator_all": {
+     "accuracy": 0.49479,
+     "correct": 12061,
+     "n": 24376,
+     "classes": 4,
+     "chance": 0.25,
+     "uniform_chance_corrected": 0.326387
+    },
+    "translator_es": {
+     "accuracy": 0.504677,
+     "correct": 6151,
+     "n": 12188,
+     "classes": 4,
+     "chance": 0.25,
+     "uniform_chance_corrected": 0.339569
+    },
+    "translator_zh": {
+     "accuracy": 0.546439,
+     "correct": 6660,
+     "n": 12188,
+     "classes": 4,
+     "chance": 0.25,
+     "uniform_chance_corrected": 0.395252
+    },
+    "pivot_all": {
+     "accuracy": 0.718042,
+     "correct": 17503,
+     "n": 24376,
+     "classes": 2,
+     "chance": 0.5,
+     "uniform_chance_corrected": 0.436085
+    },
+    "pivot_within": {
+     "Qwen3-4B": {
+      "accuracy": 0.752215,
+      "correct": 4584,
+      "n": 6094,
+      "classes": 2,
+      "chance": 0.5,
+      "uniform_chance_corrected": 0.504431
+     },
+     "Gemma3-4B": {
+      "accuracy": 0.747457,
+      "correct": 4555,
+      "n": 6094,
+      "classes": 2,
+      "chance": 0.5,
+      "uniform_chance_corrected": 0.494913
+     },
+     "Phi4-mini": {
+      "accuracy": 0.757466,
+      "correct": 4616,
+      "n": 6094,
+      "classes": 2,
+      "chance": 0.5,
+      "uniform_chance_corrected": 0.514933
+     },
+     "NLLB-600M": {
+      "accuracy": 0.723006,
+      "correct": 4406,
+      "n": 6094,
+      "classes": 2,
+      "chance": 0.5,
+      "uniform_chance_corrected": 0.446012
+     }
+    }
+   }
+  }
+ }
+}

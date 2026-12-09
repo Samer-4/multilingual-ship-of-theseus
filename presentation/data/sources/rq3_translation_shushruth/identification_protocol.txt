@@ -1,0 +1,146 @@
+# Verbatim notebook source, Shushruth/notebooks/degree_zero_theseus.ipynb at 31d87491d7a473a66888475ae4f54252dbdc83aa (PR #2). Cells: [42, 3, 5, 43].
+
+# ---- cell 42 (markdown) ----
+## C · Fingerprint: translator-ID vs pivot-ID
+Logistic regression on T1 alone, with two feature sets: the 500 most frequent words (z-scored) and character 2–4-grams. Folds are grouped by key, so no topic appears in both training and test. Accuracy is shown with chance-corrected κ = (acc − chance) / (1 − chance), which makes 3-way translator-ID and 2-way pivot-ID comparable. The conditional versions (translator-ID within one language, pivot-ID within one model) remove any cross-cell imbalance.
+
+# ---- cell 3 (code) ----
+IN_DIR  = "/content/drive/MyDrive/degree_zero"     # chain_es_Qwen3-4B-Instruct-2507.csv and grid_generations.jsonl (from degree_zero_generate.ipynb)
+OUT_DIR = IN_DIR                                   # caches are reused when they match the data
+DOMAIN  = "xsum"
+SEED    = 0
+CORPUS  = "https://raw.githubusercontent.com/tripto03/Ship_of_theseus_paraphrased_copus/main"   # Tripto et al. (2024) corpus
+IMPORT_QWEN_ES = "chain_es_Qwen3-4B-Instruct-2507.csv"
+STORE   = f"{IN_DIR}/grid_generations.jsonl"       # every generated S1 and T1; if absent, grid_T1.csv + grid_metrics.csv are read
+
+LLMS = {"Qwen3-4B": "Qwen/Qwen3-4B-Instruct-2507", "Gemma3-4B": "google/gemma-3-4b-it", "Phi4-mini": "microsoft/Phi-4-mini-instruct"}
+MT   = {"NLLB-600M": "facebook/nllb-200-distilled-600M"}     # translators used to generate the round trips (names only here)
+LANGS = ["es", "zh"]
+EMB_MODEL = "intfloat/multilingual-e5-base"
+MFW_MAIN, LR_MFW, RANDOM_SHIFT, N_BOOT = 150, 500, 7, 500
+NORMALIZE_TYPOGRAPHY = True
+NLI_MODEL = "MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli"
+NLI_BATCH, NLI_ITEMS = 64, None
+
+# reference rewriters from the Tripto et al. corpus (same texts, paraphrased once, twice, three times)
+PARAPHRASES = {f"{n}×{k}": "_".join([v] * k) for n, v in [("chatgpt", "chatgpt"), ("palm", "palm"), ("dipper", "dipper"), ("pegasus", "pegasus(full)")]
+               for k in (1, 2, 3)}
+
+# optional, GPU-heavy parts
+FINETUNE_BERT = False      # P2: fine-tuned bert-base-cased attribution (the paper's strongest classifier), ~15 min on an L4
+RUN_LEGS      = False      # I: forward and back legs through the intermediate text (multilingual NLI), ~1 h on an L4
+
+# ---- cell 5 (code) ----
+try:
+    from google.colab import drive
+    drive.mount("/content/drive")
+except ImportError:
+    pass
+import sacrebleu
+BASE = CORPUS
+
+# ---------- items: the originals (T0), as in the chain run, minus broken and non-English ones
+qwen_es = pd.read_csv(f"{IN_DIR}/{IMPORT_QWEN_ES}")
+qwen_es = qwen_es[qwen_es.domain == DOMAIN]
+items = qwen_es[["item_id", "domain", "source", "key", "S", "words"]].reset_index(drop=True)
+en_rate = lambda s: len(re.findall(r"\b(the|and|of|to|in|is|was|that|for|on|with)\b", str(s), re.I)) / max(1, len(str(s).split()))
+excluded = set(qwen_es.item_id[qwen_es.bad.fillna(False).astype(bool)]) | set(items.item_id[items.S.map(en_rate) < 0.06])
+items = items[~items.item_id.isin(excluded)].reset_index(drop=True)
+print(len(items), "items;", len(excluded), "excluded (broken in chain run or non-English source)")
+
+# ---------- typography and output checks
+_TYPO = str.maketrans({"“": '"', "”": '"', "„": '"', "‘": "'", "’": "'", "‚": "'",
+                       "—": "-", "–": "-", "…": "..."})
+def norm_typo(s):
+    # typography only: straight quotes/apostrophes, one dash, three-dot ellipsis, no markdown * #, single spaces
+    if not isinstance(s, str):
+        return s
+    s = re.sub(r"[*#]+", "", s.translate(_TYPO))
+    return re.sub(r"\s+", " ", s).strip()
+has_cjk = lambda s: bool(re.search(r"[぀-ヿ一-鿿가-힯]", str(s)))
+cjk_share = lambda s: len(re.findall(r"[一-鿿]", str(s))) / max(1, len(re.sub(r"\s", "", str(s))))
+es_rate = lambda s: len(re.findall(r"\b(el|los|las|del|que|y|una|por|con|es)\b", str(s), re.I)) / max(1, len(str(s).split()))
+PREAMBLE = re.compile(r"\s*((sure|certainly|of course|okay|ok)\s*[!,.:]|here(?:'s| is| are)\b[^\n]{0,40}translat|(?:english |spanish |chinese )?translation\s*:|traducci[oó]n\s*:|以下是[^\n]{0,20}(?:翻译|译文)|翻译[:：])", re.I)
+S_of = dict(zip(items.item_id, items.S))
+
+# ---------- the grid: every translator × pivot round trip (T0 → S1 → T1)
+if os.path.exists(STORE):
+    st = {}
+    for line in open(STORE, encoding="utf-8"):
+        try: r = json.loads(line)
+        except json.JSONDecodeError: continue
+        st[(r["system"], r["lang"], r["cond"], r["item_id"])] = r
+    if not any(k[0] == "Qwen3-4B" and k[1] == "es" for k in st):      # Qwen-es comes from the chain run
+        q = qwen_es.set_index("item_id")
+        for i in q.index:
+            for c, col in [("F", "F"), ("B", "B_F")]:
+                if isinstance(q.at[i, col], str):
+                    st[("Qwen3-4B", "es", c, i)] = dict(text=q.at[i, col], finish=q.at[i, f"finish_{col}"])
+    rows = []
+    for (system, lang) in sorted({(k[0], k[1]) for k in st}):
+        for i in items.item_id:
+            f, b = st.get((system, lang, "F", i)), st.get((system, lang, "B", i))
+            if not f or not b:
+                continue
+            s1, t1, why = f["text"], b["text"], []
+            if f["finish"] == "length" or b["finish"] == "length": why.append("truncated")
+            if (lang == "es" and has_cjk(s1)) or (lang == "zh" and cjk_share(s1) < 0.3): why.append("S1 script")
+            if lang == "es" and en_rate(s1) > 0.05: why.append("S1 english")
+            if sacrebleu.sentence_chrf(s1, [S_of[i]]).score > 80: why.append("S1 copied")
+            if has_cjk(t1) or es_rate(t1) > 0.08: why.append("T1 not English")
+            if PREAMBLE.match(str(s1)) or PREAMBLE.match(str(t1)): why.append("preamble")
+            if not str(t1).strip(): why.append("empty")
+            rows.append(dict(item_id=i, model=system, lang=lang, S1=s1, T1=t1, bad=bool(why), why=" ".join(why)))
+    grid = pd.DataFrame(rows).merge(items[["item_id", "source", "key", "words"]], on="item_id")
+    grid["cell"] = grid.model + "·" + grid.lang
+    print(grid.groupby("cell").agg(n=("item_id", "size"), flagged=("bad", "sum")))
+    n_cells = grid.cell.nunique()
+    ok = grid.groupby("item_id").filter(lambda g: (~g.bad).all() and len(g) == n_cells).item_id.unique()
+    grid = grid[grid.item_id.isin(ok)].reset_index(drop=True)
+    if NORMALIZE_TYPOGRAPHY:                                      # after flagging, so flags see the raw output
+        grid["T1"] = grid.T1.map(norm_typo)
+    grid.drop(columns=["S1"]).to_csv(f"{OUT_DIR}/grid_T1.csv", index=False)
+else:                                                             # no generation store: a grid_T1.csv written by an earlier run
+    grid = pd.read_csv(f"{IN_DIR}/grid_T1.csv")
+    grid = grid.merge(pd.read_csv(f"{IN_DIR}/grid_metrics.csv", usecols=["item_id", "cell", "S1"]), on=["item_id", "cell"], how="left", validate="1:1")
+    if NORMALIZE_TYPOGRAPHY:
+        grid["T1"] = grid.T1.map(norm_typo)
+    print("read the filtered grid from grid_T1.csv (no generation store found)")
+if NORMALIZE_TYPOGRAPHY:
+    S_of = {i: norm_typo(s) for i, s in S_of.items()}
+CELLS = sorted(grid.cell.unique())
+models, langs = sorted(grid.model.unique()), sorted(grid.lang.unique())
+full_grid = set(zip(grid.model, grid.lang)) == {(m, l) for m in models for l in langs}
+ok = grid.item_id.unique()
+print(f"{len(ok)} items clean in all {len(CELLS)} cells | translators {models} | pivots {langs} | full grid: {full_grid}")
+display(grid.groupby(["source"]).item_id.nunique().rename("items per original author").to_frame().T)
+
+# ---- cell 43 (code) ----
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import GroupKFold, cross_val_predict
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.pipeline import make_pipeline
+
+X_mfw = Z(grid.T1)
+feats = {"MFW-500": lambda idx: (X_mfw[idx], LogisticRegression(C=0.1, max_iter=3000)),
+         "char 2-4": lambda idx: (grid.T1.values[idx], make_pipeline(
+             TfidfVectorizer(analyzer="char_wb", ngram_range=(2, 4), min_df=3, max_features=50000, sublinear_tf=True),
+             LogisticRegression(C=1.0, max_iter=3000)))}
+
+def id_accuracy(target, subset=None):
+    idx = np.arange(len(grid)) if subset is None else np.where(subset)[0]
+    y, groups = grid[target].values[idx], grid.key.values[idx]
+    k = len(set(y)); out = {}
+    for name, f in feats.items():
+        X, clf = f(idx)
+        p = cross_val_predict(clf, X, y, groups=groups, cv=GroupKFold(5))
+        acc = (p == y).mean(); out[name] = dict(acc=acc, kappa=(acc - 1 / k) / (1 - 1 / k), classes=k)
+    return out
+
+res = {"translator-ID (all cells)": id_accuracy("model"), "pivot-ID (all cells)": id_accuracy("lang")}
+for la in langs:
+    res[f"translator-ID within {la}"] = id_accuracy("model", grid.lang == la)
+for mo in models:
+    res[f"pivot-ID within {mo}"] = id_accuracy("lang", grid.model == mo)
+fp = pd.DataFrame({(t, f): v for t, d in res.items() for f, v in d.items()}).T
+display(fp.round(3))

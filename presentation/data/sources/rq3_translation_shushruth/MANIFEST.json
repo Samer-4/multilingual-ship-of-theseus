@@ -1,0 +1,98 @@
+{
+ "status": "PROVISIONAL: pending Shushruth's confirmation of which run is authoritative. report/sigplan.tex on main describes an earlier run with different results (3 translators, 3,134 items); it is not reconciled or edited here.",
+ "pull_request": {
+  "number": 2,
+  "url": "https://github.com/Samer-4/multilingual-ship-of-theseus/pull/2",
+  "ref": "refs/remotes/origin/pr/2",
+  "commit": "31d87491d7a473a66888475ae4f54252dbdc83aa",
+  "author": "Shushruth Vijay Kallutla"
+ },
+ "copied": "2026-12-09T04:48:25+00:00",
+ "files": [
+  {
+   "file": "theseus_summary.json",
+   "origin": "Shushruth/results/theseus_summary.json",
+   "origin_git_blob": "04e321ecb066a2abbd790febcb11f53c2c4d2a4c",
+   "verbatim": true,
+   "sha256": "0bcebda7ad7e2fa8b607723bf1f81b137df9bc53c5bc893423a97e7063625e97",
+   "bytes": 216382
+  },
+  {
+   "file": "identification_protocol.txt",
+   "origin": "Shushruth/notebooks/degree_zero_theseus.ipynb",
+   "origin_git_blob": "eb612285de5b288da540315faee25161414a1582",
+   "verbatim": false,
+   "sha256": "694d9f20db96852aa3b417fb7800b13b5be4ae7e419e01a968e2175cfa0d2ef2",
+   "bytes": 9115
+  }
+ ],
+ "used_keys": [
+  "n_items",
+  "cells",
+  "C_identification",
+  "_provenance"
+ ],
+ "provenance_note_in_summary": "Merged summary. Everything comes from the latest notebook run except (1) the fine-tuned BERT attribution entries (FINETUNE_BERT was off in that run) and (2) the consensus-selection results Z_selection and Z_auc, both carried over unchanged from the previous run's summary (commit 08c5aab). The previous consensus run scored 45,322 sentences; the latest run's results on 15,207 sentences are kept as Z_selection_latest_run and Z_auc_latest_run.",
+ "protocol_evidence": [
+  {
+   "what": "typography normalised before analysis",
+   "cell": 3,
+   "code": "NORMALIZE_TYPOGRAPHY = True"
+  },
+  {
+   "what": "round trips normalised",
+   "cell": 5,
+   "code": "grid[\"T1\"] = grid.T1.map(norm_typo)"
+  },
+  {
+   "what": "only texts clean in every cell are kept",
+   "cell": 5,
+   "code": "len(g) == n_cells"
+  },
+  {
+   "what": "character n-gram features",
+   "cell": 43,
+   "code": "TfidfVectorizer(analyzer=\"char_wb\", ngram_range=(2, 4), min_df=3, max_features=50000, sublinear_tf=True)"
+  },
+  {
+   "what": "logistic regression on the n-grams",
+   "cell": 43,
+   "code": "LogisticRegression(C=1.0, max_iter=3000)"
+  },
+  {
+   "what": "word-frequency features (500 most frequent words, z-scored)",
+   "cell": 43,
+   "code": "X_mfw = Z(grid.T1)"
+  },
+  {
+   "what": "logistic regression on the word frequencies",
+   "cell": 43,
+   "code": "\"MFW-500\": lambda idx: (X_mfw[idx], LogisticRegression(C=0.1, max_iter=3000))"
+  },
+  {
+   "what": "grouped five-fold cross-validation",
+   "cell": 43,
+   "code": "cross_val_predict(clf, X, y, groups=groups, cv=GroupKFold(5))"
+  },
+  {
+   "what": "grouping variable",
+   "cell": 43,
+   "code": "groups = grid[target].values[idx], grid.key.values[idx]"
+  },
+  {
+   "what": "accuracy",
+   "cell": 43,
+   "code": "acc = (p == y).mean()"
+  },
+  {
+   "what": "kappa against a fixed uniform chance 1/k",
+   "cell": 43,
+   "code": "kappa=(acc - 1 / k) / (1 - 1 / k)"
+  }
+ ],
+ "grouping_key": {
+  "what": "GroupKFold groups on grid.key, the Ship of Theseus article key (e.g. 'xsum-4712'). Item ids are '<dataset>|<source>|<key>', and in the corpus every source's version of one article shares the key, so all versions and all round trips of one article stay in the same fold.",
+  "evidence_in_pr": "Shushruth/results/examples/name_swap_candidates.csv: 576 item ids, 344 keys, 170 keys shared by more than one source author",
+  "evidence_in_corpus": "Tripto et al. corpus, paraphrased_datasets/xsum_paraphrased.csv: every key is written by 5-7 sources with a shared opening (checked 2026-12-08)"
+ }
+}
