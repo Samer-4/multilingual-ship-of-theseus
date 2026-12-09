@@ -1,6 +1,7 @@
 node_modules
 .DS_Store
 dist
+dist-jttw
 *.local
 .vite-inspect
 .remote-assets

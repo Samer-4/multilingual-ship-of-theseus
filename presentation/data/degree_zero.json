@@ -1,0 +1,476 @@
+{
+ "_meta": {
+  "sources": [
+   "Shushruth/results/theseus_summary.json",
+   "Shushruth/results/report_extras.json"
+  ],
+  "checks": [
+   "3,047 XSum items",
+   "8 cells = 4 translators x 2 pivots",
+   "every Spanish round trip keeps more BERT F1 than every Chinese one",
+   "open-set shares sum to 1 (Qwen3-4B·es)",
+   "T0 sanity below chance (Qwen3-4B·es)",
+   "open-set shares sum to 1 (Gemma3-4B·es)",
+   "T0 sanity below chance (Gemma3-4B·es)",
+   "open-set shares sum to 1 (Phi4-mini·es)",
+   "T0 sanity below chance (Phi4-mini·es)",
+   "open-set shares sum to 1 (NLLB-600M·es)",
+   "T0 sanity below chance (NLLB-600M·es)",
+   "open-set shares sum to 1 (Qwen3-4B·zh)",
+   "T0 sanity below chance (Qwen3-4B·zh)",
+   "open-set shares sum to 1 (Gemma3-4B·zh)",
+   "T0 sanity below chance (Gemma3-4B·zh)",
+   "open-set shares sum to 1 (Phi4-mini·zh)",
+   "T0 sanity below chance (Phi4-mini·zh)",
+   "open-set shares sum to 1 (NLLB-600M·zh)",
+   "T0 sanity below chance (NLLB-600M·zh)",
+   "judge floor (ChatGPT x1) under 1%",
+   "oracle < consensus < best < mean (es)",
+   "oracle < consensus < best < mean (zh)"
+  ]
+ },
+ "n_items": 3047,
+ "translators": [
+  "Qwen3-4B",
+  "Gemma3-4B",
+  "Phi4-mini",
+  "NLLB-600M"
+ ],
+ "pivots": [
+  "es",
+  "zh"
+ ],
+ "bert": {
+  "T0": 0.682,
+  "Qwen3-4B·es": {
+   "f1": 0.477,
+   "lo": 0.461,
+   "hi": 0.495,
+   "drop": 0.301
+  },
+  "Gemma3-4B·es": {
+   "f1": 0.473,
+   "lo": 0.456,
+   "hi": 0.491,
+   "drop": 0.307
+  },
+  "Phi4-mini·es": {
+   "f1": 0.444,
+   "lo": 0.428,
+   "hi": 0.459,
+   "drop": 0.349
+  },
+  "NLLB-600M·es": {
+   "f1": 0.591,
+   "lo": 0.574,
+   "hi": 0.607,
+   "drop": 0.134
+  },
+  "Qwen3-4B·zh": {
+   "f1": 0.415,
+   "lo": 0.397,
+   "hi": 0.434,
+   "drop": 0.392
+  },
+  "Gemma3-4B·zh": {
+   "f1": 0.409,
+   "lo": 0.392,
+   "hi": 0.428,
+   "drop": 0.4
+  },
+  "Phi4-mini·zh": {
+   "f1": 0.359,
+   "lo": 0.345,
+   "hi": 0.376,
+   "drop": 0.473
+  },
+  "NLLB-600M·zh": {
+   "f1": 0.407,
+   "lo": 0.391,
+   "hi": 0.424,
+   "drop": 0.402
+  },
+  "chatgpt×1": {
+   "f1": 0.214,
+   "lo": 0.2,
+   "hi": 0.23,
+   "drop": 0.685
+  },
+  "dipper×1": {
+   "f1": 0.288,
+   "lo": 0.273,
+   "hi": 0.303,
+   "drop": 0.578
+  },
+  "pegasus×1": {
+   "f1": 0.394,
+   "lo": 0.38,
+   "hi": 0.411,
+   "drop": 0.423
+  },
+  "palm×1": {
+   "f1": 0.437,
+   "lo": 0.421,
+   "hi": 0.454,
+   "drop": 0.354
+  }
+ },
+ "bert_pivot_gap": {
+  "min_es_minus_max_zh": 0.029,
+  "lo": 0.01,
+  "hi": 0.041
+ },
+ "open_set": {
+  "Qwen3-4B·es": {
+   "author": 0.157,
+   "translator": 0.493,
+   "chatgpt": 0.115,
+   "other": 0.236,
+   "sanity": 0.07
+  },
+  "Gemma3-4B·es": {
+   "author": 0.179,
+   "translator": 0.476,
+   "chatgpt": 0.112,
+   "other": 0.233,
+   "sanity": 0.079
+  },
+  "Phi4-mini·es": {
+   "author": 0.199,
+   "translator": 0.419,
+   "chatgpt": 0.091,
+   "other": 0.291,
+   "sanity": 0.082
+  },
+  "NLLB-600M·es": {
+   "author": 0.278,
+   "translator": 0.308,
+   "chatgpt": 0.058,
+   "other": 0.355,
+   "sanity": 0.113
+  },
+  "Qwen3-4B·zh": {
+   "author": 0.098,
+   "translator": 0.592,
+   "chatgpt": 0.117,
+   "other": 0.193,
+   "sanity": 0.049
+  },
+  "Gemma3-4B·zh": {
+   "author": 0.129,
+   "translator": 0.534,
+   "chatgpt": 0.129,
+   "other": 0.208,
+   "sanity": 0.07
+  },
+  "Phi4-mini·zh": {
+   "author": 0.143,
+   "translator": 0.496,
+   "chatgpt": 0.112,
+   "other": 0.249,
+   "sanity": 0.079
+  },
+  "NLLB-600M·zh": {
+   "author": 0.156,
+   "translator": 0.467,
+   "chatgpt": 0.051,
+   "other": 0.326,
+   "sanity": 0.083
+  }
+ },
+ "magnitude": {
+  "translator": 0.021,
+  "pivot": 0.428,
+  "interaction": 0.043,
+  "n_metrics": 18,
+  "content": {
+   "model": 0.001,
+   "language": 0.589
+  }
+ },
+ "direction": {
+  "translator": 0.524,
+  "pivot": 0.304,
+  "interaction": 0.172
+ },
+ "fingerprint": {
+  "translator_kappa": 0.57,
+  "pivot_kappa": 0.58
+ },
+ "validity": {
+  "ChatGPT×1": {
+   "added": {
+    "est": 0.0574,
+    "lo": 0.0537,
+    "hi": 0.061
+   },
+   "contradicted": {
+    "est": 0.0087,
+    "lo": 0.0075,
+    "hi": 0.01
+   },
+   "omitted": {
+    "est": 0.2912,
+    "lo": 0.2812,
+    "hi": 0.3002
+   },
+   "length": null
+  },
+  "Qwen3-4B·es": {
+   "added": {
+    "est": 0.0442,
+    "lo": 0.041,
+    "hi": 0.0476
+   },
+   "contradicted": {
+    "est": 0.0708,
+    "lo": 0.0666,
+    "hi": 0.0751
+   },
+   "omitted": {
+    "est": 0.1598,
+    "lo": 0.1538,
+    "hi": 0.1659
+   },
+   "length": 0.985
+  },
+  "Gemma3-4B·es": {
+   "added": {
+    "est": 0.0504,
+    "lo": 0.0473,
+    "hi": 0.0539
+   },
+   "contradicted": {
+    "est": 0.0754,
+    "lo": 0.0705,
+    "hi": 0.08
+   },
+   "omitted": {
+    "est": 0.1656,
+    "lo": 0.1584,
+    "hi": 0.1719
+   },
+   "length": 1.0
+  },
+  "Phi4-mini·es": {
+   "added": {
+    "est": 0.0564,
+    "lo": 0.052,
+    "hi": 0.0605
+   },
+   "contradicted": {
+    "est": 0.0919,
+    "lo": 0.0867,
+    "hi": 0.0973
+   },
+   "omitted": {
+    "est": 0.1981,
+    "lo": 0.1908,
+    "hi": 0.2062
+   },
+   "length": 1.0
+  },
+  "NLLB-600M·es": {
+   "added": {
+    "est": 0.0555,
+    "lo": 0.052,
+    "hi": 0.0592
+   },
+   "contradicted": {
+    "est": 0.1161,
+    "lo": 0.1107,
+    "hi": 0.1209
+   },
+   "omitted": {
+    "est": 0.1637,
+    "lo": 0.1573,
+    "hi": 0.1698
+   },
+   "length": 0.982
+  },
+  "Qwen3-4B·zh": {
+   "added": {
+    "est": 0.0745,
+    "lo": 0.0701,
+    "hi": 0.0784
+   },
+   "contradicted": {
+    "est": 0.145,
+    "lo": 0.1387,
+    "hi": 0.1518
+   },
+   "omitted": {
+    "est": 0.2699,
+    "lo": 0.2598,
+    "hi": 0.2788
+   },
+   "length": 0.961
+  },
+  "Gemma3-4B·zh": {
+   "added": {
+    "est": 0.0699,
+    "lo": 0.0661,
+    "hi": 0.0745
+   },
+   "contradicted": {
+    "est": 0.2303,
+    "lo": 0.2219,
+    "hi": 0.2382
+   },
+   "omitted": {
+    "est": 0.3812,
+    "lo": 0.3728,
+    "hi": 0.3909
+   },
+   "length": 0.952
+  },
+  "Phi4-mini·zh": {
+   "added": {
+    "est": 0.0774,
+    "lo": 0.073,
+    "hi": 0.0819
+   },
+   "contradicted": {
+    "est": 0.264,
+    "lo": 0.2557,
+    "hi": 0.2736
+   },
+   "omitted": {
+    "est": 0.4577,
+    "lo": 0.4478,
+    "hi": 0.4669
+   },
+   "length": 0.902
+  },
+  "NLLB-600M·zh": {
+   "added": {
+    "est": 0.1522,
+    "lo": 0.1454,
+    "hi": 0.1589
+   },
+   "contradicted": {
+    "est": 0.3026,
+    "lo": 0.2938,
+    "hi": 0.312
+   },
+   "omitted": {
+    "est": 0.6035,
+    "lo": 0.5954,
+    "hi": 0.6115
+   },
+   "length": 0.738
+  }
+ },
+ "names": {
+  "es": {
+   "kept": {
+    "share": 0.751,
+    "contradicted": 0.089
+   },
+   "substituted": {
+    "share": 0.072,
+    "contradicted": 0.276
+   },
+   "generalised": {
+    "share": 0.077,
+    "contradicted": 0.146
+   },
+   "dropped": {
+    "share": 0.068,
+    "contradicted": 0.092
+   },
+   "added": {
+    "share": 0.033,
+    "contradicted": 0.196
+   }
+  },
+  "zh": {
+   "kept": {
+    "share": 0.376,
+    "contradicted": 0.082
+   },
+   "substituted": {
+    "share": 0.361,
+    "contradicted": 0.548
+   },
+   "generalised": {
+    "share": 0.115,
+    "contradicted": 0.173
+   },
+   "dropped": {
+    "share": 0.083,
+    "contradicted": 0.095
+   },
+   "added": {
+    "share": 0.064,
+    "contradicted": 0.258
+   }
+  }
+ },
+ "author_truth": {
+  "Qwen3-4B·es": {
+   "kept": 0.725,
+   "contradicted": 0.0708
+  },
+  "Gemma3-4B·es": {
+   "kept": 0.736,
+   "contradicted": 0.0754
+  },
+  "Phi4-mini·es": {
+   "kept": 0.709,
+   "contradicted": 0.0919
+  },
+  "NLLB-600M·es": {
+   "kept": 0.8,
+   "contradicted": 0.1161
+  },
+  "Qwen3-4B·zh": {
+   "kept": 0.489,
+   "contradicted": 0.145
+  },
+  "Gemma3-4B·zh": {
+   "kept": 0.598,
+   "contradicted": 0.2303
+  },
+  "Phi4-mini·zh": {
+   "kept": 0.555,
+   "contradicted": 0.264
+  },
+  "NLLB-600M·zh": {
+   "kept": 0.535,
+   "contradicted": 0.3026
+  },
+  "ChatGPT×1": {
+   "kept": 0.38,
+   "contradicted": 0.0087
+  }
+ },
+ "within_text": {
+  "all": -0.038,
+  "es": -0.009,
+  "zh": 0.004,
+  "content_all": 0.505
+ },
+ "steering": {
+  "es": {
+   "average": 0.0937,
+   "best_fixed": 0.0728,
+   "consensus": 0.0468,
+   "embedding": 0.0657,
+   "oracle": 0.0199,
+   "auc": 0.9,
+   "auc_embedding": 0.62,
+   "gap_closed_vs_best": 0.491
+  },
+  "zh": {
+   "average": 0.2446,
+   "best_fixed": 0.1622,
+   "consensus": 0.1221,
+   "embedding": 0.185,
+   "oracle": 0.0811,
+   "auc": 0.94,
+   "auc_embedding": 0.67,
+   "gap_closed_vs_best": 0.494
+  }
+ }
+}
