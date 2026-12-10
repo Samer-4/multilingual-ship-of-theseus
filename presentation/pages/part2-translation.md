@@ -8,7 +8,7 @@
 section: Multilingual
 kicker: Motivation
 heading: The journey for truth
-source: 'Images: Tokyo National Museum (Xuanzang, 14th c.) · National Palace Museum (1592 edition) · © Game Science (Black Myth: Wukong)'
+source: 'Images: Tokyo National Museum (Xuanzang, 14th c.) · National Palace Museum (1592) · © Game Science (Black Myth: Wukong)'
 provenance: 'Images: Xuanzang, 14th-c. hanging scroll, Tokyo National Museum (public domain) · Journey to the West, Shidetang Hall edition, Jinling 1592, National Palace Museum (public domain) · Black Myth: Wukong © Game Science (low-res, for commentary)'
 ---
 
