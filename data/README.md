@@ -78,6 +78,7 @@ These tracked files still contain short corpus excerpts:
 
 | File | Corpus text |
 |---|---|
+| `results/round_trip_translation/examples/curated_examples.md` | A few words around each hand-picked name change |
 | `experiments/translation_pilot/01_RQ1_Translation_Decay.ipynb` | Excerpts in stored outputs |
 | `presentation/data/{examples,rq2_example,fingerprint_example,fingerprint_candidates}.json`, `presentation/manim/data/anim_data.json`, `presentation/PRESENTATION_WALKTHROUGH.md` | Short excerpts and examples shown in the deck |
 
