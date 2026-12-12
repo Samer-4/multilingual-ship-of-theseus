@@ -2,11 +2,11 @@
 
 Reads (never writes) the research inputs:
   * the Ship of Theseus corpus (../Ship_of_theseus_paraphrased_copus next to the repo, or --sot)
-  * Sam/data/research/texts.parquet               Samer's translator texts: defines his matched XSum cohort
-  * Sam/data/research/cache/text_features_*.parquet  only for Samer's 100-word function-word list (fw_* columns)
-  * Sam/src/pilot/attribution.py                  Samer's 187 stylometric features, ported verbatim
+  * data/translation_pilot/texts.parquet           Samer's translator texts: defines his matched XSum cohort
+  * data/translation_pilot/cache/text_features_*.parquet  only for Samer's 100-word function-word list (fw_* columns)
+  * src/ship_of_theseus/stylometry.py            Samer's 187 stylometric features, ported verbatim
 
-Cohort: the RQ3 matched XSum cohort rebuilt the way scripts/rq3_fingerprint.py builds it: XSum documents that
+Cohort: the RQ3 matched XSum cohort rebuilt the way experiments/rq3_fingerprints/rq3_fingerprint.py builds it: XSum documents that
 all 3 translators completed (T1-T3) AND all 4 paraphrasers completed (T1-T3). Expected: 178 documents, 31 articles.
 
 Projection: median imputation + standardisation + PCA, all fitted ONCE on the pooled T1-T3 paraphrase texts
@@ -20,7 +20,7 @@ logistic regression on all 187 standardised features, not on these two component
 Writes presentation/data/pca_rq3.json. Runtime ~2-4 min on a laptop (spaCy en_core_web_sm, ~2,300 texts).
 
 Usage (from the repo root):
-  PYTHONPATH=Sam/src Sam/.venv-research/bin/python presentation/scripts/compute_pca.py [--sot DIR]
+  PYTHONPATH=src python presentation/scripts/compute_pca.py [--sot DIR]
 """
 import argparse
 import hashlib
@@ -32,8 +32,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from pilot.attribution import STYLE_SCALARS, style_columns, stylometric_features
-from pilot.metrics import load_corpus
+from ship_of_theseus.corpus import load_corpus
+from ship_of_theseus.stylometry import STYLE_SCALARS, style_columns, stylometric_features
 
 REPO = Path(__file__).resolve().parents[2]
 OUT = REPO / "presentation" / "data" / "pca_rq3.json"
@@ -66,7 +66,7 @@ if __name__ == "__main__":
     a = ap.parse_args()
     t0 = time.time()
 
-    texts_path = REPO / "Sam/data/research/texts.parquet"
+    texts_path = REPO / "data/translation_pilot/texts.parquet"
     tr = pd.read_parquet(texts_path)
     tr = tr[tr.translator.isin(TRANSLATORS) & tr.stage.isin(STAGES) & (tr.status == "valid")]
     his = set.intersection(*(set(tr[(tr.translator == t) & (tr.stage == s)].item_id)
@@ -88,7 +88,7 @@ if __name__ == "__main__":
     n_articles = pool.key.nunique()
     print(f"cohort: {len(cohort)} documents, {n_articles} articles, {len(pool):,} texts (incl. T0)", flush=True)
 
-    feat_cache = next((REPO / "Sam/data/research/cache").glob("text_features__*.parquet"))
+    feat_cache = next((REPO / "data/translation_pilot/cache").glob("text_features__*.parquet"))
     fw = [col[3:] for col in pd.read_parquet(feat_cache).columns if col.startswith("fw_")]
     assert len(fw) == 100, len(fw)
     feats = stylometric_features(pool.text.tolist(), {"function_words": fw}, n_process=1)
@@ -148,7 +148,7 @@ if __name__ == "__main__":
         "_note": ("Computed for the presentation from the research inputs; not a committed research result. "
                   "PCA is a visualisation of the stylometric feature space, not the RQ3 classifier."),
         "inputs": {"corpus": str(a.sot.name) + "/paraphrased_datasets/xsum_paraphrased.csv",
-                   "cohort_from": f"Sam/data/research/texts.parquet ({sha(texts_path)})",
+                   "cohort_from": f"data/translation_pilot/texts.parquet ({sha(texts_path)})",
                    "function_words_from": f"{feat_cache.relative_to(REPO)} (fw_* columns)",
                    "features": "pilot.attribution.stylometric_features (Samer's 187-feature set)"},
         "cohort": {"documents": len(cohort), "articles": int(n_articles),

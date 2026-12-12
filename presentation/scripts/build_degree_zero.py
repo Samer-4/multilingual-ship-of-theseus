@@ -1,6 +1,6 @@
 """Build data/degree_zero.json for the separate Journey to the West deck (journey-to-the-west.md) from Shushruth's results.
 
-Reads only the committed summaries in Shushruth/results/ (theseus_summary.json, report_extras.json); standard
+Reads only the committed summaries in results/round_trip_translation/ (theseus_summary.json, report_extras.json); standard
 library only. Every number on the Degree Zero slides comes from here, so the deck follows the research tables.
 
     python3 scripts/build_degree_zero.py        # or: npm run data:jttw
@@ -10,7 +10,7 @@ import math
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-RES = HERE.parents[1] / "Shushruth" / "results"
+RES = HERE.parents[1] / "results" / "round_trip_translation"
 OUT = HERE.parent / "data" / "degree_zero.json"
 
 TRANSLATORS = ["Qwen3-4B", "Gemma3-4B", "Phi4-mini", "NLLB-600M"]
@@ -113,7 +113,8 @@ def main() -> None:
         check(v["oracle"] < v["consensus"] < v["best_fixed"] < v["average"], f"oracle < consensus < best < mean ({p})")
         v["gap_closed_vs_best"] = r((v["best_fixed"] - v["consensus"]) / (v["best_fixed"] - v["oracle"]), 3)
 
-    out = {"_meta": {"sources": ["Shushruth/results/theseus_summary.json", "Shushruth/results/report_extras.json"],
+    out = {"_meta": {"sources": ["results/round_trip_translation/theseus_summary.json",
+                                 "results/round_trip_translation/report_extras.json"],
                      "checks": checks},
            "n_items": s["n_items"], "translators": TRANSLATORS, "pivots": PIVOTS,
            "bert": bert, "bert_pivot_gap": {"min_es_minus_max_zh": r(gap["value"], 3), "lo": r(gap["lo"], 3),

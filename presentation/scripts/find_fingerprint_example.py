@@ -13,7 +13,7 @@ Feature values use the research definitions (pilot.attribution: spaCy en_core_we
 non-punctuation tokens per spaCy sentence, punctuation characters per token).
 
 Usage (from the repo root; research environment with pilot and spaCy; ~1 min):
-  PYTHONPATH=Sam/src Sam/.venv-research/bin/python presentation/scripts/find_fingerprint_example.py [--sot DIR]
+  PYTHONPATH=src python presentation/scripts/find_fingerprint_example.py [--sot DIR]
       [--research-texts PATH/rq2_full_texts.parquet] [--top 15]          # list candidates
       ... --choose DATASET SOURCE KEY                                    # write data/fingerprint_example.json
 --research-texts (optional) cross-checks every chosen text against the texts the RQ3 experiment actually used.
@@ -97,7 +97,7 @@ def spans(ex, who):
 
 
 def load(a):
-    from pilot.metrics import load_corpus
+    from ship_of_theseus.corpus import load_corpus
     c = load_corpus(a.sot)
     c = c[c.variant.isin(["original", *PARA])]
     c = c.drop_duplicates(["dataset", "source", "key", "variant", "round"])     # one text per version
