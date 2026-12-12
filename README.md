@@ -1,121 +1,135 @@
 # Multilingual Ship of Theseus
 
-A research project for Northeastern University's CS 6120: Natural Language Processing.
+Code, results and papers for *Multilingual Ship of Theseus: Language and Authorial Identity Decay* (Shushruth Vijay
+Kallutla, Samer Ahmed, Sam Wong; CS 6120, Northeastern University, 2026).
 
-## Overview
+When language models rewrite a text again and again, what remains of the original? We study two separately designed
+pathways on the Ship of Theseus corpus of Tripto et al.:
 
-This project investigates how repeated rewriting affects the lexical, semantic, and stylistic characteristics of text.
+- **Part I, repeated paraphrasing.** 16,682 originals from seven datasets, each paraphrased three times (T1 to T3) by
+  ChatGPT, PaLM, Dipper and Pegasus. These are the published rewrites; nothing is regenerated.
+- **Part II, round-trip translation.** 3,047 XSum originals translated into a pivot language and back once by four
+  translators (Qwen3-4B, Gemma 3 4B, Phi-4-mini, NLLB-200 600M) through Spanish and Chinese.
 
-Building on the Ship of Theseus paraphrasing study by Tripto et al., we study two rewriting pathways **as separate analyses**:
+The two parts differ in texts, rewriting systems, measures and protocols. They are reported side by side, not as a
+controlled comparison, and the code keeps them apart.
 
-1. **English-only paraphrasing:** Original English text undergoes three successive paraphrasing iterations (T0 through T3).
-2. **Multilingual round-trip translation:** Original English text is translated into Spanish and back into English, over up to three round trips.
+## Research questions
 
-Each pathway is analysed on its own terms (decay of meaning and style, source attribution, rewriter fingerprint). Following our instructor's advice, the two pathways are analysed and reported separately rather than compared head to head.
+| | Question | Method |
+|---|---|---|
+| RQ1 | What survives repeated paraphrasing? | Lexical, semantic and style similarity to T0 on a retained scale: 1 = identical, 0 = no closer than an unrelated original |
+| RQ2 | How quickly does the source category disappear? | 7-way source attribution trained on T0, shared opening removed, article-grouped 5-fold CV × 5 partitions; RSIF and length controls |
+| RQ3 | Does each paraphraser leave a fingerprint? | 4-way paraphraser identification, trained on pooled T1-T3 and scored by round; cross-round, length reweighting, permutation importance, strict pairwise feature tests |
+| Part II | What happens to source identity and asserted content in a round trip? | Closed- and open-set attribution, translator/pivot decomposition, sentence-level NLI against the original, name tracking, consensus selection |
 
-All three research questions are asked of each pathway:
-- **RQ1:** how do lexical, semantic, stylistic and information preservation decay over rounds?
-- **RQ2:** can the original source of a text still be identified after rewriting?
-- **RQ3:** can the rewriting model itself be identified from its output?
+## Key results
 
-## Part A: Paraphrasing analysis (`Sam/`)
+Part I at T3, all datasets pooled (retained scale for similarity; RSIF = share of the originals' above-chance
+attribution macro-F1 that remains):
 
-The paraphrasing analysis covers the existing Ship of Theseus corpus across seven datasets and four paraphrasing models: ChatGPT, PaLM, Pegasus, and Dipper.
+| Paraphraser | MPNet | Content words | Style | RSIF |
+|---|---:|---:|---:|---:|
+| ChatGPT | 0.86 | 0.45 | 0.45 | 21% |
+| PaLM | 0.85 | 0.52 | 0.57 | 41% |
+| Pegasus | 0.80 | 0.51 | 0.47 | 56% |
+| Dipper | 0.68 | 0.24 | 0.36 | 28% |
 
-It measures:
-- Lexical preservation: BLEU, ROUGE-L, word retention
-- Semantic preservation: BERTScore, sentence embedding similarity
-- Stylistic preservation: punctuation, function words, syntax/POS, surface features, and character n-grams
+- **RQ1.** Sentence-level meaning persists while wording and punctuation are replaced, and most of the decay happens in
+  the first round.
+- **RQ2.** Originals are attributed at 0.70 macro-F1 (chance 0.14). After three rounds, 55% of ChatGPT's paraphrases of
+  non-OpenAI texts are attributed to OpenAI.
+- **RQ3.** The fingerprint strengthens with every round: character n-grams identify the paraphraser at raw macro-F1
+  0.839, 0.881 and 0.900 at T1-T3. 81-88% of the linguistic models' gain survives length reweighting. The frozen
+  stylometric classifier relies most on part-of-speech, dependency and function-word features.
+- **Part II.** In every cell the translator is named as the author more often than the original source. Through
+  Spanish 7.1-11.6% of back-translated sentences are contradicted by the original; through Chinese 14.5-30.3%, mostly
+  through replaced names. The pivot explains 42.8% of the within-text change, the translator 2.1%.
 
-Files (all under `Sam/`):
-- RQ1: `Sam/notebooks/sot_analysis.ipynb` -> `Sam/results/sot_analysis/`
-- RQ2: `Sam/notebooks/rq2_source_attribution.ipynb` -> `Sam/results/rq2_attribution/` (protocol: `Sam/docs/protocol_rq2.md`)
-- RQ3: `Sam/notebooks/rq3_rewriter_fingerprint.ipynb` -> `Sam/results/rq3_fingerprint/` (protocol: `Sam/docs/protocol_rq3.md`)
-- Code: `Sam/scripts/` and `Sam/src/pilot/`
-- Metric definitions: `Sam/docs/metric_standard.md`
+## Repository structure
 
-## Part B: Round-trip translation analysis (`Samer/`, `experiments/`)
+```text
+src/ship_of_theseus/      shared library for Part I
+  corpus.py               corpus loading, completer cohort, text pairs
+  lexical.py semantic.py  RQ1 lexical and semantic scores (BERTScore, MPNet, E5)
+  style.py                RQ1 style features and the combined style score
+  information.py          entity, number and quantity recall
+  retention.py            retained scale, unrelated-original floors, article-clustered bootstrap
+  attribution.py          RQ2/RQ3 models, article folds, grouped CV, scoring, RSIF, chance correction
+  stylometry.py           the 187 stylometric classifier features
+experiments/
+  rq1_decay/              RQ1 notebook, scoring scripts, Colab runners
+  rq2_attribution/        RQ2 runners and notebook
+  rq3_fingerprints/       RQ3 runners, extended analysis and notebook
+  round_trip_translation/ Part II notebooks and scripts (Colab), with the earlier Qwen-Spanish run
+  translation_pilot/      an earlier three-translator study, not in the papers
+results/<experiment>/     final tables and figures
+data/                     corpus instructions and committed text-free caches (data/README.md)
+docs/                     metric standard and the RQ2/RQ3 protocols
+report/                   7-page submission and 23-page extended report (PDF and LaTeX)
+presentation/             the final Slidev deck
+tests/                    research invariants and result checks
+```
 
-### Three-translator study (`Samer/`)
+## Installation
 
-MADLAD-400-3B, NLLB-200-1.3B and Qwen3-4B, each run through three English -> Spanish -> English round trips on 200 XSum T0 documents (matched cohort: 193). RQ1-RQ3 notebooks, figures and aggregate tables are in `Samer/`; the findings are in `Samer/SUMMARY.md`.
+Python 3.11 or 3.12.
 
+```bash
+python3.12 -m venv .venv && source .venv/bin/activate
+pip install -e ".[dev,notebooks]"             # add ,neural for BERTScore, MPNet and E5 (GPU)
+python -m spacy download en_core_web_sm-3.8.0 --direct
+```
 
-### Qwen round-trip pilot
+Then clone the corpus next to the repository as described in `data/README.md`.
 
-This experiment uses `Qwen/Qwen3-4B-Instruct-2507`, a general-purpose instruction-tuned language model, to investigate how English-Spanish-English round-trip translation affects textual preservation.
+## Running experiments
 
-- Dataset: XSum subset of the Ship of Theseus corpus
-- Documents evaluated: 3,208 valid texts
-- Pipeline: English (T0) -> Spanish -> English (T1)
-- Translation strategies: Literal and free translation
+Run from the repository root. Each script's docstring lists its options, inputs, outputs and runtime. Scripts read
+the corpus from `data/sot/` (copied by the RQ1 notebook) unless `--sot` points elsewhere.
 
-The experiment evaluates changes across lexical, semantic, and stylistic dimensions, including multilingual E5 content distance, chrF loss, bigram loss, Burrows' Delta, cosine-based stylistic distance, function-word distance, and sentence-length changes.
+```bash
+SOT=../Ship_of_theseus_paraphrased_copus
+pytest                                                                  # invariants and paper numbers (~15 s)
+python experiments/rq3_fingerprints/rq3_full_extended.py               # RQ3 extended analysis (~2 min)
+python experiments/rq2_attribution/rq2_attribution.py --sot $SOT       # RQ2 on the 200-document XSum set (~3 min)
+python experiments/rq3_fingerprints/rq3_fingerprint.py --sot $SOT      # RQ3 on the XSum set (~8 min)
+python experiments/rq2_attribution/rq2_full.py --limit 15 --sot $SOT   # smoke run of the full-corpus RQ2 runner
+```
 
-Selected median normalized changes from the original text (lower indicates less change):
+- **RQ1:** run `sot_analysis.ipynb` §1-§2 (writes the sample and floors), then `score_lexical.py`, `style_features.py`
+  and `score_extra.py lexical` locally and `score_semantic.py`, `info_features.py` and `score_neural_extra.py` on a
+  GPU (`colab_*.ipynb`), then the rest of the notebook.
+- **RQ2 and RQ3, full corpus:** `rq2_full.py` (about 2 h) and `rq3_full.py` (about 1 h) run on Colab through their
+  `colab_*.ipynb` runners; the notebooks then read the cached predictions. RQ3's predictions are committed.
+- **Part II:** see `experiments/round_trip_translation/README.md`. Generation needs a GPU (vLLM), and the 1.9 GB of
+  inputs and caches are kept on Google Drive.
 
-| Metric | Qwen Free Round-Trip |
-|---|---:|
-| Content distance (E5) | 0.295 |
-| chrF loss | 0.377 |
-| Bigram loss | 0.484 |
-| Burrows' Delta | 0.319 |
-| Style cosine distance | 0.260 |
-| Function-word distance | 0.191 |
-| Sentence-length change | 0.207 |
+## Data and reproducibility
 
-These are normalized *change* scores and should not be directly compared with MADLAD's preservation scores. (The pilot's metrics notebook also computes a ChatGPT T1 reference; following the decision to analyse the two pathways separately, it is not reported here.)
+Seeds, folds, model settings and feature definitions are those of the published runs, and `pyproject.toml` pins the
+libraries that change results. Checked for this layout:
 
-Qwen experiment files:
+- the RQ3 extended analysis reproduces every committed table and figure byte for byte from the committed predictions;
+- the RQ2 cohort and texts rebuild identically from the corpus, and the length-only RQ2 scores match to 1e-16;
+- RQ1 BLEU, ROUGE-L and content-word retention at T3 match `results/rq1_decay/decay_curves.csv`.
 
-- `experiments/qwen_translation/` - Translation, pilot, evaluation, and quality-estimation notebooks
-- `results/qwen_translation/metrics_items.csv` - Item-level evaluation metrics
-- `results/qwen_translation/metrics_summary.json` - Aggregated results
+The GPU semantic scores, the full RQ2 cross-validation and the Part II pipeline were not rerun. The RQ2 and RQ3
+full-corpus predictions were made on Colab and a GCP VM whose library versions were not recorded.
 
-The original Qwen translation-chain CSV outputs are not yet included in the repository.
+## Paper and presentation
 
+`report/submission/` (7 pages) and `report/extended/` (23 pages) each hold `main.pdf` and the LaTeX source. Build
+with XeLaTeX (`latexmk -xelatex main.tex`); the extended report needs a Devanagari font. The deck is in
+`presentation/`: `npm ci && npm run build` (see `presentation/README.md`).
 
-### MADLAD-400 round-trip pilot
+## Contributors and references
 
-This pilot uses Google's `google/madlad400-3b-mt` specialized translation model.
+- Shushruth Vijay Kallutla: Part II, the round-trip translation study.
+- Samer Ahmed: the attribution and fingerprint protocol used by RQ2 and RQ3, the extended RQ3 analyses, the
+  translation pilot.
+- Sam Wong: the Part I analysis on the full corpus, the metric standard and the shared library.
 
-- Dataset: Source-balanced XSum subset
-- Documents attempted: 200
-- Valid outputs: 197
-- Pipeline: English -> Spanish -> English
-- Hardware: NVIDIA Tesla V100, 32 GB
-
-Selected median results:
-
-| Metric | Score |
-|---|---:|
-| Multilingual E5 cosine | 0.9818 |
-| BERTScore F1 | 0.9217 |
-| BLEU | 0.604 |
-| ROUGE-L | 0.831 |
-| chrF | 0.793 |
-| Word retention | 0.836 |
-| Function-word cosine | 0.972 |
-| Punctuation F1 | 0.853 |
-
-The E5 and BERTScore evaluations were conducted separately from the main MADLAD translation notebook. Their summary values are reported here, but their evaluation code and document-level outputs are not yet included in the repository.
-
-MADLAD experiment files:
-- `experiments/madlad_translation/`
-- `results/madlad_translation/`
-
-## Future Work
-
-- Expand round-trip translation to the remaining Ship of Theseus dataset domains.
-- Evaluate four translation models: two general-purpose LLMs and two specialized translation models.
-- Investigate additional intermediate languages.
-
-## Dataset and References
-
-Original corpus: [Ship of Theseus Paraphrased Corpus](https://github.com/tripto03/Ship_of_theseus_paraphrased_copus)
-
-Back-translation: [Sennrich et al. (2016)](https://aclanthology.org/P16-1009/)
-
-## Project Status
-
-Active research project. 
+Tripto, N. I., et al. 2024. *A Ship of Theseus: Curious Cases of Paraphrasing in LLM-Generated Texts.* ACL 2024,
+6608-6625.
+Corpus: <https://github.com/tripto03/Ship_of_theseus_paraphrased_copus>.
