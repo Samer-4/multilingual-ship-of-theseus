@@ -1,8 +1,12 @@
 # Translation pilot: three translators, three round trips (Samer Ahmed)
 
-An earlier, separate study that is not reported in the final papers. Part II of the papers is
-`experiments/round_trip_translation/`. `madlad_round1/` holds the MADLAD-400 notebook that produced the first round
+An earlier, exploratory study that is not reported in the final papers (Part II of the papers is
+`experiments/round_trip_translation/`). `madlad_round1/` holds the MADLAD-400 notebook that produced the first round
 trip of the MADLAD chain used here.
+
+The notebooks are kept with their executed outputs but cannot be rerun from this repository. They import
+`sot_research` (branch `feature/sam-experiments`, commit `3ce4337`, `Sam/src/sot_research/`) and read local
+translation tables (`Sam/data/research/`, `Sam/data/generated/`) that contain corpus text and are not published.
 
 Three research notebooks on what happens to English texts that are repeatedly translated English → Spanish → English.
 The main findings are in [SUMMARY.md](SUMMARY.md).
@@ -78,12 +82,8 @@ trip) and `data/derived/samer_*` (per-document features and RQ2 predictions, no 
 ## Reproducibility and limitations
 - **Executed outputs:** the notebooks were executed top to bottom from a clean kernel (Python 3.12, CPU). Seed 6120,
   5 article-grouped folds × 5 repeats, 2,000 bootstrap samples.
-- **What re-running needs:**
-  - the shared feature pipeline;
-  - the local text tables (XSum texts and translations).
-  These are not in the repository (apart from the MADLAD round-1 chain): the upstream corpus has no licence
-  file, and the translations derive from it. They live in the development workspace (branch `feature/sam-experiments`, folder `Sam/`), which
-  documents the full pipeline.
+- **What re-running needs:** the `sot_research` package and the local text tables named at the top. The
+  translation pipeline that produced the tables (`sot_mt`, Kaggle kernels) is on the same branch.
 - **Limitations:**
   - only 31 articles, so intervals are wide;
   - one language pair, one dataset and greedy decoding;

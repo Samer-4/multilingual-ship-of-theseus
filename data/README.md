@@ -2,8 +2,8 @@
 
 ## The corpus
 
-All experiments read the Ship of Theseus paraphrased corpus of Tripto et al. It is not redistributed here. Clone it
-next to this repository, at the commit the results were produced from:
+All experiments read the Ship of Theseus paraphrased corpus of Tripto et al. Clone it next to this repository, at the
+commit the results were produced from (the upstream head since 2023-12-13):
 
 ```bash
 git clone https://github.com/tripto03/Ship_of_theseus_paraphrased_copus ../Ship_of_theseus_paraphrased_copus
@@ -11,17 +11,13 @@ git -C ../Ship_of_theseus_paraphrased_copus checkout 4423d8c29ab3d13170e8a396cec
 ```
 
 `config.yaml` points `corpus_src` there. The RQ1 notebook copies the CSVs into `data/sot/`, the default `--sot` of
-the scripts; pass `--sot ../Ship_of_theseus_paraphrased_copus` to read the clone directly. The corpus has no licence
-file, yet `rq2_full_texts.parquet`, `results/translation_pilot/madlad_round1/chain_es_madlad4003b.csv` and the
-example CSVs in `results/round_trip_translation/examples/` contain its texts; they were committed before the
-refactor and are kept unchanged.
+the scripts; pass `--sot ../Ship_of_theseus_paraphrased_copus` to read the clone directly.
 
 ## Committed caches (`data/derived/`)
 
 The RQ3 tables rebuild from these files without the cloud run. RQ2 on the full corpus still needs
 `rq2_full_predictions.parquet` (not committed) or a Colab rerun of `rq2_full.py`, since only the full-text features
-are here. `rq2_full_texts.parquet` contains the corpus texts; the other files hold ids, labels, features and
-predictions.
+are here.
 
 | File | Made by | Content |
 |---|---|---|
@@ -47,3 +43,22 @@ Everything else under `data/` is ignored by git:
   runs (`*_limitN`).
 - `data/round_trip_translation/`: inputs and caches of the round-trip study (1.9 GB, kept on Google Drive).
 - `data/translation_pilot/`: the translation pilot's text tables, needed only by two presentation data scripts.
+
+## Licensing
+
+The upstream corpus repository has no licence file and its README states no terms of use (GitHub reports no licence).
+Its texts come from CMV, ELI5, SciGen, TL;DR, WritingPrompts, XSum and Yelp, plus generations by six LLM families,
+and the original sources carry their own terms. This repository's own licence, which has not been chosen, would cover
+the code and our derived results, not the corpus texts.
+
+These tracked files contain corpus text, all committed before the 2026-12 reorganization:
+
+| File | Corpus text |
+|---|---|
+| `data/derived/rq2_full_texts.parquet` | 216,866 full texts: originals and T1-T3 paraphrases, all 7 datasets |
+| `results/round_trip_translation/examples/name_swap_candidates.csv`, `name_addition_candidates.csv` | XSum sentences with their round-trip versions |
+| `results/translation_pilot/madlad_round1/chain_es_madlad4003b.csv` | 200 full XSum originals with translations |
+| `experiments/translation_pilot/01_RQ1_Translation_Decay.ipynb` | Excerpts in stored outputs |
+| `presentation/data/{examples,rq2_example,fingerprint_example,fingerprint_candidates}.json`, `presentation/manim/data/anim_data.json`, `presentation/PRESENTATION_WALKTHROUGH.md` | Short excerpts and examples shown in the deck |
+
+The other committed caches hold ids, labels, features and predictions only.

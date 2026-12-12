@@ -22,8 +22,8 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-# BERTScore, MPNet and E5 scoring (RQ1 semantic metrics; run on a GPU, see experiments/rq1_decay/).
-neural = ["torch>=2.3", "transformers>=4.44", "bert-score==0.3.13"]
+# RQ1 semantic metrics (BERTScore, MPNet, E5; run on a GPU) and the deck's example scripts in presentation/scripts.
+neural = ["torch>=2.3", "transformers>=4.44", "bert-score==0.3.13", "sentence-transformers>=3.0"]
 notebooks = ["jupyterlab>=4"]
 dev = ["pytest>=8"]
 

@@ -3,16 +3,16 @@
 Code, results and papers for *Multilingual Ship of Theseus: Language and Authorial Identity Decay* (Shushruth Vijay
 Kallutla, Samer Ahmed, Sam Wong; CS 6120, Northeastern University, 2026).
 
-When language models rewrite a text again and again, what remains of the original? We study two separately designed
-pathways on the Ship of Theseus corpus of Tripto et al.:
+When language models rewrite a text again and again, what remains of the original? We study two pathways on the Ship
+of Theseus corpus of Tripto et al.:
 
 - **Part I, repeated paraphrasing.** 16,682 originals from seven datasets, each paraphrased three times (T1 to T3) by
-  ChatGPT, PaLM, Dipper and Pegasus. These are the published rewrites; nothing is regenerated.
+  ChatGPT, PaLM, Dipper and Pegasus. These are the corpus' published rewrites; nothing is regenerated.
 - **Part II, round-trip translation.** 3,047 XSum originals translated into a pivot language and back once by four
   translators (Qwen3-4B, Gemma 3 4B, Phi-4-mini, NLLB-200 600M) through Spanish and Chinese.
 
-The two parts differ in texts, rewriting systems, measures and protocols. They are reported side by side, not as a
-controlled comparison, and the code keeps them apart.
+The parts differ in texts, rewriting systems, measures and protocols, so they are reported side by side rather than
+as a controlled comparison.
 
 ## Research questions
 
@@ -63,9 +63,9 @@ experiments/
   rq2_attribution/        RQ2 runners and notebook
   rq3_fingerprints/       RQ3 runners, extended analysis and notebook
   round_trip_translation/ Part II notebooks and scripts (Colab), with the earlier Qwen-Spanish run
-  translation_pilot/      an earlier three-translator study, not in the papers
+  translation_pilot/      exploratory three-translator study, not in the papers and not rerunnable here
 results/<experiment>/     final tables and figures
-data/                     corpus instructions and committed caches (data/README.md)
+data/                     corpus instructions, committed caches and licensing notes (data/README.md)
 docs/                     metric standard and the RQ2/RQ3 protocols
 report/                   7-page submission and 23-page extended report (PDF and LaTeX)
 presentation/             the final Slidev deck
@@ -78,7 +78,7 @@ Python 3.11 or 3.12.
 
 ```bash
 python3.12 -m venv .venv && source .venv/bin/activate
-pip install -e ".[dev,notebooks]"             # add ,neural for BERTScore, MPNet and E5 (GPU)
+pip install -e ".[dev,notebooks]"   # add ,neural for the GPU metrics and the deck's example scripts
 python -m spacy download en_core_web_sm-3.8.0 --direct
 ```
 
@@ -91,11 +91,11 @@ the corpus from `data/sot/` (copied by the RQ1 notebook) unless `--sot` points e
 
 ```bash
 SOT=../Ship_of_theseus_paraphrased_copus
-pytest                                                                  # invariants and paper numbers (~15 s)
+pytest                                                                  # invariants and paper numbers (seconds)
 python experiments/rq3_fingerprints/rq3_full_extended.py               # rewrites results/rq3_fingerprints (~2 min)
 python experiments/rq2_attribution/rq2_attribution.py --sot $SOT       # RQ2 on the 200-document XSum set (~3 min)
 python experiments/rq3_fingerprints/rq3_fingerprint.py --sot $SOT      # RQ3 on the XSum set (~8 min)
-python experiments/rq2_attribution/rq2_full.py --limit 15 --sot $SOT   # smoke run of the full-corpus RQ2 runner
+python experiments/rq2_attribution/rq2_full.py --limit 15 --sot $SOT   # smoke run of the full-corpus runner (~5 min)
 ```
 
 - **RQ1:** run `sot_analysis.ipynb` §1-§2 (writes the sample and floors), then `score_lexical.py`, `style_features.py`
@@ -103,32 +103,28 @@ python experiments/rq2_attribution/rq2_full.py --limit 15 --sot $SOT   # smoke r
   GPU (`colab_*.ipynb`), then the rest of the notebook.
 - **RQ2 and RQ3, full corpus:** `rq2_full.py` (about 2 h) and `rq3_full.py` (about 1 h) run on Colab through their
   `colab_*.ipynb` runners; the notebooks then read the cached predictions. RQ3's predictions are committed.
-- **Part II:** see `experiments/round_trip_translation/README.md`. Generation needs a GPU (vLLM). The 1.9 GB of inputs
-  and caches are on the team's Google Drive, not in the repository, so Part II cannot be rerun from here alone; its
-  committed results are the record.
+- **Part II:** see `experiments/round_trip_translation/README.md`. Generation needs a GPU (vLLM). Its 1.9 GB of inputs
+  and caches are on the team's Google Drive, so Part II cannot be rerun from this repository alone.
 
-## Data and reproducibility
+## Reproducibility
 
 Seeds, folds, model settings and feature definitions are those of the published runs. `pyproject.toml` pins the
-libraries that change the classifier and lexical results; the figures were reproduced with matplotlib 3.11.2. Checked
-for this layout:
+libraries that change the classifier and lexical results. Checked against the committed results:
 
-- the RQ3 extended analysis reproduces every committed table and figure byte for byte from the committed predictions;
+- the RQ3 extended analysis reproduces every table and figure byte for byte from the committed predictions;
 - the RQ2 cohort and texts rebuild identically from the corpus, and the length-only RQ2 scores match to 1e-16;
 - RQ1 BLEU, ROUGE-L and content-word retention at T3 match `results/rq1_decay/decay_curves.csv`.
 
-The GPU semantic scores, the full RQ2 cross-validation and the Part II pipeline were not rerun. The RQ2 and RQ3
-full-corpus predictions were made on Colab and a GCP VM whose library versions were not recorded.
+The GPU semantic scores, the full RQ2 cross-validation and the Part II pipeline were not rerun. The full-corpus RQ2
+and RQ3 predictions came from Colab and a GCP VM whose library versions were not recorded. Some tracked files contain
+corpus text; see the licensing notes in `data/README.md`.
 
-`data/derived/rq2_full_texts.parquet`, the MADLAD chain CSV and the round-trip example CSVs contain corpus text, and the
-corpus has no licence file (`data/README.md`). NLLB-200 and COMETKiwi are licensed CC-BY-NC 4.0; Gemma requires
-accepting Google's terms.
+## Papers and presentation
 
-## Paper and presentation
-
-`report/submission/` (7 pages) and `report/extended/` (23 pages) each hold `main.pdf` and the LaTeX source. Build
-with XeLaTeX (`latexmk -xelatex main.tex`); the extended report needs a Devanagari font. The deck is in
-`presentation/`: `npm ci && npm run build` (see `presentation/README.md`).
+`report/submission/` (7 pages) and `report/extended/` (23 pages) each hold `main.pdf` and the LaTeX source; build
+with `latexmk -xelatex main.tex` (the extended report needs a Devanagari font). `report/make_figures.py` redraws the
+submission's two figures from the committed results; the extended report's PDF figures were drawn outside this
+repository. The deck is in `presentation/` (`npm ci && npm run build`).
 
 | Paper | Result files |
 |---|---|
@@ -137,9 +133,7 @@ with XeLaTeX (`latexmk -xelatex main.tex`); the extended report needs a Devanaga
 | RQ3 tables and figures | `results/rq3_fingerprints/full_scores_main.csv` and `full_ext_*` (length, permutation, fingerprints) |
 | Part II tables | `results/round_trip_translation/theseus_summary.json`, `report_extras.json`, `p2_ci.json` |
 
-The PDF figures in `report/` were drawn from these files outside the repository's scripts.
-
-## Contributors and references
+## Contributors
 
 - Shushruth Vijay Kallutla: Part II, the round-trip translation study.
 - Samer Ahmed: the attribution and fingerprint protocol used by RQ2 and RQ3, the extended RQ3 analyses, the
@@ -147,5 +141,4 @@ The PDF figures in `report/` were drawn from these files outside the repository'
 - Sam Wong: the Part I analysis on the full corpus, the metric standard and the shared library.
 
 Tripto, N. I., et al. 2024. *A Ship of Theseus: Curious Cases of Paraphrasing in LLM-Generated Texts.* ACL 2024,
-6608-6625.
-Corpus: <https://github.com/tripto03/Ship_of_theseus_paraphrased_copus>.
+6608-6625. Corpus: <https://github.com/tripto03/Ship_of_theseus_paraphrased_copus>.
