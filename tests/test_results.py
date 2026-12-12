@@ -5,7 +5,7 @@ import pandas as pd
 import pytest
 
 from conftest import ROOT
-from ship_of_theseus.attribution import macro_f1
+from ship_of_theseus.attribution import macro_f1, rsif
 
 RESULTS = ROOT / "results"
 PARAPHRASERS = ["chatgpt", "palm", "dipper", "pegasus(full)"]
@@ -22,9 +22,12 @@ def test_rq1_retained_similarity_at_t3():
 def test_rq2_source_attribution_and_rsif():
     s = pd.read_csv(RESULTS / "rq2_attribution" / "full_scores.csv")
     char = s[(s.dataset == "all") & (s.model == "tfidf_char") & (s.ablation == "opening_removed")]
-    assert char[char.rewriter == "original"].macro_f1.round(2).item() == 0.70
-    rsif_t3 = char[char.stage == "T3"].set_index("rewriter").retained.round(2)
-    assert rsif_t3.to_dict() == {"chatgpt": 0.21, "dipper": 0.28, "palm": 0.41, "pegasus(full)": 0.56}
+    t0 = char[char.rewriter == "original"].macro_f1.item()
+    assert round(t0, 2) == 0.70
+    t3 = char[char.stage == "T3"].set_index("rewriter")
+    assert rsif(t3.macro_f1, t0, 1 / 7).round(2).to_dict() == {"chatgpt": 0.21, "dipper": 0.28, "palm": 0.41,
+                                                               "pegasus(full)": 0.56}
+    pd.testing.assert_series_equal(rsif(t3.macro_f1, t0, 1 / 7), t3.retained, check_names=False)
 
 
 def test_rq3_identification_by_round_and_length_reweighting():

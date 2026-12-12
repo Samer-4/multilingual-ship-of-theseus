@@ -24,7 +24,7 @@ RQ2 protocol is in `docs/protocol_rq2.md`, and RQ1 metrics are in `docs/metric_s
 | Scope | Documents | Used for | Status |
 |---|---|---|---|
 | **XSum set** | Samer's 200 XSum T0 documents that **all 4 paraphrasers** completed to T3: **184 documents, 31 articles**, 2,208 paraphrase texts | Small-sample analysis on the RQ2 XSum set | Done |
-| **Full corpus** | Every completer original of the 7 SoT datasets: 16,682 originals, 2,996 articles, about 200k paraphrase texts | Paraphraser identification with statistical power, per dataset | Done (§8): 189/189 jobs, 3,002,760 predictions; results in notebook §5 and `results/rq3_fingerprint/full_*` |
+| **Full corpus** | Every completer original of the 7 SoT datasets: 16,682 originals, 2,996 articles, about 200k paraphrase texts | Paraphraser identification with statistical power, per dataset | Done (§8): 189/189 jobs, 3,002,760 predictions; results in notebook §5 and `results/rq3_fingerprints/full_*` |
 
 - **Balance:** every class contributes the same documents at every round, checked by assertion. Original sources are therefore balanced across classes by construction.
 - **Identical originals:** Samer's T0 texts are byte-identical to ours (SHA-256 checked).
@@ -114,7 +114,7 @@ Committed tables and figures are in `results/rq3_fingerprints/` (the extended an
 |---|---|---|
 | Chance-corrected macro-F1 alongside raw | Raw macro-F1 | Reads on a 0-1 scale regardless of K |
 | Cohort: 184 documents all 4 paraphrasers completed | 193 (complete for his 3 translators) | Classes must be balanced over the same documents |
-| Full corpus: per-dataset classifiers, team-standard function words, possibly 1 repeat | — (XSum only) | Genre differences, held-out vocabulary per the metric standard, compute (§8) |
+| Full corpus: per-dataset classifiers, team-standard function words, 1 repeat | — (XSum only) | Genre differences, held-out vocabulary per the metric standard, compute (§8) |
 
 ## 8. Full corpus
 
@@ -137,7 +137,7 @@ Committed tables and figures are in `results/rq3_fingerprints/` (the extended an
 | **Recommended: 5 folds × 1 repeat, all four experiments** | ~9 h | ~1 h |
 | Main experiment only (5 × 1) | ~2 h | ~15 min |
 
-**Why one repeat:** with 254-491 articles per dataset, one fold split is already stable, and the CIs come from the article bootstrap, not from the repeats. The open decision is whether to use 1 or 5 repeats.
+**Why one repeat:** with 254-491 articles per dataset, one fold split is already stable, and the CIs come from the article bootstrap, not from the repeats. The published run uses 1 repeat.
 
 ## 9. Limitations
 - **The XSum set is small:** 31 articles, so CIs are about ±0.04-0.05.

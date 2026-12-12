@@ -12,12 +12,16 @@ git -C ../Ship_of_theseus_paraphrased_copus checkout 4423d8c29ab3d13170e8a396cec
 
 `config.yaml` points `corpus_src` there. The RQ1 notebook copies the CSVs into `data/sot/`, the default `--sot` of
 the scripts; pass `--sot ../Ship_of_theseus_paraphrased_copus` to read the clone directly. The corpus has no licence
-file, so check its terms before redistributing anything derived from its texts.
+file, yet `rq2_full_texts.parquet`, `results/translation_pilot/madlad_round1/chain_es_madlad4003b.csv` and the
+example CSVs in `results/round_trip_translation/examples/` contain its texts; they were committed before the
+refactor and are kept unchanged.
 
 ## Committed caches (`data/derived/`)
 
-Committed so that the RQ2 and RQ3 tables can be rebuilt without the Colab and cloud runs. Only
-`rq2_full_texts.parquet` contains corpus text.
+The RQ3 tables rebuild from these files without the cloud run. RQ2 on the full corpus still needs
+`rq2_full_predictions.parquet` (not committed) or a Colab rerun of `rq2_full.py`, since only the full-text features
+are here. `rq2_full_texts.parquet` contains the corpus texts; the other files hold ids, labels, features and
+predictions.
 
 | File | Made by | Content |
 |---|---|---|

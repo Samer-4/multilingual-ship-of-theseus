@@ -171,7 +171,7 @@ class StyleScorer:
         }
         self.dep = [c for c in cols if c.startswith("deplab_")]
         self.mfw = [c for c in cols if c.startswith("mfw_")]
-        assert self.dep and self.mfw, "style features predate the v2 standard; re-run scripts/style_features.py"
+        assert self.dep and self.mfw, "style features predate the v2 standard; re-run experiments/rq1_decay/style_features.py"
         self.charwb = TfidfVectorizer(analyzer="char_wb", ngram_range=(2, 4), min_df=3, sublinear_tf=True).fit(ref_texts)
         self.char3 = HashingVectorizer(analyzer="char", ngram_range=(3, 3), n_features=2**22, alternate_sign=False,
                                        norm="l2", preprocessor=lambda t: re.sub(r"\s+", " ", t.lower()))

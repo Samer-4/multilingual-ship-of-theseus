@@ -13,7 +13,9 @@ tldr, wp, xsum, yelp`; rounds T0-T3):
 - **Part II, round-trip translation**: 4 translators × 2 pivots on 3,047 XSum texts.
   Code: `experiments/round_trip_translation/` (Colab notebooks; they do not import the package).
 
-The two pathways are reported side by side and must never be pooled, plotted or tabulated together.
+The two pathways are reported side by side, not as a controlled comparison: Part I results are never pooled,
+plotted or tabulated with Part II results. (Part II uses the corpus' ChatGPT paraphrase as a reference rewriter by
+design; see its README.)
 `experiments/translation_pilot/` is an earlier three-translator study that is not in the papers. Its library
 (`sot_research`) and generation pipeline live on the branch `feature/sam-experiments`.
 
@@ -35,7 +37,7 @@ pytest
 Run everything from the repository root. `ship_of_theseus.config.load_config()` reads `config.yaml` and resolves its
 paths against `ROOT`, the folder that holds `src/`. An editable install from another worktree points `ROOT` there, so
 reinstall in each worktree. The corpus is cloned next to the repo (`data/README.md`). `data/` is ignored except the
-text-free caches listed in `data/README.md`. Final tables and figures go to `results/<experiment>/`.
+caches listed in `data/README.md`. Final tables and figures go to `results/<experiment>/`.
 
 ## Layout
 

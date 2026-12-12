@@ -18,8 +18,9 @@ hf_cache/
 wandb/
 .jupyter/
 .jupyter_ystore.db
+.claude/settings.local.json
 
-# Data stays local except a few text-free caches (data/README.md). presentation/data/ is not affected.
+# Data stays local except the caches listed in data/README.md. presentation/data/ is not affected.
 /data/*
 !/data/README.md
 !/data/derived/
@@ -48,3 +49,5 @@ report/**/*.fdb_latexmk
 report/**/*.fls
 report/**/*.out
 report/**/*.synctex.gz
+report/**/*.toc
+report/**/*.xdv

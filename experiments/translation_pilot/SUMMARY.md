@@ -12,7 +12,7 @@ Tsinghua).
   - **MADLAD-400-3B** (`google/madlad400-3b-mt`);
   - **NLLB-200-1.3B** (`facebook/nllb-200-distilled-1.3B`);
   - **Qwen3-4B** (`Qwen/Qwen3-4B-Instruct-2507`).
-  **Phi-4-mini has not yet been included.**
+  Phi-4-mini is not included.
 - **Matched cohort:** **193 documents from all 31 articles**, complete for every translator. It is used for all
 cross-translator comparisons.
 - **Attrition:** genuine and kept, never repaired:

@@ -10,7 +10,7 @@ Manim Community scenes for the final presentation. Rendered 1080p60 videos are i
 | `SourceFades.mp4` | RQ2 | Source attribution (char n-grams, opening removed) from 0.70 at T0 to T3 per paraphraser, then the OpenAI takeover: 100 non-OpenAI texts, 4 vs 55 predicted as OpenAI. | 24 s |
 | `Fingerprint.mp4` | RQ3 | Held-out paraphrases in a 2-D LDA projection of character n-grams, moving T1 to T3 as the clusters separate, with the classifier score; then pooled scores by feature set. | 18 s |
 
-The "original words left" counter in `ParaphraseChain` counts surviving T0 tokens in this one example. It is an illustration, not the content-word retention metric of `PlanksVsHull`. The scatter in `Fingerprint` is an illustration too (LDA fitted on 1,500 training articles, 220 held-out documents shown); the scores on screen come from `results/rq3_fingerprint/`.
+The "original words left" counter in `ParaphraseChain` counts surviving T0 tokens in this one example. It is an illustration, not the content-word retention metric of `PlanksVsHull`. The scatter in `Fingerprint` is an illustration too (LDA fitted on 1,500 training articles, 220 held-out documents shown); the scores on screen come from `results/rq3_fingerprints/`.
 
 ## Rebuild
 

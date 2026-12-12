@@ -1,8 +1,8 @@
 # Team metric standard
 
-Every rewriting analysis (English paraphrase chains, round-trip translation chains, all 7 Ship of Theseus
-datasets) reports its metrics this way, so that every analysis uses the same definitions. Paraphrasing and
-translation are analysed and reported separately; this standard does not imply a head-to-head comparison. The reference
+The Part I paraphrase analyses (all 7 Ship of Theseus datasets) report their metrics this way. The round-trip
+translation study of Part II was designed separately and uses its own measures; this standard does not imply a
+head-to-head comparison. The reference
 implementation is in `src/ship_of_theseus/` (`lexical.py`, `semantic.py`, `style.py`, `information.py`,
 `retention.py`). `ref` = the earlier text (T0 for cumulative pairs), `hyp` = the
 rewritten text.
@@ -74,7 +74,7 @@ They are **heuristic warnings, not validated factual errors**.
 - Pairs: cumulative (T0 → Tk) and step (Tk-1 → Tk).
 - Comparisons use only documents that every compared rewriter completed to T3.
 
-## Still open
+## Known differences
 
 - Number of bootstrap resamples: 1,000 in `sot_analysis.ipynb`, 2,000 in Samer's RQ1.
 - Samer's `sot_research` package (branch `feature/sam-experiments`) still uses multiset word retention over all

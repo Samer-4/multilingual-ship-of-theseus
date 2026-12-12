@@ -117,11 +117,12 @@ python experiments/rq2_attribution/rq2_attribution.py   # XSum set (~3 min, loca
 ```
 Then run `experiments/rq2_attribution/rq2_source_attribution.ipynb` top to bottom: §1-§5 cover the XSum set and §6 the full corpus. The notebook only reads cached predictions.
 
-| Output (in `data/derived/`, not committed) | Content |
+| Output (in `data/derived/`) | Content |
 |---|---|
-| `rq2_paraphrase_predictions.parquet` | XSum set: one row per repeat × text × model × variant |
-| `rq2_features.parquet` | Samer's stylometric features per text and variant |
-| `rq2_full_predictions.parquet`, `rq2_full_texts_meta.parquet` | full corpus (dictionary-encoded, ~35 MB) |
+| `rq2_paraphrase_predictions.parquet` | XSum set: one row per repeat × text × model × variant (not committed) |
+| `rq2_features.parquet` | Samer's stylometric features per text and variant (not committed) |
+| `rq2_full_predictions.parquet` | full corpus, dictionary-encoded, ~35 MB (not committed) |
+| `rq2_full_texts.parquet`, `rq2_full_texts_meta.parquet`, `rq2_full_features.parts/full_text_*` | full corpus texts, ids and full-text features (committed) |
 
 Committed tables and figures are in `results/rq2_attribution/`.
 
@@ -133,7 +134,7 @@ Committed tables and figures are in `results/rq2_attribution/`.
 | Retained attribution, gain over length-only, 50-word truncation, rewriter takeover | — | Paraphrasers change length, and ChatGPT and PaLM have matching source classes |
 | Cohort: 184 documents all 4 paraphrasers completed | 193 (complete for his 3 translators) | Every paraphraser must be scored on the same documents |
 | Full corpus: per-dataset classifiers, team-standard function words, `scores_fast` | — (XSum only) | Genre differences, held-out vocabulary per the metric standard, compute |
-| Bootstrap: 1,000 resamples | 1,000 in his RQ2 (2,000 in his RQ1) | Team decision still open (`docs/metric_standard.md`) |
+| Bootstrap: 1,000 resamples | 1,000 in his RQ2 (2,000 in his RQ1) | 1,000 in every published Part I result |
 
 ## 9. Limitations
 - **The XSum set is small:** 31 articles (about 6 per test fold), so per-paraphraser CIs are about ±0.05. Only large differences are reliable; the full corpus is the main result.

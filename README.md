@@ -35,16 +35,17 @@ attribution macro-F1 that remains):
 | Pegasus | 0.80 | 0.51 | 0.47 | 56% |
 | Dipper | 0.68 | 0.24 | 0.36 | 28% |
 
-- **RQ1.** Sentence-level meaning persists while wording and punctuation are replaced, and most of the decay happens in
-  the first round.
+- **RQ1.** Sentence-embedding similarity stays far above the unrelated-original floor while wording and punctuation
+  are replaced, and most of the decay happens in the first round. Similarity is not evidence that facts survive.
 - **RQ2.** Originals are attributed at 0.70 macro-F1 (chance 0.14). After three rounds, 55% of ChatGPT's paraphrases of
   non-OpenAI texts are attributed to OpenAI.
 - **RQ3.** The fingerprint strengthens with every round: character n-grams identify the paraphraser at raw macro-F1
   0.839, 0.881 and 0.900 at T1-T3. 81-88% of the linguistic models' gain survives length reweighting. The frozen
   stylometric classifier relies most on part-of-speech, dependency and function-word features.
-- **Part II.** In every cell the translator is named as the author more often than the original source. Through
-  Spanish 7.1-11.6% of back-translated sentences are contradicted by the original; through Chinese 14.5-30.3%, mostly
-  through replaced names. The pivot explains 42.8% of the within-text change, the translator 2.1%.
+- **Part II.** In an open-set test, the translator is named as the author more often than the original source in
+  every cell. NLI judges 7.1-11.6% of back-translated sentences contradicted by the original through Spanish and
+  14.5-30.3% through Chinese, largely through replaced names. Averaged over 18 change metrics, the pivot explains
+  42.8% of the within-text variation and the translator 2.1%.
 
 ## Repository structure
 
@@ -64,7 +65,7 @@ experiments/
   round_trip_translation/ Part II notebooks and scripts (Colab), with the earlier Qwen-Spanish run
   translation_pilot/      an earlier three-translator study, not in the papers
 results/<experiment>/     final tables and figures
-data/                     corpus instructions and committed text-free caches (data/README.md)
+data/                     corpus instructions and committed caches (data/README.md)
 docs/                     metric standard and the RQ2/RQ3 protocols
 report/                   7-page submission and 23-page extended report (PDF and LaTeX)
 presentation/             the final Slidev deck
@@ -91,7 +92,7 @@ the corpus from `data/sot/` (copied by the RQ1 notebook) unless `--sot` points e
 ```bash
 SOT=../Ship_of_theseus_paraphrased_copus
 pytest                                                                  # invariants and paper numbers (~15 s)
-python experiments/rq3_fingerprints/rq3_full_extended.py               # RQ3 extended analysis (~2 min)
+python experiments/rq3_fingerprints/rq3_full_extended.py               # rewrites results/rq3_fingerprints (~2 min)
 python experiments/rq2_attribution/rq2_attribution.py --sot $SOT       # RQ2 on the 200-document XSum set (~3 min)
 python experiments/rq3_fingerprints/rq3_fingerprint.py --sot $SOT      # RQ3 on the XSum set (~8 min)
 python experiments/rq2_attribution/rq2_full.py --limit 15 --sot $SOT   # smoke run of the full-corpus RQ2 runner
@@ -102,13 +103,15 @@ python experiments/rq2_attribution/rq2_full.py --limit 15 --sot $SOT   # smoke r
   GPU (`colab_*.ipynb`), then the rest of the notebook.
 - **RQ2 and RQ3, full corpus:** `rq2_full.py` (about 2 h) and `rq3_full.py` (about 1 h) run on Colab through their
   `colab_*.ipynb` runners; the notebooks then read the cached predictions. RQ3's predictions are committed.
-- **Part II:** see `experiments/round_trip_translation/README.md`. Generation needs a GPU (vLLM), and the 1.9 GB of
-  inputs and caches are kept on Google Drive.
+- **Part II:** see `experiments/round_trip_translation/README.md`. Generation needs a GPU (vLLM). The 1.9 GB of inputs
+  and caches are on the team's Google Drive, not in the repository, so Part II cannot be rerun from here alone; its
+  committed results are the record.
 
 ## Data and reproducibility
 
-Seeds, folds, model settings and feature definitions are those of the published runs, and `pyproject.toml` pins the
-libraries that change results. Checked for this layout:
+Seeds, folds, model settings and feature definitions are those of the published runs. `pyproject.toml` pins the
+libraries that change the classifier and lexical results; the figures were reproduced with matplotlib 3.11.2. Checked
+for this layout:
 
 - the RQ3 extended analysis reproduces every committed table and figure byte for byte from the committed predictions;
 - the RQ2 cohort and texts rebuild identically from the corpus, and the length-only RQ2 scores match to 1e-16;
@@ -117,11 +120,24 @@ libraries that change results. Checked for this layout:
 The GPU semantic scores, the full RQ2 cross-validation and the Part II pipeline were not rerun. The RQ2 and RQ3
 full-corpus predictions were made on Colab and a GCP VM whose library versions were not recorded.
 
+`data/derived/rq2_full_texts.parquet`, the MADLAD chain CSV and the round-trip example CSVs contain corpus text, and the
+corpus has no licence file (`data/README.md`). NLLB-200 and COMETKiwi are licensed CC-BY-NC 4.0; Gemma requires
+accepting Google's terms.
+
 ## Paper and presentation
 
 `report/submission/` (7 pages) and `report/extended/` (23 pages) each hold `main.pdf` and the LaTeX source. Build
 with XeLaTeX (`latexmk -xelatex main.tex`); the extended report needs a Devanagari font. The deck is in
 `presentation/`: `npm ci && npm run build` (see `presentation/README.md`).
+
+| Paper | Result files |
+|---|---|
+| RQ1 table and decay figure | `results/rq1_decay/decay_curves.csv`, `style_blocks_T3.csv`, `style_vs_content.csv` |
+| RQ2 table | `results/rq2_attribution/full_scores.csv`, `full_rewriter_takeover.csv`, `full_retained_by_dataset.csv` |
+| RQ3 tables and figures | `results/rq3_fingerprints/full_scores_main.csv` and `full_ext_*` (length, permutation, fingerprints) |
+| Part II tables | `results/round_trip_translation/theseus_summary.json`, `report_extras.json`, `p2_ci.json` |
+
+The PDF figures in `report/` were drawn from these files outside the repository's scripts.
 
 ## Contributors and references
 

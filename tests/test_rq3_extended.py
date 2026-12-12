@@ -47,3 +47,5 @@ def test_permutation_importance_leaves_data_and_fitted_model_unchanged(rq3_exten
     # each shuffle scores the same held-out texts: row totals per round and true class are unchanged
     base = rq3_extended.conf_by_stage(y, est.predict(X), st)
     np.testing.assert_array_equal(perm.sum(-1), np.broadcast_to(base.sum(-1), perm.shape[:-1]))
+    # shuffling the family that carries the label signal changes the predictions
+    assert any((perm[0, j] != base).any() for j in range(3))

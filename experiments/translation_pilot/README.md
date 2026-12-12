@@ -25,7 +25,7 @@ The notebooks are saved with their outputs and are readable directly on GitHub.
   - MADLAD-400-3B: 196/200 complete chains;
   - NLLB-200-1.3B: 197/200;
   - Qwen3-4B-Instruct: 200/200.
-  Phi-4-mini is **not yet included**.
+  Phi-4-mini is not included.
 - **Matched cohort:** 193 documents from all 31 articles, complete for every translator. It is used for every
   cross-translator comparison.
 - **Attrition:** invalid generations (repetition loops, token-cap failures) are kept as attrition. They are never
@@ -43,8 +43,9 @@ The notebooks are saved with their outputs and are readable directly on GitHub.
 | `results/translation_pilot/rq2/` | source-attribution accuracy and macro-F1 (mean ± SD over 5 repeats, 95% CI, n) per model × translator × round, the opening-removed ablation, per-class P/R/F1 and confusion counts |
 | `results/translation_pilot/rq3/` | translator-identification scores: main, cross-round, leave-one-source-out, by source, typography controls, per-class, confusion counts, top features, and length/segmentation descriptives |
 
-All tables are aggregates. No document text or per-document predictions are published. RQ1's examples section
-shows a few 25-word excerpts only.
+The study's tables are aggregates; RQ1's examples section shows a few 25-word excerpts. Two exceptions are tracked:
+`results/translation_pilot/madlad_round1/chain_es_madlad4003b.csv` (the 200 originals and their first MADLAD round
+trip) and `data/derived/samer_*` (per-document features and RQ2 predictions, no text) for the Part I port checks.
 
 ## Metrics
 - **Lexical:**
@@ -80,8 +81,8 @@ shows a few 25-word excerpts only.
 - **What re-running needs:**
   - the shared feature pipeline;
   - the local text tables (XSum texts and translations).
-  These are not in the repository: the upstream corpus has no licence file, and the translations derive
-  from it. They live in the development workspace (branch `feature/sam-experiments`, folder `Sam/`), which
+  These are not in the repository (apart from the MADLAD round-1 chain): the upstream corpus has no licence
+  file, and the translations derive from it. They live in the development workspace (branch `feature/sam-experiments`, folder `Sam/`), which
   documents the full pipeline.
 - **Limitations:**
   - only 31 articles, so intervals are wide;
