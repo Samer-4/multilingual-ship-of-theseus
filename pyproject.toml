@@ -6,7 +6,7 @@ readme = "README.md"
 requires-python = ">=3.11,<3.13"
 authors = [{ name = "Shushruth Vijay Kallutla" }, { name = "Samer Ahmed" }, { name = "Sam Wong" }]
 # Exact pins for the libraries that change results. These versions reproduce the committed RQ3 tables exactly
-# and the RQ2 length-only scores to 1e-16 (README, "Data and reproducibility").
+# and the RQ2 length-only scores to 1e-16 (README, "Reproducibility").
 dependencies = [
     "numpy==1.26.4",
     "pandas==2.2.3",
