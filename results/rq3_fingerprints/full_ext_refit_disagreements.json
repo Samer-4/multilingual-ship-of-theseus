@@ -1,0 +1,39 @@
+{
+  "n_texts": 200184,
+  "n_expected": 200184,
+  "agreement": 0.9998351516604723,
+  "n_disagree": 33,
+  "by_dataset_fold": {
+    "wp/fold0": 7,
+    "wp/fold1": 3,
+    "wp/fold2": 6,
+    "wp/fold3": 7,
+    "wp/fold4": 10
+  },
+  "by_stage": {
+    "T1": 9,
+    "T2": 9,
+    "T3": 15
+  },
+  "margin_all_median": 0.7763866068937401,
+  "margin_disagreeing_median": 0.0032052890850333693,
+  "margin_disagreeing_max": 0.01355125025176035,
+  "share_of_all_texts_with_margin_le_max_disagreeing": 0.008387283698996923,
+  "disagreements_sam_correct": 16,
+  "disagreements_refit_correct": 9,
+  "lbfgs_iterations_max": 164,
+  "lbfgs_max_iter_setting": 5000,
+  "environment_of_this_refit": {
+    "python": "3.12.15",
+    "platform": "macOS-14.3-arm64-arm-64bit",
+    "machine": "arm64",
+    "numpy": "1.26.4",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.5.2",
+    "pandas": "2.2.3",
+    "blas": [
+      "openblas 0.3.23.dev"
+    ]
+  },
+  "note": "Sam's predictions were produced on a GCP VM (2026-12-02); his library versions are not recorded in the committed files, so the platform difference cannot be pinned to one library."
+}

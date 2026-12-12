@@ -1,0 +1,8 @@
+table,status,rows,unmatched_rows,same_columns,counts_equal,max_abs_diff,max_diff_column,tol_ratio,reference
+full_scores_main,match,160,0,True,True,1.1102230246251565e-16,accuracy,,results/rq3_fingerprints/full_scores_main.csv
+full_identifiability_by_dataset,match,8,0,True,True,0.0,,,results/rq3_fingerprints/full_identifiability_by_dataset.csv
+full_per_class,match,20,0,True,True,1.1102230246251565e-16,recall,,results/rq3_fingerprints/full_per_class.csv
+full_descriptives,match,12,0,True,True,0.0,,,results/rq3_fingerprints/full_descriptives.csv
+full_scores_cross_round,match,18,0,True,True,1.1102230246251565e-16,accuracy_ci_high,,results/rq3_fingerprints/full_scores_cross_round.csv
+full_scores_leave_one_source_out,match,14,0,True,True,0.0,,,results/rq3_fingerprints/full_scores_leave_one_source_out.csv
+full_typography_controls,match,2,0,True,True,0.0,,,results/rq3_fingerprints/full_typography_controls.csv

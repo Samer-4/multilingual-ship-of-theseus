@@ -1,0 +1,2 @@
+check,value,expected,n,n_expected
+refit stylometric fold models reproduce Sam's held-out predictions,0.9998351516604723,1.0,200184,200184
