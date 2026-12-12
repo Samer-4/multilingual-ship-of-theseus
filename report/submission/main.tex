@@ -1,0 +1,247 @@
+\documentclass[sigconf,nonacm,balance=false]{acmart}
+\usepackage{tabularx}
+\AtBeginDocument{\providecommand\BibTeX{{Bib\TeX}}}
+
+\begin{document}
+\setlength{\emergencystretch}{1.5em}
+
+\title{Multilingual Ship of Theseus: Language and Authorial Identity Decay}
+\subtitle{Code and data: \url{https://github.com/Samer-4/multilingual-ship-of-theseus}}
+
+\author{Shushruth Vijay Kallutla}
+\affiliation{\institution{Northeastern University}\country{USA}}
+\author{Samer Ahmed}
+\affiliation{\institution{Northeastern University}\country{USA}}
+\author{Sam Wong}
+\affiliation{\institution{Northeastern University}\country{USA}}
+\renewcommand{\shortauthors}{Kallutla et al.}
+
+\begin{abstract}
+When language models rewrite a text again and again, what remains of the original? Following the Ship of Theseus framing of Tripto et al., we study two separately designed pathways. In Part~I, 16,682 originals from seven datasets are paraphrased three times by ChatGPT, PaLM, Dipper and Pegasus. Sentence-level meaning is the most persistent property: at the third round, sentence embeddings retain 0.68--0.86 of their similarity on a scale anchored at unrelated originals, whereas content-word retention falls to 0.24--0.52, and most decay happens in the first round. Only 21--56\% of the above-chance source-attribution signal survives at the third round. Meanwhile each paraphraser leaves its own fingerprint: from the rewritten text alone, a character $n$-gram classifier identifies the rewriter with raw macro-F1 rising from 0.839 to 0.900 between rounds one and three, 81--88\% of the linguistic classifiers' gains survive a length-reweighting sensitivity analysis, and a frozen stylometric classifier relies most on part-of-speech, dependency and function-word features. In Part~II, 3,047 XSum texts pass through four translators and two pivot languages (24,376 round trips). In an open-set test, the translator is named as the author more often than the original source, and 7.1--11.6\% of back-translated sentences are contradicted by the original through Spanish against 14.5--30.3\% through Chinese, largely through replaced names. Preserving stylistic identity and preserving asserted content are distinct objectives.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+Large language models routinely rewrite human and machine-written text, which raises a practical question for authorship attribution, AI-generated text detection and provenance: what does a rewritten text still carry from its origin? Tripto et al.~\cite{Tripto2023ASO} framed this as a Ship of Theseus problem: each paraphrase replaces some of the text's ``planks'', and authorship attribution declines with every iteration. If every plank is eventually replaced, what remains, and what has been added?
+
+We organize the answer around four questions, studied in two separately designed pathways. Part~I analyzes repeated English paraphrasing on the full Ship of Theseus corpus:
+\begin{itemize}
+    \item \textbf{RQ1, what survives:} which lexical, semantic and stylistic properties of the original survive repeated paraphrasing?
+    \item \textbf{RQ2, what disappears:} how quickly does the identity of the original source category deteriorate?
+    \item \textbf{RQ3, what emerges:} does each rewriting model leave an identifiable fingerprint, and does it strengthen with further rewriting?
+\end{itemize}
+Part~II asks \textbf{what happens to source identity and asserted content under round-trip translation} ($T_0 \rightarrow S_1 \rightarrow T_1$), where every plank is replaced twice: by the translator model and by the pivot language, whose grammar decides what can be said cheaply and what must be paraphrased. Here, losing the source is the expected outcome, the text's ``degree zero'' in Barthes' sense~\cite{barthes1968degree}; the failure is losing what the text asserts.
+
+The pathways differ in texts, rewriting systems, measures and protocols, so we report them side by side and do not treat them as a controlled comparison of paraphrasing and translation. We find that sentence-level semantic similarity persists while wording, punctuation and source identity fade; that rewriter fingerprints strengthen with every round, and that most of this strengthening is not accounted for by length in a sensitivity analysis; and that, under round-trip translation, keeping the source and avoiding contradiction are nearly uncorrelated within a text. An extended technical report contains the full tables, figures and analyses.
+
+\section{Related Work}
+Stylometric attribution rests on frequent function words and character patterns~\cite{stamatatos2009survey,burrows2002delta}. Tripto et al.~\cite{Tripto2023ASO} paraphrased texts from seven datasets repeatedly and found that attribution declines with each iteration. Paraphrasing also evades machine-text detectors~\cite{krishna2023paraphrasing}, as does authorship obfuscation across languages~\cite{macko2024obfuscation}, and machine-text attribution degrades across language families~\cite{lacava2026multilingual}. Back-translation was introduced to create synthetic training data for neural MT~\cite{sennrich-etal-2016-improving} and paraphrase pairs~\cite{wieting-etal-2017-learning}, which presumes that meaning survives the trip; translated text carries systematic traces known as translationese~\cite{baroni2006new,volansky2015features}, and MT reduces lexical diversity~\cite{vanmassenhove-etal-2019-lost}. LLMs show language-specific behavior~\cite{wang2025babel}, in line with older claims of linguistic relativity~\cite{whorf1956science}. NLI models are used to detect unsupported or contradicted content in generated text~\cite{maynez2020faithfulness,laban2022summac}; we apply such a judge at sentence level against the original.
+
+\section{Data and Shared Methodology}
+\label{sec:method}
+\paragraph{Corpus.} We use the Ship of Theseus corpus~\cite{Tripto2023ASO} as published: seven datasets (CMV, ELI5, SciGen, TL;DR, WritingPrompts, XSum, Yelp) and seven \emph{source categories}, human-written text and text generated by six LLM families (BigScience, Eleuther-AI, LLaMA, OpenAI, PaLM, Tsinghua). The labels are source categories, not individual authors. Each original $T_0$ was paraphrased three times in a chain ($T_1 \rightarrow T_2 \rightarrow T_3$) by ChatGPT, PaLM, Dipper and Pegasus. Because only 87.5\% of PaLM chains reach $T_3$, we keep originals whose chains reach $T_3$ for all four paraphrasers: 16,682 originals from 2,996 articles and 200,184 rewrites.
+
+\paragraph{Retained scale (RQ1).} Each $T_n$ is compared with its own $T_0$ on BLEU~\cite{papineni2002bleu}, ROUGE-L~\cite{lin2004rouge}, content-word retention (share of $T_0$'s distinct non-stop words still present), rescaled BERTScore~\cite{zhang2020bertscore}, MPNet sentence-embedding cosine~\cite{reimers2019sentence} and a combined style score: the mean of five stylistic families (surface statistics, punctuation, function words, syntax/POS, character $n$-grams), each scored with one or more similarity or distance measures ($z$-scored cosines, L1 and Jensen--Shannon distances, Burrows' Delta~\cite{burrows2002delta}, character $n$-gram cosines), with all fitting done on held-out reference texts. Every score is normalized as $\mathrm{retained} = (s - \mathrm{floor})/(1 - \mathrm{floor})$ for similarities and $(\mathrm{floor} - d)/\mathrm{floor}$ for distances, where the floor is the mean over 200 pairs of unrelated originals (different articles) from the same dataset. Thus 1 means identical to $T_0$ and 0 means no closer than an unrelated original.
+
+\paragraph{Classifiers (RQ2, RQ3).} Both RQs use class-balanced multinomial logistic regression with fixed hyperparameters~\cite{pedregosa2011scikit} on four representations: character 2--5-gram TF-IDF within word boundaries, word 1--2-gram TF-IDF, 187 stylometric features from spaCy~\cite{honnibal2020spacy} (rates of punctuation marks, 100 function words, 17 POS tags and 45 dependency labels, plus surface statistics) and a length-only control (log word and sentence counts, mean sentence and word length). Folds are grouped by original article, so no article appears in both training and test data, and classifiers are trained per dataset with predictions pooled. Intervals are 95\% article-cluster bootstrap intervals (1,000 resamples).
+
+\section{RQ1: What Survives?}
+After three paraphrases, content-word retention falls to 0.24--0.52, whereas sentence embeddings stay far closer to $T_0$ than an unrelated original would (MPNet 0.68--0.86; Figure~\ref{fig:decay}). At the sentence level the ``hull'' survives while the ``planks'' are replaced. How strongly meaning appears to persist depends on the metric, however: rescaled BERTScore retains only 0.37--0.62, just 0.01--0.10 above the combined style score of the same paraphraser. Neither measure establishes that facts or entailments are preserved; both measure similarity.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig_decay.pdf}
+  \Description{Four line charts (content-word retention, rescaled BERTScore, MPNet embedding, combined style) of retained similarity from T0 to T3 for ChatGPT, PaLM, Dipper and Pegasus; all fall most at T1, MPNet stays highest and Dipper lowest.}
+  \caption{Retained similarity to $T_0$ from $T_0$ to $T_3$ (1 = identical, 0 = no closer than an unrelated original), all seven datasets pooled. 95\% article-cluster intervals are within $\pm 0.007$, narrower than the markers.}
+  \label{fig:decay}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Retained similarity at $T_3$ by paraphraser (1 = identical to $T_0$, 0 = unrelated original). Top: lexical, semantic and combined style scores; bottom: the five stylistic families. 95\% intervals within $\pm 0.007$ (top) and $\pm 0.013$ (bottom).}
+\label{tab:rq1}
+\small
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{lcccccc}
+\toprule
+ & BLEU & ROUGE-L & Words & BERTScore & MPNet & Style \\
+\midrule
+ChatGPT & 0.17 & 0.37 & 0.45 & 0.55 & 0.86 & 0.45 \\
+PaLM    & 0.31 & 0.49 & 0.52 & 0.62 & 0.85 & 0.57 \\
+Pegasus & 0.26 & 0.49 & 0.51 & 0.53 & 0.80 & 0.47 \\
+Dipper  & 0.07 & 0.18 & 0.24 & 0.37 & 0.68 & 0.36 \\
+\midrule
+ & Surface & Punct. & Func.\ w. & Syntax & Char. & \\
+\midrule
+ChatGPT & 0.40 & 0.33 & 0.45 & 0.56 & 0.54 & \\
+PaLM    & 0.64 & 0.39 & 0.56 & 0.62 & 0.62 & \\
+Pegasus & 0.52 & 0.24 & 0.54 & 0.43 & 0.62 & \\
+Dipper  & 0.45 & 0.18 & 0.34 & 0.43 & 0.37 & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Decay is concentrated in the first round: 66--87\% of the $T_0 \rightarrow T_3$ decline in BERTScore, style and content-word retention has already occurred at $T_1$; ChatGPT's BLEU, for example, falls from 1 to 0.23 at $T_1$ and only to 0.17 by $T_3$. Among the five stylistic families, punctuation is the least retained for every paraphraser at $T_3$ (0.18--0.39; Table~\ref{tab:rq1}): it is the first stylistic plank to be replaced. The most persistent family differs by paraphraser (syntax for ChatGPT, 0.56; surface statistics for PaLM, 0.64, and Dipper, 0.45; character $n$-grams for Pegasus, 0.62).
+
+The paraphrasers rewrite differently. Dipper is the most aggressive, lowest on every metric in the top half of Table~\ref{tab:rq1} (BLEU 0.07 and MPNet 0.68 at $T_3$). ChatGPT ranks below PaLM and Pegasus on lexical overlap but highest on sentence embeddings (0.86), consistent with replacing words while keeping the meaning. Pegasus outputs shrink to 68\% of the original's length by $T_3$, mainly through shorter rather than fewer sentences, and its lexical and BERTScore retention almost coincide (ROUGE-L 0.49, BERTScore 0.53). PaLM changes the text least on most metrics.
+
+\section{RQ2: What Disappears?}
+\paragraph{Protocol.} A classifier assigns each text to one of the seven source categories (chance $= 1/7$). For each dataset, articles are split into five groups; each model is trained only on the originals ($T_0$) of four groups and tested on the held-out group's originals and all of their paraphrases, which keep the label of the original they descend from. We repeat this over five random partitions and pool the predictions. Because the LLM originals were generated from the first ${\sim}30$ words of the human article, all sources of an article share that opening, which we remove from every text. We report macro-F1 and the Retained Source Identity Fraction,
+\begin{equation}
+\mathrm{RSIF}(T_n)=\frac{F_1(T_n)-F_{1,\mathrm{chance}}}{F_1(T_0)-F_{1,\mathrm{chance}}},
+\end{equation}
+the share of the originals' above-chance macro-F1 that remains after $n$ paraphrases.
+
+\begin{table}[t]
+\centering
+\caption{Source attribution (character $n$-grams, opening removed, all seven datasets). The \emph{Original} row is $T_0$; RSIF and gain over the length-only control at $T_3$; $\rightarrow$\emph{OpenAI}: share of $T_3$ texts whose source is not OpenAI that are predicted as OpenAI. All 95\% CIs within $\pm 0.007$ macro-F1.}
+\label{tab:rq2}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{3}{c}{Macro-F1} & & Gain over & $\rightarrow$ \\
+\cmidrule(lr){2-4}
+Paraphraser & $T_1$ & $T_2$ & $T_3$ & RSIF & length & OpenAI \\
+\midrule
+\textit{Original ($T_0$)} & \multicolumn{3}{c}{\textit{0.70}} & \textit{100\%} & \textit{+0.28} & \textit{4\%} \\
+Pegasus & 0.52 & 0.48 & 0.46 & 56\% & +0.11 & 6\% \\
+PaLM    & 0.43 & 0.39 & 0.37 & 41\% & +0.11 & 18\% \\
+Dipper  & 0.39 & 0.33 & 0.30 & 28\% & 0.00 & 6\% \\
+ChatGPT & 0.30 & 0.28 & 0.26 & 21\% & +0.07 & 55\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Results.} Originals are attributed at 0.70 macro-F1 against chance at 0.14 (Table~\ref{tab:rq2}). After three paraphrases, Pegasus retains 56\% of the above-chance signal, PaLM 41\%, Dipper 28\% and ChatGPT 21\%, with non-overlapping intervals; 73\% (Pegasus) to 90\% (ChatGPT) of the $T_0 \rightarrow T_3$ drop happens at $T_1$. Pegasus retains the most in all seven datasets and ChatGPT the least in six of seven (the exception is Yelp). ChatGPT's low RSIF is largely systematic: 55\% of its $T_3$ paraphrases of non-OpenAI texts are attributed to OpenAI, against 4\% of the originals (33--74\% across datasets), so its paraphrases become less attributable to their source and more attributable to the category of ChatGPT's own model family. PaLM shows no comparable effect: 16\% of its $T_3$ paraphrases of non-PaLM texts are attributed to PaLM (originals: 5\%), but Dipper's are attributed to PaLM even more often (19\%). The word and stylometric models also rank Pegasus first and PaLM second, while ChatGPT and Dipper swap places at the bottom (with stylometric features, Dipper's $T_3$ paraphrases score 0.19, only 0.05 above chance). Truncating every text to its first 50 words lowers attribution (originals 0.50; $T_3$ 0.16--0.34) but keeps the same ordering.
+
+Part of the retained attribution is length. The length-only control already reaches about 0.42 macro-F1 on the originals (0.70 minus the gain of 0.28), and for Dipper the character model gains nothing over it at $T_3$. The classifier may also use topical cues, and its labels are source categories rather than authors, so retained attribution is not direct evidence of preserved personal style.
+
+\section{RQ3: What Emerges?}
+\paragraph{Protocol.} A classifier must tell which paraphraser produced a rewrite of an unseen article, from the rewritten text alone. RQ3 uses the representations and classifier family of RQ2 but differs in four ways: the label is the paraphraser (chance $= 0.25$); training uses the pooled $T_1$--$T_3$ rewrites of the training articles, and the held-out articles' $T_1$, $T_2$ and $T_3$ rewrites are scored separately; the full text is used; and each dataset uses a single article-grouped five-fold partition rather than five repeats (66,728 rewrites per round). We report raw macro-F1 and chance-corrected macro-F1, $(F_1 - 0.25)/0.75$; per-class precision, recall and F1 are raw.
+
+\begin{table}[t]
+\centering
+\caption{Paraphraser identification by round, all datasets pooled. Macro-F1 is raw; \emph{Gain}: $T_3 - T_1$ change in chance-corrected macro-F1 (95\% paired intervals within $\pm 0.005$); \emph{Kept}: share of the gain surviving the length-matched reweighting.}
+\label{tab:rq3}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccccc}
+\toprule
+ & \multicolumn{3}{c}{Raw macro-F1} & & \\
+\cmidrule(lr){2-4}
+Representation & $T_1$ & $T_2$ & $T_3$ & Gain & Kept \\
+\midrule
+Character $n$-grams & 0.839 & 0.881 & 0.900 & +0.081 & 88\% \\
+Word $n$-grams      & 0.808 & 0.859 & 0.878 & +0.094 & 87\% \\
+Stylometric         & 0.771 & 0.813 & 0.836 & +0.086 & 83\% \\
+Length only         & 0.483 & 0.531 & 0.559 & +0.101 & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{The fingerprint strengthens with every round.} Identification improves at each round for every representation (Table~\ref{tab:rq3}): with character $n$-grams, raw macro-F1 rises from 0.839 to 0.881 and 0.900 (chance-corrected 0.785, 0.841, 0.866), and both steps are positive in all seven datasets. Pooled over rounds, chance-corrected macro-F1 is 0.83 (character), 0.80 (word), 0.74 (stylometric) and 0.37 (length only), and the character model scores 0.79--0.87 in every dataset; per-class F1 of the character model (raw, pooled) is 0.91 for ChatGPT, 0.90 for Pegasus, 0.88 for Dipper and 0.80 for PaLM. Later rounds are not easier only because they were seen in training: a character model trained on $T_1$ alone scores higher on $T_3$ than on $T_1$ (chance-corrected 0.846 against 0.789). The fingerprint is not tied to one source category or to typography: holding each source out of training leaves the character model at 0.70--0.86 chance-corrected on the held-out source, and mapping curly quotes and dashes to ASCII lowers its pooled chance-corrected score by only 0.013.
+
+\paragraph{Length sensitivity.} The length-only control also rises and gains the most in absolute terms (+0.101 chance-corrected), largely because Pegasus outputs shrink across rounds; relative to the remaining error, however, the linguistic models remove 28--38\% of their $T_1$ error by $T_3$, against 15\% for length alone. To test whether their gains merely track length, we reweighted the held-out $T_3$ rewrites within each true paraphraser so that the distribution of the length-only classifier's \emph{predicted labels} matches that at $T_1$, and recomputed each model's macro-F1 on the reweighted predictions (weights re-estimated in every bootstrap resample; the length model's own gain becomes zero by construction). For the linguistic models, 88\% (character), 87\% (word) and 83\% (stylometric) of the gain survives, 81\% when five sentence-related features are removed from the stylometric model. This matches texts on the length classifier's four-way decision, not on length values, and the models can encode length indirectly; it indicates that most of the strengthening is not accounted for by length differences, not that the fingerprint is causally independent of length.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig_perm.pdf}
+  \Description{Horizontal bar chart of the drop in raw macro-F1 when each stylometric feature family is shuffled; part-of-speech, dependency labels and function words cause the largest drops.}
+  \caption{Held-out permutation importance of the frozen stylometric classifier ($T_1$--$T_3$ pooled, all datasets): drop in raw macro-F1 when one feature family is shuffled jointly across held-out documents (mean of five shuffles; line: range over the seven datasets; number of features in parentheses).}
+  \label{fig:perm}
+\end{figure}
+
+\paragraph{What the stylometric classifier relies on.} For each of the 35 fold models (seven datasets, five folds), the trained classifier is kept frozen while the values of one feature family are shuffled jointly across the held-out documents of that fold; macro-F1 is then recomputed, averaged over five shuffles. Neither the weights nor the training data change (the fold models were refitted with the same pipeline and agree with the original held-out predictions on 99.98\% of texts). From a baseline of 0.807 raw macro-F1, shuffling POS rates lowers the score to 0.573, a drop of 0.234; dependency labels (0.228) and function words (0.204) follow, then ASCII punctuation (0.126), word length and lexical diversity (0.088), typography (0.081) and sentence length (0.047; Figure~\ref{fig:perm}). These drops measure the reliance of this frozen classifier, not causal effects: the families are correlated and overlap, so the drops do not add up or isolate independent contributions, and they say nothing about the $n$-gram models.
+
+\paragraph{Distinctive fingerprints.} To describe fingerprints without a classifier, we compared each paraphraser with each of the other three on the same original documents at $T_3$, for each of the 187 features: a paired effect size $d$ (mean paired difference over the feature's standard deviation) with a bootstrap interval. A feature is \emph{distinctive} for a paraphraser when, against each of the other three individually and in the same direction, $|d| \geq 0.2$, the interval excludes zero and the sign agrees in at least six of seven datasets; with no multiple-comparison correction, the counts are descriptive. Pegasus has 34 distinctive features, Dipper 29, ChatGPT 21 and PaLM none (Table~\ref{tab:fp}). PaLM's zero does not mean it lacks a fingerprint: no single feature separates it from all three others, but the criterion is univariate and strict, whereas the classifiers combine many weak stylometric and lexical cues, and the character model still recognizes 78\% of PaLM's $T_3$ rewrites. With the character model at $T_3$, PaLM's weakness is recall rather than precision (0.78 against 0.90): 9.8\% of its rewrites are labeled Dipper and 8.4\% ChatGPT.
+
+\begin{table}[t]
+\centering
+\caption{Distinctive stylometric features at $T_3$ under the strict pairwise criterion (non-typographic features in parentheses), with representative features; rates per 100 tokens unless stated.}
+\label{tab:fp}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}l c >{\raggedright\arraybackslash}X@{}}
+\toprule
+ & Count & Representative features (others; originals where shown) \\
+\midrule
+Pegasus & 34 (34) & shorter sentences, 13.3 words (18.4--18.9; 19.1); fewer commas, 1.99 (4.35--5.32); more sentence roots and full stops \\
+Dipper  & 29 (24) & curly apostrophes, 0.98 ($\leq 0.12$); more \textit{but}, 0.71 per 100 words (0.26--0.38), and \textit{very}; fewer nouns \\
+ChatGPT & 21 (21) & longer words, 5.17 characters (4.37--4.76; 4.62); fewer auxiliary verbs and nominal subjects; more adjectival modifiers \\
+PaLM    & 0 & none individually; still recognized by the character model (recall 0.78) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Round-Trip Translation}
+\label{sec:rt}
+\paragraph{Motivation and design.} Part~II judges a rewrite by a second criterion besides identity, taken from the Advaita Ved\={a}nta account of testimony: a sentence is a valid means of knowledge when the relation it asserts is not contradicted by another means of knowledge, whoever spoke it~\cite{madhavananda1942vp}. We use 3,047 of the corpus' 3,227 XSum originals: those that every cell translated cleanly (180 were excluded). Each text is translated into a pivot and back once in each cell of a $4 \times 2$ grid: three instruction-tuned LLMs (Qwen3-4B-Instruct-2507, gemma-3-4b-it, Phi-4-mini-instruct; whole text, free translation prompt) and NLLB-200 (distilled 600M~\cite{nllb2022}; sentence by sentence), through Spanish and Chinese, with greedy decoding, giving 24,376 round trips (the Qwen--Spanish cell comes from an earlier pilot run with the same prompt and decoding, and the BERT scores from an earlier run of the same notebook). The protocol and models are separate from Part~I. Closed-set attribution over the seven source categories (called authors here, following~\cite{Tripto2023ASO}) uses four classifiers of increasing strength, Burrows' Delta, logistic regression on frequent words and on word TF-IDF, and a fine-tuned BERT (the headline), trained on the corpus' XSum training split and never shown a round trip; as a pipeline check, TF-IDF logistic regression loses 45\% of its macro-F1 after one corpus ChatGPT paraphrase, comparable to the average drop of 42.6\% reported by~\cite{Tripto2023ASO}; an open-set test adds each cell's own translator and ChatGPT as candidates. Eighteen change metrics are decomposed with a two-way ANOVA within text (\emph{how much} a text changes) and the 150-most-frequent-word style shift with a PERMANOVA (\emph{which way} style moves). Each back-translated sentence is aligned to the original and judged with DeBERTa-v3-large NLI~\cite{he2021debertav3,laurer2024nli}; a sentence is \emph{contradicted} when the original contradicts it. Contradiction thus measures consistency with the original as judged by NLI, not external fact-checking. Names and predicate--argument tuples are tracked on a 600-text sample.
+
+\begin{table}[t]
+\caption{Round-trip grid, 3,047 XSum texts. \emph{BERT}: seven-author macro-F1 (originals 0.68). \emph{Kept}: share of the originals' above-chance attribution accuracy kept (logistic regression on the 500 most frequent words). \emph{Transl.}: share attributed to the cell's own translator in the open set. \emph{Contra.}: share of $T_1$ sentences contradicted by the original; \emph{Omit.}: share of original sentences that $T_1$ does not entail (Contra.\ and Omit.\ on 3,019 texts; CIs within $\pm 1$ point).}
+\label{tab:rt}
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccccc}
+\toprule
+Translator & BERT & Kept & Transl. & Contra. & Omit. \\
+\midrule
+\multicolumn{6}{l}{\textit{via Spanish}} \\
+Qwen3-4B    & 0.48 & 73\% & 49\% & 7.1\%  & 16.0\% \\
+Gemma~3~4B  & 0.47 & 74\% & 48\% & 7.5\%  & 16.6\% \\
+Phi-4-mini  & 0.44 & 71\% & 42\% & 9.2\%  & 19.8\% \\
+NLLB-600M   & 0.59 & 80\% & 31\% & 11.6\% & 16.4\% \\
+\midrule
+\multicolumn{6}{l}{\textit{via Chinese}} \\
+Qwen3-4B    & 0.41 & 49\% & 59\% & 14.5\% & 27.0\% \\
+Gemma~3~4B  & 0.41 & 60\% & 53\% & 23.0\% & 38.1\% \\
+Phi-4-mini  & 0.36 & 56\% & 50\% & 26.4\% & 45.8\% \\
+NLLB-600M   & 0.41 & 54\% & 47\% & 30.3\% & 60.3\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Who is the author after a round trip?} BERT attributes the originals at 0.68 macro-F1, round trips at 0.44--0.59 through Spanish and 0.36--0.41 through Chinese (Table~\ref{tab:rt}); the worst Spanish cell stays above the best Chinese cell in 99.4\% of paired bootstrap resamples over texts. When the translator is a candidate, it is named more often than the original author in every cell (31--59\% against 10--28\%), whereas only 5--11\% of untouched originals are assigned to a translator. Because the translator's profile is fitted on round trips and the authors' profiles on originals, this test cannot fully separate a translator's own style from generic translationese. The text also moves toward machine prose: 34--96\% of round trips are closer in style to their translator's held-out centroid than to their author's (24--63\% for the same originals), and a human-versus-machine detector calls 42\% of human originals machine-written, 57--70\% after a Spanish round trip and 75--81\% after a Chinese one. NLLB through Spanish erases the least attribution (a 13\% drop in BERT macro-F1, against 30--35\% for the LLMs).
+
+\paragraph{Pivot and translator.} The pivot accounts for most of the systematic variation in how much a text changes: averaged over the 18 metrics it explains 42.8\% of the within-text variation, the translator 2.1\%, and every translator changes a text more through Chinese. Table~\ref{tab:decomp} summarizes the shares. For the direction of the style shift, the translator accounts for 52\% of the systematic part and the pivot for 30\%, but this systematic part is only 1.25\% of the per-text variation, and among the three LLMs alone the pivot leads (49\% against 40\%). Much of the translator share therefore reflects the difference between the LLMs and NLLB, which also differ in translation unit. On the cells' mean style shifts, PC1 (44\% of the between-cell shift) orders the translators in the same sequence in both pivots and is carried by function words, while PC2 (29\%) separates the pivots. Each LLM translator also has a bias of its own: a style direction that recurs in both pivots (cosine 0.46--0.63) and predicts the direction of held-out texts' shifts 73--90\% of the time. Both factors are identifiable from the output alone (Cohen's $\kappa$ 0.57 for the translator, 0.58 for the pivot).
+
+\begin{table}[t]
+\caption{Translator and pivot shares. Magnitude: two-way ANOVA within text; direction: PERMANOVA share of the systematic style shift (150 most frequent words); contradiction: within-text variance of contradicted-sentence rates.}
+\label{tab:decomp}
+\centering
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lccc}
+\toprule
+What is decomposed & Translator & Pivot & Interaction \\
+\midrule
+Magnitude, 18 metrics (mean) & 2.1\% & 42.8\% & 4.3\% \\
+Magnitude, content (e5)      & 0.1\% & 58.9\% & 4.6\% \\
+Direction, all translators   & 52\%  & 30\%   & 17\% \\
+Direction, three LLMs        & 40\%  & 49\%   & 12\% \\
+Contradicted sentences       & 4\%   & 16\%   & 1\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Does what the text asserts survive?} Through Spanish, 7.1--11.6\% of back-translated sentences are contradicted by the original, and through Chinese 14.5--30.3\%. Names carry the Chinese excess: among sentences whose original contains a name, 75\% keep it through Spanish but only 38\% through Chinese, where 36\% replace it with a different name. Sentences with a substituted name are contradicted 55\% of the time through Chinese (28\% through Spanish), whereas sentences in which the name is generalized or dropped are contradicted less often (17\% and 10\% through Chinese); with all mismatch types and the translator held fixed, a changed name multiplies the odds of contradiction by 3.1 through Spanish and 10.2 through Chinese. Replaced names often keep their class: \textit{Corbyn} returns as \textit{Starmer} and \textit{Spurs} as \textit{Real Madrid}. Reduced to predicate--argument tuples, the errors lie in which entity fills a slot: entity substitution makes up 18\% of contradicted Chinese sentences (8\% through Spanish), while agent and patient are essentially never exchanged. A multilingual judge applied to each leg traces more contradictions to the outward leg than to the return leg through Spanish, and the reverse through Chinese for the LLMs, while about 40--50\% trace to neither leg alone. Qwen is the least-contradicted translator in both pivots; choosing it would have avoided on average 23\% (Spanish) and 45\% (Chinese) of another translator's contradicted sentences. NLLB through Chinese is less a copyist than a second author: it adds 15.2\% of its sentences and omits 60.3\% of the original's.
+
+\paragraph{Identity and contradiction.} Within each text, across its eight round trips, whether the original author is still attributed is essentially uncorrelated with the share of contradicted sentences ($r = -0.04$; the per-text author indicator is noisy, which attenuates correlations). The round trip that keeps the most attribution is not the least contradicted: NLLB through Spanish keeps 80\% but is contradicted more often than Qwen through Spanish (11.6\% against 7.1\%), and Qwen through Chinese keeps the least (49\%) yet is the least contradicted Chinese cell (14.5\%). Style deviation tracks contradiction only through the pivot ($r = 0.26$ overall, $-0.05$ and $-0.02$ within a pivot), whereas content deviation tracks it in both (0.51 overall; 0.08 within Spanish, 0.36 within Chinese).
+
+\paragraph{Steering without the original.} On the 600-text sample, each back-translated sentence is scored by how many of the other seven round trips of the same text entail it. This consensus separates contradicted from uncontradicted sentences with an AUC of 0.90 (Spanish) and 0.94 (Chinese), and the share of the others that contradict a sentence does better still (0.92 and 0.98), against 0.62 and 0.67 for embedding agreement. Choosing, per text, the round trip the others entail most yields 4.7\% and 12.2\% contradicted sentences, against 7.3\% and 16.2\% for always using Qwen and 2.0\% and 8.1\% for an oracle that sees the original: consensus closes about 49\% of the gap between the best fixed translator and the oracle in both pivots (a later rerun on 200 texts gives 52\% and 44\%). Selecting by embedding agreement instead yields 6.6\% and 18.5\%, through Chinese worse than always using Qwen, which suggests that the gain comes from entailment rather than similarity. Because consensus and evaluation both rely on NLI judgments, errors shared by the judge may inflate these gains.
+
+\section{Discussion and Limitations}
+\paragraph{What survives, disappears and emerges.} In Part~I, content, as far as semantic similarity can show, is the most persistent component of a repeatedly paraphrased text, while the identity of its source category fades, mostly at the first paraphrase, and the rewriter's identity becomes easier to read with every round: the text drifts toward its rewriter's style rather than toward neutrality, and ChatGPT's relabeling as OpenAI is the same phenomenon seen through a source classifier. Part~II shows an analogous pattern under translation (the source fades and the translator's signature appears) and separates identity from asserted content: keeping the source is nearly uncorrelated with avoiding contradiction, and entailment-based consensus detects contradictions far better than embedding agreement, although consensus and evaluation share the same kind of NLI judge. For authorship attribution, a classifier applied to rewritten text recovers a mixture of source and rewriter signals. For AI-text detection and provenance, repeated paraphrasing that erases the source signal leaves an increasingly identifiable trace of the rewriting model, at least for the four known paraphrasers studied; whether fingerprints generalize to unseen models is untested. For stylometry, the frozen stylometric classifier's reliance on syntactic and function-word features suggests that syntactic habits are an important part of the rewriter signal (the $n$-gram models were not analyzed this way). For multilingual NLP, similarity metrics can miss replaced names and numbers, which sentence-level entailment against the source, or agreement among alternative translations, targets more directly.
+
+\paragraph{Limitations.} Six of the seven source categories are LLM families, labels are categories rather than authors, and classifiers may use topical cues. The retained scale depends on floors estimated from 200 unrelated pairs per dataset. All results concern four paraphrasers and four small translators with fixed-hyperparameter or single-run classifiers; RQ3 uses one fold partition, so its intervals omit partition variability. Similarity metrics, heuristic name tracking and an NLI judge were not validated against human labels; a multilingual judge agrees on the ranking of translators within each pivot but flags more sentences through Spanish. Permutation importance and length reweighting are descriptive analyses, not causal ones, and typographic features such as curly quotes may reflect generation or post-processing pipelines rather than model style. Part~II covers one domain, one round trip and two pivots; the pivot effect may also reflect translator competence and script, NLLB differs in both model type and translation unit, its high omission rate through Chinese was not audited, and Part~II intervals resample texts rather than articles; BERT was fine-tuned once.
+
+\section{Conclusion}
+What remains of a text after its planks have been replaced depends on which part one asks about. What it says, as far as semantic similarity can tell, survives best; who produced it largely disappears, mostly at the first rewrite; and the rewriter's own fingerprint emerges and strengthens. Round-trip translation shows the same separation: the source fades, the pivot shapes how much the text changes, and keeping the source turns out to be nearly uncorrelated with keeping what the text asserts. Preserving identity and preserving asserted content are distinct goals, and rewriting systems should be evaluated on both.
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{submission}
+
+\end{document}
