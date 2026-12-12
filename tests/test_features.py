@@ -16,12 +16,14 @@ from ship_of_theseus.stylometry import style_columns, stylometric_features  # no
 from ship_of_theseus.style import UPOS, extract_style  # noqa: E402
 
 DERIVED = ROOT / "data" / "derived"
+TEXTS = DERIVED / "rq2_full_texts.parquet"
 
 
+@pytest.mark.skipif(not TEXTS.exists(), reason="rebuild it: rq2_full.py texts (data/README.md)")
 def test_stylometric_features_reproduce_the_committed_rq2_features():
     """The first feature chunk covers the first 20,000 texts of rq2_full_texts.parquet, in order."""
     rows = [0, 7, 19_999]
-    texts = pd.read_parquet(DERIVED / "rq2_full_texts.parquet", columns=["text_id", "text"]).iloc[rows]
+    texts = pd.read_parquet(TEXTS, columns=["text_id", "text"]).iloc[rows]
     committed = pd.read_parquet(DERIVED / "rq2_full_features.parts" / "full_text_0000.parquet").iloc[rows]
     assert committed.text_id.tolist() == texts.text_id.tolist()
     vocab = json.loads((DERIVED / "sot_style_vocab.json").read_text())

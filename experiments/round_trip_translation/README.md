@@ -19,7 +19,7 @@ original with NLI.
 | `results/round_trip_translation/theseus_summary.json` | Every number the analyses produce. |
 | `results/round_trip_translation/{p2_ci,report_extras}.json` | Outputs of the two scripts. |
 | `results/round_trip_translation/figures/` | Figures used in the report. |
-| `results/round_trip_translation/examples/` | Hand-picked examples (`curated_examples.md`) and the candidate lists they were picked from. |
+| `results/round_trip_translation/examples/` | Hand-picked examples (`curated_examples.md`). The candidate lists they were picked from contain corpus text and are kept locally, not distributed (`extract_name_examples.py` rewrites them). |
 | `data/round_trip_translation/` | Inputs and caches, **not committed** (see below). |
 
 ## Running
@@ -56,8 +56,8 @@ generated pivot text and round trip), `grid_metrics*.csv`, `grid_nli_vs_human_no
 - Unlike the rest of the repo, this part compares the two pathways on purpose: it follows Tripto et al.'s design,
   and the corpus' paraphrases (ChatGPT ×1 etc.) of the same texts are its reference rewriters (agreed with the team).
 
-- The Ship of Theseus corpus is Tripto et al.'s; it is downloaded by the notebook, not stored here (the example
-  CSVs quote original and round-trip sentences).
+- The Ship of Theseus corpus is Tripto et al.'s; it is downloaded by the notebook, not stored here (the candidate
+  CSVs, which quote original and round-trip sentences, are not distributed).
 - Shushruth's original commit is `dbcae44` (pull request #2); main received it in squash commit `3ff9977`.
 - The NLI verdicts come from one English judge (DeBERTa-v3-large); a multilingual judge agrees on rates and
   rankings but only partly on individual sentences (`I2_judge_agreement`).

@@ -28,13 +28,17 @@ wandb/
 !/data/derived/sot_sample.parquet
 !/data/derived/sot_style_vocab.json
 !/data/derived/samer_*
-!/data/derived/rq2_full_texts.parquet
 !/data/derived/rq2_full_texts_meta.parquet
 !/data/derived/rq2_full_features.parts/
 /data/derived/rq2_full_features.parts/*
 !/data/derived/rq2_full_features.parts/full_text_*.parquet
 !/data/derived/rq3_full_predictions.parquet
 !/data/derived/rq3_full_pool_features.parquet
+
+# Corpus text: kept locally, not distributed (data/README.md, Licensing)
+/results/round_trip_translation/examples/name_swap_candidates.csv
+/results/round_trip_translation/examples/name_addition_candidates.csv
+/results/translation_pilot/madlad_round1/chain_es_madlad4003b.csv
 
 # Regenerated in ~2 min by experiments/rq3_fingerprints/rq3_full_extended.py; too large to commit.
 /results/rq3_fingerprints/full_ext_feature_pairwise.csv

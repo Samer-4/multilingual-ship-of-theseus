@@ -122,7 +122,8 @@ Then run `experiments/rq2_attribution/rq2_source_attribution.ipynb` top to botto
 | `rq2_paraphrase_predictions.parquet` | XSum set: one row per repeat × text × model × variant (not committed) |
 | `rq2_features.parquet` | Samer's stylometric features per text and variant (not committed) |
 | `rq2_full_predictions.parquet` | full corpus, dictionary-encoded, ~35 MB (not committed) |
-| `rq2_full_texts.parquet`, `rq2_full_texts_meta.parquet`, `rq2_full_features.parts/full_text_*` | full corpus texts, ids and full-text features (committed) |
+| `rq2_full_texts.parquet` | full corpus texts (not committed; rebuilt by `rq2_full.py texts`, see `data/README.md`) |
+| `rq2_full_texts_meta.parquet`, `rq2_full_features.parts/full_text_*` | full corpus ids and full-text features (committed) |
 
 Committed tables and figures are in `results/rq2_attribution/`.
 

@@ -9,7 +9,7 @@ translation pilot (`../README.md`).
   uses Explorer paths (`~/degree_zero_madlad_v100`, `/scratch/$USER`); adapt them to run elsewhere.
 - Outputs in `results/translation_pilot/madlad_round1/`:
   - `chain_es_madlad4003b.csv`: originals, Spanish translations, back-translations and validation flags
-    (197 valid, 3 flagged);
+    (197 valid, 3 flagged); it contains corpus text and is kept locally, not distributed;
   - `matched_item_metrics.csv`: per-document lexical and stylistic metrics for the 197 valid outputs.
 
 Median scores over the 197 valid documents: BLEU 0.604, ROUGE-L 0.831, chrF 0.793, word retention 0.836,

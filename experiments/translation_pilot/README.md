@@ -47,9 +47,9 @@ The notebooks are saved with their outputs and are readable directly on GitHub.
 | `results/translation_pilot/rq2/` | source-attribution accuracy and macro-F1 (mean ± SD over 5 repeats, 95% CI, n) per model × translator × round, the opening-removed ablation, per-class P/R/F1 and confusion counts |
 | `results/translation_pilot/rq3/` | translator-identification scores: main, cross-round, leave-one-source-out, by source, typography controls, per-class, confusion counts, top features, and length/segmentation descriptives |
 
-The study's tables are aggregates; RQ1's examples section shows a few 25-word excerpts. Two exceptions are tracked:
-`results/translation_pilot/madlad_round1/chain_es_madlad4003b.csv` (the 200 originals and their first MADLAD round
-trip) and `data/derived/samer_*` (per-document features and RQ2 predictions, no text) for the Part I port checks.
+The study's tables are aggregates; RQ1's examples section shows a few 25-word excerpts. `data/derived/samer_*` (per-document features and RQ2 predictions, no text) is
+tracked for the Part I port checks. `results/translation_pilot/madlad_round1/chain_es_madlad4003b.csv` (the 200
+originals and their first MADLAD round trip) contains corpus text and is kept locally, not distributed.
 
 ## Metrics
 - **Lexical:**

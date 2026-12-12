@@ -98,8 +98,8 @@ that affect the classifier and lexical results. From the committed caches, the R
 for byte, and the RQ2 texts, RQ2 length-only scores and RQ1 lexical scores at T3 match the reported values.
 
 Not rerun: the GPU semantic scores, the full RQ2 cross-validation and Part II, whose 1.9 GB of inputs are on the
-team's Google Drive. The library versions of the Colab and cloud runs were not recorded. Some tracked files contain
-corpus text; see `data/README.md`.
+team's Google Drive. The library versions of the Colab and cloud runs were not recorded. The bulk corpus-text files are
+not distributed; `data/README.md` explains how to rebuild them and lists the remaining excerpts.
 
 ## Contributors
 
