@@ -1,4 +1,4 @@
-"""The committed result files have the expected structure and back the headline numbers of the papers."""
+"""The committed result files have the expected structure and back the reported headline numbers."""
 import json
 
 import pandas as pd

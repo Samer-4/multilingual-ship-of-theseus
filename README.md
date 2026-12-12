@@ -1,18 +1,17 @@
 # Multilingual Ship of Theseus
 
-Code, results and papers for *Multilingual Ship of Theseus: Language and Authorial Identity Decay* (Shushruth Vijay
-Kallutla, Samer Ahmed, Sam Wong; CS 6120, Northeastern University, 2026).
+Code and results for the research paper *Multilingual Ship of Theseus: Language and Authorial Identity Decay* by
+Shushruth Vijay Kallutla, Samer Ahmed and Sam Wong (CS 6120, Northeastern University, 2026).
 
-When language models rewrite a text again and again, what remains of the original? We study two pathways on the Ship
-of Theseus corpus of Tripto et al.:
+When language models rewrite a text again and again, what remains of the original? The project has two parts, both
+built on the Ship of Theseus corpus of Tripto et al.:
 
-- **Part I, repeated paraphrasing.** 16,682 originals from seven datasets, each paraphrased three times (T1 to T3) by
-  ChatGPT, PaLM, Dipper and Pegasus. These are the corpus' published rewrites; nothing is regenerated.
-- **Part II, round-trip translation.** 3,047 XSum originals translated into a pivot language and back once by four
-  translators (Qwen3-4B, Gemma 3 4B, Phi-4-mini, NLLB-200 600M) through Spanish and Chinese.
+- **Part I, paraphrasing.** 16,682 originals from seven datasets, each paraphrased three times (T1-T3) by ChatGPT,
+  PaLM, Dipper and Pegasus. We use the rewrites distributed with the corpus.
+- **Part II, round-trip translation.** 3,047 XSum originals translated into Spanish or Chinese and back by Qwen3-4B,
+  Gemma 3 4B, Phi-4-mini and NLLB-200 600M.
 
-The parts differ in texts, rewriting systems, measures and protocols, so they are reported side by side rather than
-as a controlled comparison.
+The parts use different texts, models and measures. They are reported side by side, not compared.
 
 ## Research questions
 
@@ -36,45 +35,33 @@ attribution macro-F1 that remains):
 | Dipper | 0.68 | 0.24 | 0.36 | 28% |
 
 - **RQ1.** Sentence-embedding similarity stays far above the unrelated-original floor while wording and punctuation
-  are replaced, and most of the decay happens in the first round. Similarity is not evidence that facts survive.
-- **RQ2.** Originals are attributed at 0.70 macro-F1 (chance 0.14). After three rounds, 55% of ChatGPT's paraphrases of
-  non-OpenAI texts are attributed to OpenAI.
-- **RQ3.** The fingerprint strengthens with every round: character n-grams identify the paraphraser at raw macro-F1
-  0.839, 0.881 and 0.900 at T1-T3. 81-88% of the linguistic models' gain survives length reweighting. The frozen
-  stylometric classifier relies most on part-of-speech, dependency and function-word features.
+  are replaced. Most of the decay happens in the first round. Similarity does not show that facts survive.
+- **RQ2.** Originals are attributed at 0.70 macro-F1 (chance 0.14). After three rounds, 55% of ChatGPT's paraphrases
+  of non-OpenAI texts are attributed to OpenAI.
+- **RQ3.** The fingerprint grows with every round: character n-grams identify the paraphraser at raw macro-F1 0.839,
+  0.881 and 0.900 at T1-T3, and 81-88% of the gain survives length reweighting.
 - **Part II.** In an open-set test, the translator is named as the author more often than the original source in
-  every cell. NLI judges 7.1-11.6% of back-translated sentences contradicted by the original through Spanish and
-  14.5-30.3% through Chinese, largely through replaced names. Averaged over 18 change metrics, the pivot explains
-  42.8% of the within-text variation and the translator 2.1%.
+  every cell. NLI finds 7.1-11.6% of back-translated sentences contradicted by the original through Spanish and
+  14.5-30.3% through Chinese. Name substitution is associated with contradiction: with translator and mismatch type
+  held fixed, a changed name multiplies the odds of contradiction by 3.1 (Spanish) and 10.2 (Chinese).
 
-## Repository structure
+## Repository
 
 ```text
-src/ship_of_theseus/      shared library for Part I
-  corpus.py               corpus loading, completer cohort, text pairs
-  lexical.py semantic.py  RQ1 lexical and semantic scores (BERTScore, MPNet, E5)
-  style.py                RQ1 style features and the combined style score
-  information.py          entity, number and quantity recall
-  retention.py            retained scale, unrelated-original floors, article-clustered bootstrap
-  attribution.py          RQ2/RQ3 models, article folds, grouped CV, scoring, RSIF, chance correction
-  stylometry.py           the 187 stylometric classifier features
-experiments/
-  rq1_decay/              RQ1 notebook, scoring scripts, Colab runners
-  rq2_attribution/        RQ2 runners and notebook
-  rq3_fingerprints/       RQ3 runners, extended analysis and notebook
-  round_trip_translation/ Part II notebooks and scripts (Colab), with the earlier Qwen-Spanish run
-  translation_pilot/      exploratory three-translator study, not in the papers and not rerunnable here
-results/<experiment>/     final tables and figures
-data/                     corpus instructions, committed caches and licensing notes (data/README.md)
-docs/                     metric standard and the RQ2/RQ3 protocols
-report/                   7-page submission and 23-page extended report (PDF and LaTeX)
-presentation/             the final Slidev deck
-tests/                    research invariants and result checks
+src/ship_of_theseus/   shared Part I library: metrics, retained scale, attribution, stylometry
+experiments/           one folder per study: rq1_decay, rq2_attribution, rq3_fingerprints,
+                       round_trip_translation (Part II), translation_pilot (exploratory, not reported)
+results/               reported tables and figures, by study
+data/                  corpus instructions, committed caches and licensing notes
+docs/                  metric definitions and the RQ2/RQ3 protocols
+report/                the 7-page paper and the 23-page technical report (PDF and LaTeX)
+presentation/          the final Slidev deck
+tests/                 checks of research invariants and reported numbers
 ```
 
 ## Installation
 
-Python 3.11 or 3.12.
+Python 3.11 or 3.12 (tested on 3.12).
 
 ```bash
 python3.12 -m venv .venv && source .venv/bin/activate
@@ -86,52 +73,33 @@ Then clone the corpus next to the repository as described in `data/README.md`.
 
 ## Running experiments
 
-Run from the repository root. Each script's docstring lists its options, inputs, outputs and runtime. Scripts read
-the corpus from `data/sot/` (copied by the RQ1 notebook) unless `--sot` points elsewhere.
+Run from the repository root. Each script's docstring lists its options, inputs and outputs.
 
 ```bash
 SOT=../Ship_of_theseus_paraphrased_copus
-pytest                                                                  # invariants and paper numbers (seconds)
+pytest                                                                  # invariants and reported numbers (seconds)
 python experiments/rq3_fingerprints/rq3_full_extended.py               # rewrites results/rq3_fingerprints (~2 min)
 python experiments/rq2_attribution/rq2_attribution.py --sot $SOT       # RQ2 on the 200-document XSum set (~3 min)
 python experiments/rq3_fingerprints/rq3_fingerprint.py --sot $SOT      # RQ3 on the XSum set (~8 min)
 python experiments/rq2_attribution/rq2_full.py --limit 15 --sot $SOT   # smoke run of the full-corpus runner (~5 min)
 ```
 
-- **RQ1:** run `sot_analysis.ipynb` §1-§2 (writes the sample and floors), then `score_lexical.py`, `style_features.py`
-  and `score_extra.py lexical` locally and `score_semantic.py`, `info_features.py` and `score_neural_extra.py` on a
-  GPU (`colab_*.ipynb`), then the rest of the notebook.
+- **RQ1:** run `sot_analysis.ipynb` §1-§2, then the scoring scripts in `experiments/rq1_decay/` (the semantic ones on
+  a GPU through `colab_*.ipynb`), then the rest of the notebook.
 - **RQ2 and RQ3, full corpus:** `rq2_full.py` (about 2 h) and `rq3_full.py` (about 1 h) run on Colab through their
-  `colab_*.ipynb` runners; the notebooks then read the cached predictions. RQ3's predictions are committed.
-- **Part II:** see `experiments/round_trip_translation/README.md`. Generation needs a GPU (vLLM). Its 1.9 GB of inputs
-  and caches are on the team's Google Drive, so Part II cannot be rerun from this repository alone.
+  `colab_*.ipynb` runners. RQ3's predictions are committed.
+- **Part II:** see `experiments/round_trip_translation/README.md`.
+- **Figures:** `report/make_figures.py` redraws the paper's two figures from the committed results.
 
 ## Reproducibility
 
-Seeds, folds, model settings and feature definitions are those of the published runs. `pyproject.toml` pins the
-libraries that change the classifier and lexical results. Checked against the committed results:
+Seeds, folds, model settings and features are those of the reported runs, and `pyproject.toml` pins the libraries
+that affect the classifier and lexical results. From the committed caches, the RQ3 tables and figures reproduce byte
+for byte, and the RQ2 texts, RQ2 length-only scores and RQ1 lexical scores at T3 match the reported values.
 
-- the RQ3 extended analysis reproduces every table and figure byte for byte from the committed predictions;
-- the RQ2 cohort and texts rebuild identically from the corpus, and the length-only RQ2 scores match to 1e-16;
-- RQ1 BLEU, ROUGE-L and content-word retention at T3 match `results/rq1_decay/decay_curves.csv`.
-
-The GPU semantic scores, the full RQ2 cross-validation and the Part II pipeline were not rerun. The full-corpus RQ2
-and RQ3 predictions came from Colab and a GCP VM whose library versions were not recorded. Some tracked files contain
-corpus text; see the licensing notes in `data/README.md`.
-
-## Papers and presentation
-
-`report/submission/` (7 pages) and `report/extended/` (23 pages) each hold `main.pdf` and the LaTeX source; build
-with `latexmk -xelatex main.tex` (the extended report needs a Devanagari font). `report/make_figures.py` redraws the
-submission's two figures from the committed results; the extended report's PDF figures were drawn outside this
-repository. The deck is in `presentation/` (`npm ci && npm run build`).
-
-| Paper | Result files |
-|---|---|
-| RQ1 table and decay figure | `results/rq1_decay/decay_curves.csv`, `style_blocks_T3.csv`, `style_vs_content.csv` |
-| RQ2 table | `results/rq2_attribution/full_scores.csv`, `full_rewriter_takeover.csv`, `full_retained_by_dataset.csv` |
-| RQ3 tables and figures | `results/rq3_fingerprints/full_scores_main.csv` and `full_ext_*` (length, permutation, fingerprints) |
-| Part II tables | `results/round_trip_translation/theseus_summary.json`, `report_extras.json`, `p2_ci.json` |
+Not rerun: the GPU semantic scores, the full RQ2 cross-validation and Part II, whose 1.9 GB of inputs are on the
+team's Google Drive. The library versions of the Colab and cloud runs were not recorded. Some tracked files contain
+corpus text; see `data/README.md`.
 
 ## Contributors
 

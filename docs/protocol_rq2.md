@@ -134,7 +134,7 @@ Committed tables and figures are in `results/rq2_attribution/`.
 | Retained attribution, gain over length-only, 50-word truncation, rewriter takeover | — | Paraphrasers change length, and ChatGPT and PaLM have matching source classes |
 | Cohort: 184 documents all 4 paraphrasers completed | 193 (complete for his 3 translators) | Every paraphraser must be scored on the same documents |
 | Full corpus: per-dataset classifiers, team-standard function words, `scores_fast` | — (XSum only) | Genre differences, held-out vocabulary per the metric standard, compute |
-| Bootstrap: 1,000 resamples | 1,000 in his RQ2 (2,000 in his RQ1) | 1,000 in every published Part I result |
+| Bootstrap: 1,000 resamples | 1,000 in his RQ2 (2,000 in his RQ1) | 1,000 in every reported Part I result |
 
 ## 9. Limitations
 - **The XSum set is small:** 31 articles (about 6 per test fold), so per-paraphraser CIs are about ±0.05. Only large differences are reliable; the full corpus is the main result.

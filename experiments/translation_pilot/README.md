@@ -1,12 +1,12 @@
 # Translation pilot: three translators, three round trips (Samer Ahmed)
 
-An earlier, exploratory study that is not reported in the final papers (Part II of the papers is
+An earlier, exploratory study that is not reported in the research paper (its Part II is
 `experiments/round_trip_translation/`). `madlad_round1/` holds the MADLAD-400 notebook that produced the first round
 trip of the MADLAD chain used here.
 
 The notebooks are kept with their executed outputs but cannot be rerun from this repository. They import
 `sot_research` (branch `feature/sam-experiments`, commit `3ce4337`, `Sam/src/sot_research/`) and read local
-translation tables (`Sam/data/research/`, `Sam/data/generated/`) that contain corpus text and are not published.
+translation tables (`Sam/data/research/`, `Sam/data/generated/`) that contain corpus text and are not in this repository.
 
 Three research notebooks on what happens to English texts that are repeatedly translated English → Spanish → English.
 The main findings are in [SUMMARY.md](SUMMARY.md).

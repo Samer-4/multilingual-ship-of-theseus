@@ -1,6 +1,6 @@
 # Round-trip translation as a Ship of Theseus (Shushruth Vijay Kallutla)
 
-Part II of the papers. XSum texts from the Ship of Theseus corpus (Tripto et al., 2024;
+Part II of the research paper. XSum texts from the Ship of Theseus corpus (Tripto et al., 2024;
 3,047 texts, 7 authors) are round-tripped through four translators (Qwen3-4B, Gemma3-4B, Phi4-mini, NLLB-600M)
 and two pivots (Spanish, Chinese). Tripto et al.'s analyses are repeated on the round trips (attribution, style
 and content deviation, detection, author shift), and each round trip is checked for contradiction against the

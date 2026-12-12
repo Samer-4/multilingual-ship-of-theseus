@@ -137,7 +137,7 @@ Committed tables and figures are in `results/rq3_fingerprints/` (the extended an
 | **Recommended: 5 folds × 1 repeat, all four experiments** | ~9 h | ~1 h |
 | Main experiment only (5 × 1) | ~2 h | ~15 min |
 
-**Why one repeat:** with 254-491 articles per dataset, one fold split is already stable, and the CIs come from the article bootstrap, not from the repeats. The published run uses 1 repeat.
+**Why one repeat:** with 254-491 articles per dataset, one fold split is already stable, and the CIs come from the article bootstrap, not from the repeats. The reported run uses 1 repeat.
 
 ## 9. Limitations
 - **The XSum set is small:** 31 articles, so CIs are about ±0.04-0.05.
