@@ -2,11 +2,13 @@
 Candidate name-swap and name-addition examples from grid_legs_norm_nli_600.csv (600-text sample).
 Heuristic, not the notebook's G5 spaCy flag: capitalised words in a T1 sentence absent from the aligned
 original window (new), and capitalised words of the best-matching original sentence absent from T1 (lost).
-Writes ../results/examples/name_swap_candidates.csv (new and lost) and name_addition_candidates.csv (new, nothing lost)."""
+Writes results/round_trip_translation/examples/name_swap_candidates.csv (new and lost) and name_addition_candidates.csv (new, nothing lost)."""
 import csv, re, os
 csv.field_size_limit(10**9)
 HERE = os.path.dirname(os.path.abspath(__file__))
-DATA, RES = os.path.join(HERE, "..", "data"), os.path.join(HERE, "..", "results", "examples")
+ROOT = os.path.join(HERE, "..", "..", "..")
+DATA = os.path.join(ROOT, "data", "round_trip_translation")
+RES = os.path.join(ROOT, "results", "round_trip_translation", "examples")
 STOP = set("The A An In On At He She It They We I This That These Those His Her Their Its But And Or If When While After Before As Mr Mrs Ms Dr Sir However Also Many Some One Two Three There Here Last First According Since During For From With By Of To What Who Which Monday Tuesday Wednesday Thursday Friday Saturday Sunday January February March April May June July August September October November December BBC".split())
 caps = lambda s: [w for w in re.findall(r"\b[A-Z][a-zA-Z'\-]+", s) if w not in STOP]
 words = lambda s: {w.lower() for w in re.findall(r"[A-Za-z'\-]+", s)}

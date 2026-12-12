@@ -10,14 +10,17 @@ Report numbers computed outside the notebooks, from files the notebooks write.
 2. Agreement of the two NLI judges (Sections 7.4 and 11), from grid_legs_norm_nli_600.csv and
    grid_nli_norm_contradicted.csv: rates, Jaccard, and each judge's flags recovered by the other.
 
-Run:  python3 scripts/report_extras.py   -> reads ../data, prints tables, writes ../results/report_extras.json
+Run:  python3 experiments/round_trip_translation/scripts/report_extras.py
+      -> reads data/round_trip_translation, prints tables, writes results/round_trip_translation/report_extras.json
 Standard library only.
 """
 import csv, collections, json, os, random, statistics
 
 csv.field_size_limit(10**9)
 HERE = os.path.dirname(os.path.abspath(__file__))
-DATA, RES = os.path.join(HERE, "..", "data"), os.path.join(HERE, "..", "results")
+ROOT = os.path.join(HERE, "..", "..", "..")
+DATA = os.path.join(ROOT, "data", "round_trip_translation")
+RES = os.path.join(ROOT, "results", "round_trip_translation")
 SEED, B = 0, 500
 CELLS = ["Qwen3-4B·es", "Gemma3-4B·es", "NLLB-600M·es", "Phi4-mini·es",
          "Gemma3-4B·zh", "Qwen3-4B·zh", "Phi4-mini·zh", "NLLB-600M·zh"]

@@ -1,0 +1,40 @@
+[project]
+name = "ship-of-theseus"
+version = "1.0.0"
+description = "Code for 'Multilingual Ship of Theseus: Language and Authorial Identity Decay' (CS 6120, Northeastern University)"
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+authors = [{ name = "Shushruth Vijay Kallutla" }, { name = "Samer Ahmed" }, { name = "Sam Wong" }]
+# Exact pins for the libraries that change results. These versions reproduce the committed RQ3 tables exactly
+# and the RQ2 length-only scores to 1e-16 (README, "Data and reproducibility").
+dependencies = [
+    "numpy==1.26.4",
+    "pandas==2.2.3",
+    "pyarrow==17.0.0",
+    "scipy==1.17.1",
+    "scikit-learn==1.5.2",
+    "spacy==3.8.18",
+    "sacrebleu==2.5.1",
+    "rouge-score==0.1.2",
+    "rapidfuzz>=3.0",
+    "matplotlib>=3.9",
+    "pyyaml>=6",
+]
+
+[project.optional-dependencies]
+# BERTScore, MPNet and E5 scoring (RQ1 semantic metrics; run on a GPU, see experiments/rq1_decay/).
+neural = ["torch>=2.3", "transformers>=4.44", "bert-score==0.3.13"]
+notebooks = ["jupyterlab>=4"]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# scikit-learn 1.5.2 passes an L-BFGS-B option that SciPy 1.17 deprecates; harmless for these pins
+filterwarnings = ["ignore:scipy.optimize. The `disp` and `iprint` options:DeprecationWarning"]

@@ -1,16 +1,20 @@
-# Multilingual Ship of Theseus: round-trip translation research (Samer Ahmed)
+# Translation pilot: three translators, three round trips (Samer Ahmed)
+
+An earlier, separate study that is not reported in the final papers. Part II of the papers is
+`experiments/round_trip_translation/`. `madlad_round1/` holds the MADLAD-400 notebook that produced the first round
+trip of the MADLAD chain used here.
 
 Three research notebooks on what happens to English texts that are repeatedly translated English → Spanish → English.
-The main findings are in **[SUMMARY.md](SUMMARY.md)**.
+The main findings are in [SUMMARY.md](SUMMARY.md).
 
 ## Notebooks
 The notebooks are saved with their outputs and are readable directly on GitHub.
 
 | Notebook | Question |
 |---|---|
-| [01_RQ1_Translation_Decay](notebooks/01_RQ1_Translation_Decay.ipynb) | How do lexical, semantic, stylistic and information preservation decay over three round trips, and do translators differ? |
-| [02_RQ2_Source_Attribution](notebooks/02_RQ2_Source_Attribution.ipynb) | Can the original source of a text (Human or one of six LLMs) still be identified after translation? |
-| [03_RQ3_Translator_Fingerprint](notebooks/03_RQ3_Translator_Fingerprint.ipynb) | Can the translation model be identified from the translated English text? |
+| [01_RQ1_Translation_Decay](01_RQ1_Translation_Decay.ipynb) | How do lexical, semantic, stylistic and information preservation decay over three round trips, and do translators differ? |
+| [02_RQ2_Source_Attribution](02_RQ2_Source_Attribution.ipynb) | Can the original source of a text (Human or one of six LLMs) still be identified after translation? |
+| [03_RQ3_Translator_Fingerprint](03_RQ3_Translator_Fingerprint.ipynb) | Can the translation model be identified from the translated English text? |
 
 ## Data and sample sizes
 - **Corpus:** XSum only. There are 200 original English documents (T0): 31 original news articles, each written by
@@ -32,14 +36,14 @@ The notebooks are saved with their outputs and are readable directly on GitHub.
 ## Contents
 | Folder | What |
 |---|---|
-| `notebooks/` | the three executed notebooks |
-| `figures/` | the 13 figures shown in the notebooks (`rq1_*`, `rq2_*`, `rq3_*`) |
-| `results/coverage/` | translators, complete chains, counts by stage and by source label |
-| `results/rq1/` | metric means and medians with 95% article-cluster CIs, per translator × stage. The tables are: `summary_cumulative` (T0→Tk, matched and all-available cohorts), `summary_step` (Tk-1→Tk), `paired_differences`, `convergence`, `information_flags`, `baselines` and `bertscore_T3_by_source` |
-| `results/rq2/` | source-attribution accuracy and macro-F1 (mean ± SD over 5 repeats, 95% CI, n) per model × translator × round, the opening-removed ablation, per-class P/R/F1 and confusion counts |
-| `results/rq3/` | translator-identification scores: main, cross-round, leave-one-source-out, by source, typography controls, per-class, confusion counts, top features, and length/segmentation descriptives |
+| `01-03_*.ipynb` | the three executed notebooks |
+| `results/translation_pilot/figures/` | the 13 figures shown in the notebooks (`rq1_*`, `rq2_*`, `rq3_*`) |
+| `results/translation_pilot/coverage/` | translators, complete chains, counts by stage and by source label |
+| `results/translation_pilot/rq1/` | metric means and medians with 95% article-cluster CIs, per translator × stage. The tables are: `summary_cumulative` (T0→Tk, matched and all-available cohorts), `summary_step` (Tk-1→Tk), `paired_differences`, `convergence`, `information_flags`, `baselines` and `bertscore_T3_by_source` |
+| `results/translation_pilot/rq2/` | source-attribution accuracy and macro-F1 (mean ± SD over 5 repeats, 95% CI, n) per model × translator × round, the opening-removed ablation, per-class P/R/F1 and confusion counts |
+| `results/translation_pilot/rq3/` | translator-identification scores: main, cross-round, leave-one-source-out, by source, typography controls, per-class, confusion counts, top features, and length/segmentation descriptives |
 
-All tables are aggregates. No document text or per-document predictions are published here. RQ1's examples section
+All tables are aggregates. No document text or per-document predictions are published. RQ1's examples section
 shows a few 25-word excerpts only.
 
 ## Metrics
@@ -76,7 +80,7 @@ shows a few 25-word excerpts only.
 - **What re-running needs:**
   - the shared feature pipeline;
   - the local text tables (XSum texts and translations).
-  These are kept out of this public folder: the upstream corpus has no licence file, and the translations derive
+  These are not in the repository: the upstream corpus has no licence file, and the translations derive
   from it. They live in the development workspace (branch `feature/sam-experiments`, folder `Sam/`), which
   documents the full pipeline.
 - **Limitations:**

@@ -9,9 +9,9 @@ For one original (default: an eli5 answer written by a Human) and its third Chat
 The default item was chosen because the three text classifiers name its source correctly on the original, the
 length-only control does not, and after three ChatGPT rewrites the classifiers say OpenAI: the slide's point.
 
-Needs Sam/data/derived/rq2_full_texts.parquet, rq2_full_predictions.parquet, sot_style_vocab.json and spaCy.
+Needs data/derived/rq2_full_texts.parquet, rq2_full_predictions.parquet, sot_style_vocab.json and spaCy.
 Usage (from the repo root; seconds):
-  PYTHONPATH=Sam/src <python with spaCy> presentation/scripts/build_rq2_example.py [--item ID]
+  PYTHONPATH=src <python with spaCy> presentation/scripts/build_rq2_example.py [--item ID]
 """
 import argparse
 import json
@@ -21,10 +21,11 @@ from pathlib import Path
 import pandas as pd
 import pyarrow.parquet as pq
 
-from pilot.attribution import PUNCT, strip_opening, style_columns, stylometric_features
+from ship_of_theseus.attribution import strip_opening
+from ship_of_theseus.stylometry import PUNCT, style_columns, stylometric_features
 
 REPO = Path(__file__).resolve().parents[2]
-D = REPO / "Sam" / "data" / "derived"
+D = REPO / "data" / "derived"
 OUT = REPO / "presentation" / "data" / "rq2_example.json"
 MODELS = ["tfidf_char", "tfidf_word", "stylometric", "length_only"]
 

@@ -1,6 +1,6 @@
-# Shushruth: round-trip translation as a Ship of Theseus
+# Round-trip translation as a Ship of Theseus (Shushruth Vijay Kallutla)
 
-Shushruth Vijay Kallutla's part of the project. XSum texts from the Ship of Theseus corpus (Tripto et al., 2024;
+Part II of the papers. XSum texts from the Ship of Theseus corpus (Tripto et al., 2024;
 3,047 texts, 7 authors) are round-tripped through four translators (Qwen3-4B, Gemma3-4B, Phi4-mini, NLLB-600M)
 and two pivots (Spanish, Chinese). Tripto et al.'s analyses are repeated on the round trips (attribution, style
 and content deviation, detection, author shift), and each round trip is checked for contradiction against the
@@ -15,11 +15,12 @@ original with NLI.
 | `scripts/p2_ci_cell.py` | P2 attribution intervals from `p2_preds.pkl` without the notebook (same as notebook cells P2, P2b). |
 | `scripts/report_extras.py` | Added / contradicted / omitted per round trip and two-judge agreement (same as cells G6 and I). Stdlib only, ~5 s. |
 | `scripts/extract_name_examples.py` | Candidate sentences with a name absent from the original (same as cell I3). |
-| `results/theseus_summary.json` | Every number the analyses produce. |
-| `results/p2_ci.json`, `results/report_extras.json` | Outputs of the two scripts. |
-| `results/figures/` | Figures used in the report. |
-| `results/examples/` | Hand-picked examples (`curated_examples.md`) and the candidate lists they were picked from. |
-| `data/` | Inputs and caches, **not committed** (see below). |
+| `qwen_spanish_pilot/` | The earlier Qwen–Spanish run whose chain is the grid's Qwen · es cell (its own README). |
+| `results/round_trip_translation/theseus_summary.json` | Every number the analyses produce. |
+| `results/round_trip_translation/{p2_ci,report_extras}.json` | Outputs of the two scripts. |
+| `results/round_trip_translation/figures/` | Figures used in the report. |
+| `results/round_trip_translation/examples/` | Hand-picked examples (`curated_examples.md`) and the candidate lists they were picked from. |
+| `data/round_trip_translation/` | Inputs and caches, **not committed** (see below). |
 
 ## Running
 
@@ -34,15 +35,15 @@ Each file in `OUT_DIR` has one writer: the generate notebook writes the store, t
 else. The earlier combined notebook (`degree_zero_model_vs_language.ipynb`) is retired; every analysis it had is
 in `degree_zero_theseus.ipynb`, newer.
 
-The scripts run locally from any directory and read `Shushruth/data/`:
+The scripts run locally from any directory and read `data/round_trip_translation/`:
 
 ```bash
-python3 Shushruth/scripts/report_extras.py
-python3 Shushruth/scripts/extract_name_examples.py
-python3 Shushruth/scripts/p2_ci_cell.py        # needs numpy, pandas, scikit-learn; ~4 min
+python3 experiments/round_trip_translation/scripts/report_extras.py
+python3 experiments/round_trip_translation/scripts/extract_name_examples.py
+python3 experiments/round_trip_translation/scripts/p2_ci_cell.py   # needs numpy, pandas, scikit-learn; ~4 min
 ```
 
-## Data (`data/`, not in git)
+## Data (`data/round_trip_translation/`, not in git)
 
 1.9 GB, kept on Drive (`degree_zero/`). The scripts need `grid_T1.csv`, `grid_nli_norm.csv`,
 `grid_nli_norm_contradicted.csv`, `grid_legs_norm_nli_600.csv` and `p2_preds.pkl`. The rest are notebook inputs

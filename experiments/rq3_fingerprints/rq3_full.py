@@ -1,9 +1,9 @@
 """RQ3 rewriter fingerprint on the FULL corpus: can a classifier tell which paraphraser (ChatGPT, PaLM, Dipper,
-Pegasus) rewrote a text? Samer's RQ3 protocol (pilot.attribution, as in scripts/rq3_fingerprint.py), run per dataset
+Pegasus) rewrote a text? Samer's RQ3 protocol (ship_of_theseus.attribution, as in rq3_fingerprint.py), run per dataset
 on all 7 datasets.
 
 Reuses the RQ2 full-corpus run: its texts (rq2_full_texts.parquet) and its full_text stylometric features
-(rq2_full_features.parts/full_text_*.parquet), so there is no new spaCy pass. Run scripts/rq2_full.py first.
+(rq2_full_features.parts/full_text_*.parquet), so there is no new spaCy pass. Run rq2_attribution/rq2_full.py first.
 
 Cohort, per dataset: originals that all 4 paraphrasers completed at T1, T2 and T3 (non-empty), so every class has the
 same documents at every round (asserted). Experiments, per dataset, article-grouped 5 folds x `--repeats` shufflings
@@ -21,7 +21,7 @@ Outputs (resumable: finished jobs are skipped):
   rq3_full_predictions.parquet      every prediction, dictionary-encoded
   rq3_full_pool_features.parquet    text-free descriptives per text (T0 and the pool): lengths, sentence length,
                                     MATTR, punctuation rates, typography flag
-Usage: python scripts/rq3_full.py [--derived DIR] [--limit N] [--repeats R] [--workers N]
+Usage: python experiments/rq3_fingerprints/rq3_full.py [--derived DIR] [--limit N] [--repeats R] [--workers N]
   --limit N reads the RQ2 smoke-test files (rq2_full_*_limitN) and writes rq3_full_*_limitN
 """
 import argparse
@@ -32,10 +32,11 @@ from pathlib import Path
 
 import pandas as pd
 
-from pilot.attribution import LENGTH_COLS, add_length_cols, grouped_cv, style_columns
-from pilot.config import load_config
+from ship_of_theseus.attribution import LENGTH_COLS, add_length_cols, grouped_cv
+from ship_of_theseus.config import load_config
+from ship_of_theseus.corpus import PARAPHRASERS
+from ship_of_theseus.stylometry import style_columns
 
-PARAPHRASERS = ["chatgpt", "palm", "dipper", "pegasus(full)"]
 STAGES = ["T1", "T2", "T3"]
 SENT = ["sent_len_mean", "sent_len_sd", "punct_00", "dep_ROOT", "cap_rate"]     # Samer's segmentation control
 TYPO_COLS = ["punct_11", "punct_12", "punct_13", "punct_14", "punct_15", "punct_16"]
@@ -120,7 +121,7 @@ if __name__ == "__main__":
     t = pd.read_parquet(D / f"rq2_full_texts{sfx}.parquet")
     parts = sorted((D / f"rq2_full_features{sfx}.parts").glob("full_text_*.parquet"))
     feats = pd.concat([pd.read_parquet(p) for p in parts], ignore_index=True)
-    assert len(feats) == len(t), "RQ2 full_text features incomplete: run scripts/rq2_full.py features first"
+    assert len(feats) == len(t), "RQ2 full_text features incomplete: run rq2_full.py features first"
 
     pool = build_pool(t, feats)
     F["pool"], F["repeats"] = pool, a.repeats

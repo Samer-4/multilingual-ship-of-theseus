@@ -2,10 +2,10 @@
 
 **Question.** Given a paraphrased text, can a classifier tell **which paraphraser rewrote it**? This protocol
 covers **English paraphrasing only**. Translator identification is Samer Ahmed's RQ3
-(`Samer/notebooks/03_RQ3_Translator_Fingerprint.ipynb`); the two analyses are kept separate and not compared.
+(`experiments/translation_pilot/03_RQ3_Translator_Fingerprint.ipynb`); the two analyses are kept separate and not compared.
 
 This follows Samer Ahmed's RQ3 protocol (`sot_research`, branch `feature/sam-experiments`), ported verbatim into
-`src/pilot/attribution.py`. The same code reproduced his RQ2 predictions 100% (see `docs/protocol_rq2.md` §6). The
+`src/ship_of_theseus/attribution.py` and `stylometry.py`. The same code reproduced his RQ2 predictions 100% (see `docs/protocol_rq2.md` §6). The
 RQ2 protocol is in `docs/protocol_rq2.md`, and RQ1 metrics are in `docs/metric_standard.md`.
 
 | | |
@@ -14,8 +14,8 @@ RQ2 protocol is in `docs/protocol_rq2.md`, and RQ1 metrics are in `docs/metric_s
 | Inputs | The rewritten English text only. Metadata and source labels are never features |
 | Trained on | Rewritten texts: T1-T3 pooled, or a single round |
 | Evaluated on | Held-out articles' T1, T2, T3 (per round and pooled) |
-| Notebook | `notebooks/rq3_rewriter_fingerprint.ipynb` |
-| Results | `results/rq3_fingerprint/` |
+| Notebook | `experiments/rq3_fingerprints/rq3_rewriter_fingerprint.ipynb` |
+| Results | `results/rq3_fingerprints/` |
 
 ---
 
@@ -90,22 +90,23 @@ Per paraphraser and round:
 
 ## 6. Running it
 
-From `Sam/`, with `PYTHONPATH=src`:
+From the repository root (Samer's item manifest and reference lists are committed in `data/derived/`):
 ```bash
-python scripts/import_samer_files.py   # Samer's item manifest and reference lists (seconds)
-python scripts/rq2_attribution.py      # computes the stylometric features RQ3 reuses (~3 min)
-python scripts/rq3_fingerprint.py      # all four experiments on the XSum set (~8 min, local)
-# full corpus, on Colab (> 10 min): notebooks/colab_rq3_fingerprint.ipynb runs scripts/rq3_full.py (~1 h)
+python experiments/rq2_attribution/rq2_attribution.py      # stylometric features RQ3 reuses (~3 min)
+python experiments/rq3_fingerprints/rq3_fingerprint.py     # all four experiments on the XSum set (~8 min, local)
+# full corpus, on Colab (> 10 min): colab_rq3_fingerprint.ipynb runs rq3_full.py (~1 h); its outputs are committed
+python experiments/rq3_fingerprints/rq3_full_extended.py   # round effects, length reweighting, permutation
+                                                           # importance, pairwise fingerprints (~2 min)
 ```
-Then run `notebooks/rq3_rewriter_fingerprint.ipynb` top to bottom: §1-§4 cover the XSum set and §5 the full corpus. It only reads cached predictions.
+Then run `experiments/rq3_fingerprints/rq3_rewriter_fingerprint.ipynb` top to bottom: §1-§4 cover the XSum set and §5 the full corpus. It only reads cached predictions.
 
-| Output (in `data/derived/`, not committed) | Content |
+| Output (in `data/derived/`) | Content |
 |---|---|
 | `rq3_paraphrase_predictions.parquet` | all four experiments, one row per repeat × text × model |
 | `rq3_pool_features.parquet` | text-free descriptives per text (lengths, stylometric features, typography flag) |
-| `rq3_full_predictions.parquet`, `rq3_full_pool_features.parquet` | full corpus: all four experiments per dataset, and text-free descriptives (T0 and pool) |
+| `rq3_full_predictions.parquet`, `rq3_full_pool_features.parquet` | full corpus: all four experiments per dataset, and text-free descriptives (T0 and pool); committed |
 
-Committed tables and figures are in `results/rq3_fingerprint/`.
+Committed tables and figures are in `results/rq3_fingerprints/` (the extended analysis writes `full_ext_*`).
 
 ## 7. Deviations from Samer's protocol, and why
 
@@ -117,7 +118,7 @@ Committed tables and figures are in `results/rq3_fingerprint/`.
 
 ## 8. Full corpus
 
-- **Runner:** `scripts/rq3_full.py`, run on Colab by `notebooks/colab_rq3_fingerprint.ipynb`.
+- **Runner:** `experiments/rq3_fingerprints/rq3_full.py`, run on Colab by `colab_rq3_fingerprint.ipynb`.
   - 189 jobs: 7 datasets × (5 main models + 6 cross-round + 14 leave-one-source-out + 2 typography).
   - Each job saves its own part file, so a disconnect only means re-running the cells.
   - `--repeats` defaults to 1. With `--repeats 5`, leave-one-source-out uses 2 shufflings, as in Samer's protocol.
@@ -136,7 +137,7 @@ Committed tables and figures are in `results/rq3_fingerprint/`.
 | **Recommended: 5 folds × 1 repeat, all four experiments** | ~9 h | ~1 h |
 | Main experiment only (5 × 1) | ~2 h | ~15 min |
 
-**Why one repeat:** with about 2,400 articles per dataset, one fold split is already stable, and the CIs come from the article bootstrap, not from the repeats. The open decision is whether to use 1 or 5 repeats.
+**Why one repeat:** with 254-491 articles per dataset, one fold split is already stable, and the CIs come from the article bootstrap, not from the repeats. The open decision is whether to use 1 or 5 repeats.
 
 ## 9. Limitations
 - **The XSum set is small:** 31 articles, so CIs are about ±0.04-0.05.

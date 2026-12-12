@@ -3,7 +3,8 @@
 Every rewriting analysis (English paraphrase chains, round-trip translation chains, all 7 Ship of Theseus
 datasets) reports its metrics this way, so that every analysis uses the same definitions. Paraphrasing and
 translation are analysed and reported separately; this standard does not imply a head-to-head comparison. The reference
-implementation is `src/pilot/metrics.py`. `ref` = the earlier text (T0 for cumulative pairs), `hyp` = the
+implementation is in `src/ship_of_theseus/` (`lexical.py`, `semantic.py`, `style.py`, `information.py`,
+`retention.py`). `ref` = the earlier text (T0 for cumulative pairs), `hyp` = the
 rewritten text.
 
 ## Decisions
@@ -54,13 +55,13 @@ extraction and entity normalization give zero difference on test pairs).
 
 | Metric | Definition | Kind | Computed by |
 |---|---|---|---|
-| `chrf` | sacrebleu CHRF defaults (char order 6, beta 2) / 100 | similarity | `scripts/score_extra.py` (CPU) |
-| `word_edit_rate` | word-level Levenshtein distance over whitespace tokens / ref words (can exceed 1; rapidfuzz) | distance | `scripts/score_extra.py` |
-| `exact_equal` | stripped texts identical; a convergence indicator for step pairs, **not normalized** | share | `scripts/score_extra.py` |
-| `e5_cosine` | `intfloat/e5-base-v2`, "query: " prefix, 512-token sentence-packed chunks, token-weighted mean | similarity | `scripts/score_neural_extra.py` (GPU) |
-| `entity_recall` | share of normalized spaCy entities (PERSON, ORG, GPE, LOC, NORP, FAC, EVENT, WORK_OF_ART, LAW, PRODUCT) found verbatim in the rewrite | similarity | `scripts/info_features.py` + `score_extra.py` |
+| `chrf` | sacrebleu CHRF defaults (char order 6, beta 2) / 100 | similarity | `experiments/rq1_decay/score_extra.py` (CPU) |
+| `word_edit_rate` | word-level Levenshtein distance over whitespace tokens / ref words (can exceed 1; rapidfuzz) | distance | `experiments/rq1_decay/score_extra.py` |
+| `exact_equal` | stripped texts identical; a convergence indicator for step pairs, **not normalized** | share | `experiments/rq1_decay/score_extra.py` |
+| `e5_cosine` | `intfloat/e5-base-v2`, "query: " prefix, 512-token sentence-packed chunks, token-weighted mean | similarity | `experiments/rq1_decay/score_neural_extra.py` (GPU) |
+| `entity_recall` | share of normalized spaCy entities (PERSON, ORG, GPE, LOC, NORP, FAC, EVENT, WORK_OF_ART, LAW, PRODUCT) found verbatim in the rewrite | similarity | `experiments/rq1_decay/info_features.py` + `experiments/rq1_decay/score_extra.py` |
 | `number_recall`, `quantity_recall` | clipped multiset recall of normalized numbers / number+unit quantities | similarity | same |
-| `sent_coverage` | share of original spaCy sentences whose best MPNet match in the rewrite reaches cosine 0.6 | similarity | `scripts/score_neural_extra.py` |
+| `sent_coverage` | share of original spaCy sentences whose best MPNet match in the rewrite reaches cosine 0.6 | similarity | `experiments/rq1_decay/score_neural_extra.py` |
 
 All except `exact_equal` are reported on the retained scale against the same unrelated-T0 floors. Recalls are
 undefined (NaN) when the original has no entities, numbers or quantities. The content-warning flags

@@ -10,21 +10,19 @@ Reported per paraphraser and round, all 7 datasets pooled:
                      repeated 5+ times in a row) left out. Pegasus produces such loops in 4-6% of its texts (often a
                      repeated phone number), which inflates its NUM and SYM rates.
 
-Run from Sam/:  PYTHONPATH=src python scripts/pos_tags.py   (~1 min)
--> results/sot_analysis/pos_tag_shift.csv
+Usage: python experiments/rq1_decay/pos_tags.py   (~1 min) -> results/rq1_decay/pos_tag_shift.csv
 """
 import re
 import warnings
-from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-from pilot.metrics import text_hash
+from ship_of_theseus.config import load_config
+from ship_of_theseus.corpus import PARAPHRASERS as PARA, text_hash
 
-ROOT = Path(__file__).resolve().parents[1]
-DER, OUT = ROOT / "data/derived", ROOT / "results/sot_analysis/pos_tag_shift.csv"
-PARA = ["chatgpt", "palm", "dipper", "pegasus(full)"]
+cfg = load_config()
+DER, OUT = cfg["paths"]["derived"], cfg["paths"]["results"] / "rq1_decay" / "pos_tag_shift.csv"
 N_BOOT, SEED = 1000, 6120
 
 if __name__ == "__main__":

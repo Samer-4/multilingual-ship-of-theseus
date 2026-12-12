@@ -1,0 +1,8 @@
+# Read by ship_of_theseus.config.load_config(). Paths are relative to the repository root.
+seed: 6120
+
+paths:
+  corpus_src: ../Ship_of_theseus_paraphrased_copus   # upstream clone of the corpus, next to the repository
+  sot: data/sot                                      # read-only copy made by experiments/rq1_decay/sot_analysis.ipynb §1
+  derived: data/derived                              # caches; the committed ones are listed in data/README.md
+  results: results

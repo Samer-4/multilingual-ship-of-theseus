@@ -1,5 +1,5 @@
 """RQ3 rewriter fingerprint on paraphrases: can a classifier tell which paraphraser (ChatGPT, PaLM, Dipper, Pegasus)
-produced a text? Samer's rewriter-identification protocol (his RQ3 notebook, pilot.attribution), applied to the
+produced a text? Samer's rewriter-identification protocol (his RQ3 notebook; ship_of_theseus.attribution), applied to
 paraphrasers only, on his 200 XSum T0 documents restricted to those every paraphraser completed to T3.
 
 Experiments (5 article-grouped folds x 5 shufflings, seed 6120, as in his RQ3):
@@ -8,9 +8,10 @@ Experiments (5 article-grouped folds x 5 shufflings, seed 6120, as in his RQ3):
   loso          leave one original source out of training, test on it (char n-grams, stylometric; 2 shufflings)
   typography    curly quotes/apostrophes/long dashes normalised to ASCII (char n-grams) or their rates removed
                 (stylometric)
-Needs scripts/import_samer_files.py and scripts/rq2_attribution.py (its stylometric features) first.
+Needs experiments/rq2_attribution/rq2_attribution.py (its stylometric features) first. Samer's files are committed in
+data/derived/.
 Writes <derived>/rq3_paraphrase_predictions.parquet. ~5 min on a laptop.
-Usage: python scripts/rq3_fingerprint.py [--derived DIR] [--sot DIR]
+Usage: python experiments/rq3_fingerprints/rq3_fingerprint.py [--derived DIR] [--sot DIR]
 """
 import argparse
 import time
@@ -18,11 +19,11 @@ from pathlib import Path
 
 import pandas as pd
 
-from pilot.attribution import LENGTH_COLS, add_length_cols, grouped_cv, style_columns
-from pilot.config import load_config
-from pilot.metrics import load_corpus
+from ship_of_theseus.attribution import LENGTH_COLS, add_length_cols, grouped_cv
+from ship_of_theseus.config import load_config
+from ship_of_theseus.corpus import PARAPHRASERS, load_corpus
+from ship_of_theseus.stylometry import style_columns
 
-PARAPHRASERS = ["chatgpt", "palm", "dipper", "pegasus(full)"]
 STAGES = ["T1", "T2", "T3"]
 SENT = ["sent_len_mean", "sent_len_sd", "punct_00", "dep_ROOT", "cap_rate"]     # Samer's segmentation control
 TYPO_COLS = ["punct_11", "punct_12", "punct_13", "punct_14", "punct_15", "punct_16"]

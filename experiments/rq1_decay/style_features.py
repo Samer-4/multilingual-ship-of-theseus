@@ -1,7 +1,7 @@
 """Background runner for the notebook's style features (spaCy is slow and its multiprocessing
 deadlocks inside Jupyter on macOS). Writes data/derived/sot_style_features_v2.parquet keyed by text hash,
 and the function-word and most-frequent-word lists (fitted on reference texts) to sot_style_vocab.json.
-Usage: python scripts/style_features.py
+Usage: python experiments/rq1_decay/style_features.py
 """
 import json
 import os
@@ -9,8 +9,9 @@ import time
 
 import pandas as pd
 
-from pilot.config import load_config
-from pilot.metrics import extract_style, load_corpus, load_reference, reference_subset, text_hash, top_function_words, top_words
+from ship_of_theseus.config import load_config
+from ship_of_theseus.corpus import load_corpus, load_reference, text_hash
+from ship_of_theseus.style import extract_style, reference_subset, top_function_words, top_words
 
 ID = ["dataset", "source", "key"]
 VARIANTS = ["chatgpt", "palm", "dipper", "pegasus(full)", "dipper(low)", "dipper(high)", "pegasus(slight)"]

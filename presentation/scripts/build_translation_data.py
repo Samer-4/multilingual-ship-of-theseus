@@ -5,7 +5,7 @@ README.md). So the translation experiments have their own data file, built here,
 results.json) does not read any translation result. This file holds two independent experiments that are never pooled:
 
   round_trip   Samer Ahmed: EN -> ES -> EN round trips iterated T1-T3, MADLAD-400-3B / NLLB-200-1.3B / Qwen3-4B,
-               193 XSum documents (Samer/results/rq3/*.csv, committed)
+               193 XSum documents (results/translation_pilot/rq3/*.csv, committed)
   shushruth    Shushruth Vijay Kallutla: one round trip, 4 translators x 2 pivots (Spanish, Chinese), 3,047 XSum texts
                (PR #2, not merged: data/sources/rq3_translation_shushruth/, see scripts/sync_shushruth_sources.py).
                PROVISIONAL until he confirms which run is authoritative.
@@ -23,7 +23,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-SAMER = REPO / "Samer" / "results" / "rq3"
+SAMER = REPO / "results" / "translation_pilot" / "rq3"
 SHU = REPO / "presentation" / "data" / "sources" / "rq3_translation_shushruth"
 OUT = REPO / "presentation" / "data" / "translation.json"
 

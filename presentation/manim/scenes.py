@@ -1,6 +1,6 @@
 """Manim animations for the paraphrase part of the final presentation (RQ1-RQ3).
 
-Render from Sam/presentation/ (needs data/anim_data.json from prepare_data.py):
+Render from presentation/manim/ (needs data/anim_data.json from prepare_data.py):
     manim -qh scenes.py ParaphraseChain       # 1080p60; -ql for a fast 480p preview
     manim -qh scenes.py PlanksVsHull
     manim -qh scenes.py StyleFamilies

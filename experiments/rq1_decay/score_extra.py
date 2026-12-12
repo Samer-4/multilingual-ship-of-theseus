@@ -1,7 +1,7 @@
 """CPU half of Samer's extra metrics for every pair and floor pair: chrF, word edit rate, exact equality
 (`lexical`, ~4 min, fine locally) and entity / number / quantity recall (`information`, needs
-scripts/info_features.py first; runs on Colab in notebooks/colab_extra_scoring.ipynb). Chunked and resumable.
-Usage: python scripts/score_extra.py [lexical|information|all] [--derived DIR] [--sot DIR]
+info_features.py first; runs on Colab in colab_extra_scoring.ipynb). Chunked and resumable.
+Usage: python experiments/rq1_decay/score_extra.py [lexical|information|all] [--derived DIR] [--sot DIR]
 """
 import argparse
 import os
@@ -9,9 +9,10 @@ from pathlib import Path
 
 import pandas as pd
 
-from pilot.config import load_config
-from pilot.metrics import (PAIR_KEYS, build_pairs, extra_lexical_scores, load_corpus, score_information_chunked,
-                           score_lexical_chunked)
+from ship_of_theseus.config import load_config
+from ship_of_theseus.corpus import PAIR_KEYS, build_pairs, load_corpus
+from ship_of_theseus.information import score_information_chunked
+from ship_of_theseus.lexical import extra_lexical_scores, score_lexical_chunked
 
 VARIANTS = ["chatgpt", "palm", "dipper", "pegasus(full)", "dipper(low)", "dipper(high)", "pegasus(slight)"]
 FLOOR_KEYS = ["dataset", "floor_id"]

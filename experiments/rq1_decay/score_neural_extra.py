@@ -1,9 +1,10 @@
 """GPU half of Samer's extra metrics: E5 document cosine and MPNet sentence coverage for every pair and floor
-pair. Needs data/derived/sot_sentences.parquet (from scripts/info_features.py). Resumable; same options as
-scripts/score_semantic.py.
+pair. Needs data/derived/sot_sentences.parquet (from experiments/rq1_decay/info_features.py). Resumable; same options as
+experiments/rq1_decay/score_semantic.py.
 
 Usage:
-  python scripts/score_neural_extra.py --jobs-per-batch 32 --batch-size 64 --derived /content/drive/MyDrive/sot_colab/derived
+  python experiments/rq1_decay/score_neural_extra.py --jobs-per-batch 32 --batch-size 64 \
+      --derived /content/drive/MyDrive/sot_colab/derived
 """
 import argparse
 import json
@@ -11,8 +12,9 @@ from pathlib import Path
 
 import pandas as pd
 
-from pilot.config import load_config
-from pilot.metrics import chain_jobs, load_corpus, score_neural_extra
+from ship_of_theseus.config import load_config
+from ship_of_theseus.corpus import load_corpus
+from ship_of_theseus.semantic import chain_jobs, score_neural_extra
 
 ID = ["dataset", "source", "key"]
 VARIANTS = ["chatgpt", "palm", "dipper", "pegasus(full)", "dipper(low)", "dipper(high)", "pegasus(slight)"]

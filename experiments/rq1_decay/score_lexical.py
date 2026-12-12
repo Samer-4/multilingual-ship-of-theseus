@@ -1,12 +1,14 @@
 """Background runner for the notebook's lexical scores at full scale (bounded memory, resumable).
-Usage: python scripts/score_lexical.py [scope]   (scope defaults to "full"; reads data/derived/sot_sample.parquet)
+Usage: python experiments/rq1_decay/score_lexical.py [scope]
+  scope defaults to "full"; reads data/derived/sot_sample.parquet
 """
 import sys
 
 import pandas as pd
 
-from pilot.config import load_config
-from pilot.metrics import build_pairs, load_corpus, score_lexical_chunked
+from ship_of_theseus.config import load_config
+from ship_of_theseus.corpus import build_pairs, load_corpus
+from ship_of_theseus.lexical import score_lexical_chunked
 
 VARIANTS = ["chatgpt", "palm", "dipper", "pegasus(full)", "dipper(low)", "dipper(high)", "pegasus(slight)"]
 

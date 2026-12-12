@@ -12,7 +12,7 @@ Ranking: min cosine, minus the distance from a 75% / 62% / 50% retention profile
 The candidates are printed and written to data/chain_candidates.json; build_examples.py takes the chosen one.
 
 Usage (from the repo root, ~2 min):
-  PYTHONPATH=Sam/src Sam/.venv-research/bin/python presentation/scripts/find_chain_example.py [--sot DIR] [--top 25]
+  PYTHONPATH=src python presentation/scripts/find_chain_example.py [--sot DIR] [--top 25]
 """
 import argparse
 import json
@@ -36,7 +36,8 @@ def main():
     ap.add_argument("--top", type=int, default=25)
     a = ap.parse_args()
 
-    from pilot.metrics import WORD, load_corpus
+    from ship_of_theseus.corpus import load_corpus
+    from ship_of_theseus.lexical import WORD
     from sentence_transformers import SentenceTransformer
     from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS as SW
 

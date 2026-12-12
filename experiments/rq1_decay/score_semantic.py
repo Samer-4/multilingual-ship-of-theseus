@@ -1,20 +1,21 @@
 """Background runner for the notebook's semantic scoring (rescaled BERTScore + length-weighted MPNet cosine).
 
-Same functions as notebooks/sot_analysis.ipynb §2; writes the same resumable caches, so the notebook just
-loads them. Reads data/derived/sot_sample.parquet and sot_floors.parquet (written by the notebook's §2).
+Same functions as sot_analysis.ipynb §2; writes the same resumable caches, so the notebook just loads them. Reads
+data/derived/sot_sample.parquet and sot_floors.parquet (written by the notebook's §2).
 
-Usage:
-  python scripts/score_semantic.py                                   # Mac / defaults (fp32, small batches)
-  python scripts/score_semantic.py --jobs-per-batch 32 --batch-size 64 [--dtype fp16]   # large CUDA GPU
-  python scripts/score_semantic.py --derived /content/drive/MyDrive/sot/derived ...     # caches elsewhere
+Usage (S = experiments/rq1_decay/score_semantic.py):
+  python $S                                                    # Mac / defaults (fp32, small batches)
+  python $S --jobs-per-batch 32 --batch-size 64 [--dtype fp16]  # large CUDA GPU
+  python $S --derived /content/drive/MyDrive/sot/derived ...    # caches elsewhere
 """
 import argparse
 from pathlib import Path
 
 import pandas as pd
 
-from pilot.config import load_config
-from pilot.metrics import chain_jobs, load_corpus, score_semantic
+from ship_of_theseus.config import load_config
+from ship_of_theseus.corpus import load_corpus
+from ship_of_theseus.semantic import chain_jobs, score_semantic
 
 ID = ["dataset", "source", "key"]
 VARIANTS = ["chatgpt", "palm", "dipper", "pegasus(full)", "dipper(low)", "dipper(high)", "pegasus(slight)"]

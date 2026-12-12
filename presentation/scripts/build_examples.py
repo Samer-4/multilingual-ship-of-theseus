@@ -11,7 +11,7 @@ Writes presentation/data/examples.json. Needs the research venv (bert_score, sac
 cached roberta-large weights; ~1 min on a laptop.
 
 Usage (from the repo root):
-  PYTHONPATH=Sam/src Sam/.venv-research/bin/python presentation/scripts/build_examples.py [--sot DIR]
+  PYTHONPATH=src python presentation/scripts/build_examples.py [--sot DIR]
       [--chain DATASET SOURCE KEY PARAPHRASER]   (default: sci_gen BigScience sci_gen-694 chatgpt)
 """
 import argparse
@@ -44,7 +44,8 @@ def chain_example(sot: Path, dataset: str, source: str, key: str, paraphraser: s
       fn   = only stop words, numbers or punctuation: ignored by the metric (grey).
     The distinct kept words of each version must reproduce pilot.metrics.lexical_scores' word_retention exactly.
     """
-    from pilot.metrics import WORD, lexical_scores, load_corpus
+    from ship_of_theseus.corpus import load_corpus
+    from ship_of_theseus.lexical import WORD, lexical_scores
     from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS
 
     sw = frozenset(ENGLISH_STOP_WORDS)
@@ -145,7 +146,7 @@ def parse_example():
 
     nlp = spacy.load("en_core_web_sm")
     doc = nlp(PARSE_SENT)
-    cache = next((REPO / "Sam/data/research/cache").glob("text_features__*.parquet"))
+    cache = next((REPO / "data/translation_pilot/cache").glob("text_features__*.parquet"))
     fw = [c[3:] for c in pd.read_parquet(cache).columns if c.startswith("fw_")]
     return {"sentence": PARSE_SENT, "model": f"en_core_web_sm {nlp.meta['version']}",
             "function_words": fw, "function_words_from": "Samer's XSum list (fw_* columns of the research cache)",

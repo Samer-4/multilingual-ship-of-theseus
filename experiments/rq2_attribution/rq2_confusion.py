@@ -1,6 +1,6 @@
 """RQ2 full-corpus confusion counts (true source x predicted source), from rq2_full.py's out-of-fold predictions.
 
-    python scripts/rq2_confusion.py   # seconds -> results/rq2_attribution/full_confusion.csv
+    python experiments/rq2_attribution/rq2_confusion.py   # seconds -> results/rq2_attribution/full_confusion.csv
 
 One row per (dataset, model, ablation, rewriter, stage, true, predicted) with the count pooled over the 5 repeats,
 for the headline model (char n-grams) and text variant (shared opening removed).
@@ -9,7 +9,7 @@ for the headline model (char n-grams) and text variant (shared opening removed).
 import pandas as pd
 import pyarrow.parquet as pq
 
-from pilot.config import load_config
+from ship_of_theseus.config import load_config
 
 cfg = load_config()
 D = cfg["paths"]["derived"]

@@ -8,7 +8,7 @@ Nothing is copied unless the source passes the extended analysis's own gates: al
 ('match'), every internal check exact, refit agreement >= 99.9%.
 
 Usage (standard library only; run once whenever the research results change):
-  python3 presentation/scripts/sync_rq3_sources.py --from <path to Sam/results/rq3_fingerprint> [--script <path to
+  python3 presentation/scripts/sync_rq3_sources.py --from <path to results/rq3_fingerprints> [--script <path to
           rq3_full_extended.py>]
 """
 import argparse
@@ -46,7 +46,7 @@ def sha(p: Path) -> str:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--from", dest="src", type=Path, required=True, help="Sam/results/rq3_fingerprint of the run")
+    ap.add_argument("--from", dest="src", type=Path, required=True, help="results/rq3_fingerprints of the run")
     ap.add_argument("--script", type=Path, help="rq3_full_extended.py that produced the outputs (hash recorded)")
     a = ap.parse_args()
     src = a.src.resolve()
@@ -70,14 +70,14 @@ def main():
     files = []
     for f in SAM_TABLES + EXTENDED:
         entry = {"file": f, "origin": "sam_tables" if f in SAM_TABLES else "extended",
-                 "origin_path": f"Sam/results/rq3_fingerprint/{f}"}
+                 "origin_path": f"results/rq3_fingerprints/{f}"}
         if f in RELATIVISE:
             # the reproduction table records where each reference table was read; keep it repo-relative, so no
             # machine-specific path (or user name) is copied into the presentation
             rows = list(csv.DictReader((src / f).open(newline="", encoding="utf-8")))
             for r in rows:
                 v = r[RELATIVISE[f]]
-                r[RELATIVISE[f]] = v[v.index("Sam/results/"):] if "Sam/results/" in v else Path(v).name
+                r[RELATIVISE[f]] = v[v.index("results/"):] if "results/" in v else Path(v).name
             with (DEST / f).open("w", newline="", encoding="utf-8") as fh:
                 w = csv.DictWriter(fh, fieldnames=list(rows[0]), lineterminator="\n")
                 w.writeheader(); w.writerows(rows)

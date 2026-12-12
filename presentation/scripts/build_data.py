@@ -8,7 +8,7 @@ Standard library only (no pandas), so it runs with any Python >= 3.9:
     python3 presentation/scripts/build_data.py            # from the repo root
     npm run data                                          # from presentation/
 
-Inputs (read-only): Sam/results/{sot_analysis,rq2_attribution}/*.csv, the validated snapshot of the full-corpus RQ3
+Inputs (read-only): results/{rq1_decay,rq2_attribution}/*.csv, the validated snapshot of the full-corpus RQ3
 tables in presentation/data/sources/rq3_full/ (Sam's run + the extended analysis; scripts/sync_rq3_sources.py) and the
 hand-maintained presentation/data/manual/multilingual_extension.json. Optional inputs that do not exist yet are reported
 under _meta.missing and leave the matching field null.
@@ -26,7 +26,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-SAM = REPO / "Sam" / "results"
+SAM = REPO / "results"
 OUT = REPO / "presentation" / "data" / "results.json"
 MANUAL = REPO / "presentation" / "data" / "manual"
 
@@ -70,7 +70,7 @@ def check(name: str, ok: bool, detail: str = ""):
 # -- RQ1 -------------------------------------------------------------------------------------------------------
 
 def rq1():
-    decay = read(SAM / "sot_analysis/decay_curves.csv")
+    decay = read(SAM / "rq1_decay/decay_curves.csv")
     curves, n_orig = {}, set()
     for r in decay:
         v = PARAPHRASERS.get(r["variant"], r["variant"])
@@ -87,8 +87,8 @@ def rq1():
             pts.sort(key=lambda p: p["round"])
     check("rq1: single originals count across bleu rows", len(n_orig) == 1, str(n_orig))
 
-    comps = read(SAM / "sot_analysis/style_components_T3.csv")
-    fams = read(SAM / "sot_analysis/style_blocks_T3.csv")
+    comps = read(SAM / "rq1_decay/style_components_T3.csv")
+    fams = read(SAM / "rq1_decay/style_blocks_T3.csv")
     comp_t3 = {PARAPHRASERS.get(r["variant"], r["variant"]): {k: num(v, 3) for k, v in r.items() if k != "variant"}
                for r in comps}
     fam_t3 = {PARAPHRASERS.get(r["variant"], r["variant"]): {k: num(v, 3) for k, v in r.items() if k != "variant"}
@@ -107,21 +107,21 @@ def rq1():
         t3 = next(x for x in curves["style"][p] if x["round"] == 3)["mean"]
         check(f"rq1: {p} style T3 = mean of 5 families", abs(style - t3) < 0.006, f"{style:.3f} vs {t3}")
 
-    gap = read(SAM / "sot_analysis/style_vs_content.csv")
+    gap = read(SAM / "rq1_decay/style_vs_content.csv")
     decay_gap = {}
     for r in gap:
         decay_gap.setdefault(PARAPHRASERS.get(r["variant"], r["variant"]), []).append(
             {"round": int(r["round"]), "mean": num(r["mean"]), "lo": num(r["ci_low"]), "hi": num(r["ci_high"])})
 
     floors = {r["dataset"]: {k: num(v, 3) for k, v in r.items() if k != "dataset"}
-              for r in read(SAM / "sot_analysis/floors_by_dataset.csv")}
+              for r in read(SAM / "rq1_decay/floors_by_dataset.csv")}
     share = {PARAPHRASERS.get(r["variant"], r["variant"]): {"chrf": num(r["round-1 share of T3 loss (chrf)"], 3),
                                                             "bertscore": num(r["round-1 share of T3 loss (bertscore_f1_rescaled)"], 3)}
-             for r in read(SAM / "sot_analysis/convergence_round1_share.csv")}
+             for r in read(SAM / "rq1_decay/convergence_round1_share.csv")}
     # word edit rate and identical-output share per step (two-row header: metric, step)
-    rows = list(csv.reader((SAM / "sot_analysis/convergence_steps.csv").open(newline="", encoding="utf-8")))
-    sources.append({"path": "Sam/results/sot_analysis/convergence_steps.csv",
-                    "sha256": hashlib.sha256((SAM / "sot_analysis/convergence_steps.csv").read_bytes()).hexdigest()[:16],
+    rows = list(csv.reader((SAM / "rq1_decay/convergence_steps.csv").open(newline="", encoding="utf-8")))
+    sources.append({"path": "results/rq1_decay/convergence_steps.csv",
+                    "sha256": hashlib.sha256((SAM / "rq1_decay/convergence_steps.csv").read_bytes()).hexdigest()[:16],
                     "rows": len(rows) - 3})
     metric_row, step_row = rows[0], rows[1]
     steps = {}
@@ -130,7 +130,7 @@ def rq1():
         for j in range(1, len(r)):
             steps.setdefault(v, {}).setdefault(metric_row[j], {})[step_row[j]] = num(r[j], 3)
     warn = {PARAPHRASERS.get(r["variant"], r["variant"]): num(r["any_content_warning"], 3)
-            for r in read(SAM / "sot_analysis/information_curves.csv") if r["round"] == "3"}
+            for r in read(SAM / "rq1_decay/information_curves.csv") if r["round"] == "3"}
     return {
         "steps": steps,
         "content_warning_T3": warn,
@@ -186,7 +186,7 @@ def rq2():
                 PARAPHRASERS.get(r["rewriter"], r["rewriter"]), {})[r["stage"]] = num(r["macro_f1"])
 
     # Full-corpus confusion counts: char n-grams, shared opening removed, originals (T0), 7 datasets and 5 repeats
-    # pooled (Sam/scripts/rq2_confusion.py from the out-of-fold predictions of rq2_full.py).
+    # pooled (experiments/rq2_attribution/rq2_confusion.py from the out-of-fold predictions of rq2_full.py).
     cm = {(r["true"], r["predicted"]): int(r["count"]) for r in read(SAM / "rq2_attribution/full_confusion.csv")
           if r["dataset"] == "all" and r["model"] == "tfidf_char" and r["ablation"] == "opening_removed"
           and r["rewriter"] == "original" and r["stage"] == "T0"}
@@ -454,7 +454,7 @@ def rq3_full(n_originals: int, n_articles: int):
     return {"cohort": {"n_texts": pool["n_texts"], "per_round": main["tfidf_char"]["T3"]["n_texts"],
                        "n_originals": n_originals, "n_articles": pool["n_articles"], "n_datasets": len(DATASETS),
                        "repeats": pool["repeats"], "folds": 5, "chance": pool["chance"], "k": 4},
-            # model settings as implemented (Sam/src/pilot/attribution.py make_model, scripts/rq3_full.py)
+            # model settings as implemented (src/ship_of_theseus/attribution.py make_model, rq3_full.py)
             "protocol": {"char": {"analyzer": "char_wb", "ngram": [2, 5], "min_df": 2, "max_features": 200000, "C": 10},
                          "word": {"ngram": [1, 2], "min_df": 2, "C": 10},
                          "stylometric": {"n_features": sum(x["n_features"] for x in perm), "C": 1,

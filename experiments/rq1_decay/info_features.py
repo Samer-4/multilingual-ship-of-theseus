@@ -1,11 +1,11 @@
 """Named entities, numbers, quantities and spaCy sentences for every text the analysis scores (Samer's
 information-preservation inputs). spaCy multiprocessing deadlocks inside Jupyter on macOS, hence a script.
-~40 min for the full corpus, so it runs on Colab (notebooks/colab_extra_scoring.ipynb).
+~40 min for the full corpus, so it runs on Colab (experiments/rq1_decay/colab_extra_scoring.ipynb).
 
 Writes <derived>/sot_info_features.parquet (text_hash + JSON columns) and the slim sot_sentences.parquet
 (text_hash, sentences_json) that score_neural_extra.py needs. Saves every chunk to a parts folder, so an
 interrupted run resumes.
-Usage: python scripts/info_features.py [--derived DIR] [--sot DIR]
+Usage: python experiments/rq1_decay/info_features.py [--derived DIR] [--sot DIR]
 """
 import argparse
 import os
@@ -14,8 +14,9 @@ from pathlib import Path
 
 import pandas as pd
 
-from pilot.config import load_config
-from pilot.metrics import build_pairs, extract_info, load_corpus, text_hash
+from ship_of_theseus.config import load_config
+from ship_of_theseus.corpus import build_pairs, load_corpus, text_hash
+from ship_of_theseus.information import extract_info
 
 VARIANTS = ["chatgpt", "palm", "dipper", "pegasus(full)", "dipper(low)", "dipper(high)", "pegasus(slight)"]
 

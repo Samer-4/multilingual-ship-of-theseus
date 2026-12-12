@@ -4,9 +4,9 @@
 **source**? The sources are Human or one of six LLMs. This protocol covers **English paraphrasing only**.
 
 Paraphrasing and round-trip translation are analysed separately. Translation (MADLAD-400-3B, NLLB-200-1.3B, Qwen3-4B)
-is Samer Ahmed's RQ2 (`Samer/notebooks/02_RQ2_Source_Attribution.ipynb`); its predictions are not pooled with ours and
+is Samer Ahmed's RQ2 (`experiments/translation_pilot/02_RQ2_Source_Attribution.ipynb`); its predictions are not pooled with ours and
 the two families are not compared head to head. We do follow his protocol (`sot_research`, branch
-`feature/sam-experiments`), ported verbatim into `src/pilot/attribution.py`. The RQ3 protocol is in
+`feature/sam-experiments`), ported verbatim into `src/ship_of_theseus/attribution.py` and `stylometry.py`. The RQ3 protocol is in
 `docs/protocol_rq3.md`, and RQ1 metrics are in `docs/metric_standard.md`.
 
 | | |
@@ -15,7 +15,7 @@ the two families are not compared head to head. We do follow his protocol (`sot_
 | Trained on | T0 originals only. The model never sees a rewrite |
 | Evaluated on | Held-out articles' T0, and each paraphraser's T1, T2, T3 |
 | Rewriters | Paraphrasers ChatGPT, PaLM, Dipper, Pegasus |
-| Notebook | `notebooks/rq2_source_attribution.ipynb` |
+| Notebook | `experiments/rq2_attribution/rq2_source_attribution.ipynb` |
 | Results | `results/rq2_attribution/` |
 
 ---
@@ -28,7 +28,7 @@ the two families are not compared head to head. We do follow his protocol (`sot_
 | **Full corpus** | Every completer original of the 7 SoT datasets (`data/derived/sot_sample.parquet`): **16,682 originals, 2,996 articles**, with the ChatGPT / PaLM / Dipper / Pegasus rewrites T1-T3 | Main analysis, with statistical power and per-dataset results | Done (13.0M predictions) |
 
 - **Identical originals:** Samer's T0 texts are **byte-identical** to ours (SHA-256 checked for all 200).
-- **Samer's files** (`scripts/import_samer_files.py`): his item manifest, stylometric reference lists, and his T0 features, folds and predictions for the port check (§6). None of his translation outputs are used.
+- **Samer's files** (`data/derived/samer_*`, committed, text-free): his item manifest, stylometric reference lists, and his T0 features, folds and predictions for the port check (§6). None of his translation outputs are used.
 - **Paraphrasers:** the four primary variants. The intensity variants (Dipper low/high, Pegasus slight) are not used.
 - **Attrition:** invalid generations count as attrition. They are never repaired, and the cohort rules above exclude documents a paraphraser did not complete.
 
@@ -110,13 +110,12 @@ The checks are in notebook §1 and `results/rq2_attribution/port_agreement_T0.cs
 
 ## 7. Running it
 
-From `Sam/`, with `PYTHONPATH=src`:
+From the repository root:
 ```bash
-python scripts/import_samer_files.py   # Samer's item manifest, reference lists, T0 port-check files (seconds)
-python scripts/rq2_attribution.py      # XSum set (~3 min, local)
-# full corpus, on Colab (> 10 min): notebooks/colab_rq2_attribution.ipynb runs scripts/rq2_full.py (~2-2.5 h)
+python experiments/rq2_attribution/rq2_attribution.py   # XSum set (~3 min, local)
+# full corpus, on Colab (> 10 min): colab_rq2_attribution.ipynb runs rq2_full.py (~2-2.5 h)
 ```
-Then run `notebooks/rq2_source_attribution.ipynb` top to bottom: §1-§5 cover the XSum set and §6 the full corpus. The notebook only reads cached predictions.
+Then run `experiments/rq2_attribution/rq2_source_attribution.ipynb` top to bottom: §1-§5 cover the XSum set and §6 the full corpus. The notebook only reads cached predictions.
 
 | Output (in `data/derived/`, not committed) | Content |
 |---|---|

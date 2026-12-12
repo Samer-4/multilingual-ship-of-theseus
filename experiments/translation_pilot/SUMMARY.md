@@ -1,6 +1,6 @@
 # Summary of findings: round-trip translation of XSum texts (MADLAD · NLLB · Qwen)
 
-*Samer Ahmed. Notebooks: [RQ1](notebooks/01_RQ1_Translation_Decay.ipynb) · [RQ2](notebooks/02_RQ2_Source_Attribution.ipynb) · [RQ3](notebooks/03_RQ3_Translator_Fingerprint.ipynb). Tables: [results/](results/).*
+*Samer Ahmed. Notebooks: [RQ1](01_RQ1_Translation_Decay.ipynb) · [RQ2](02_RQ2_Source_Attribution.ipynb) · [RQ3](03_RQ3_Translator_Fingerprint.ipynb). Tables: [results/translation_pilot/](../../results/translation_pilot/).*
 
 ## Setup
 
@@ -30,7 +30,7 @@ cross-translator comparisons.
 
 ## RQ1: How do texts decay over repeated round trips?
 
-![T0→Tk decay curves](figures/rq1_decay_curves.png)
+![T0→Tk decay curves](../../results/translation_pilot/figures/rq1_decay_curves.png)
 
 - **The first round trip does almost all the damage:** 84-94% of the total T0→T3 loss (chrF, BERTScore) is already
 present at T1.
@@ -60,11 +60,11 @@ translator.
   an unrelated sentence once.
   - Many "lost" entities are normalisations (e.g. "UK" / "Britain"), so the flags overstate real loss.
 
-![paired translator differences at T3](figures/rq1_paired_differences_T3.png)
+![paired translator differences at T3](../../results/translation_pilot/figures/rq1_paired_differences_T3.png)
 
 ## RQ2: Is the original source still identifiable after translation?
 
-![source attribution by round](figures/rq2_macro_f1_by_round.png)
+![source attribution by round](../../results/translation_pilot/figures/rq2_macro_f1_by_round.png)
 
 - **Setup:** classifiers are trained on original T0 texts of training articles only. They are evaluated on
 held-out articles' T0 and on each translator's T1/T2/T3. There are 7 classes, so chance is 0.14.
@@ -79,7 +79,7 @@ attribution (T0: 0.47), so the classifier does not rely on it.
 
 ## RQ3: Do translators leave a fingerprint?
 
-![translator identification](figures/rq3_macro_f1_by_model_round.png)
+![translator identification](../../results/translation_pilot/figures/rq3_macro_f1_by_model_round.png)
 
 - **Setup:** 3 balanced classes, so chance is 1/3. The data are 1,737 translated texts from the matched cohort,
 with article-grouped splits.
@@ -93,7 +93,7 @@ chance.
   - removing sentence-boundary features does not hurt (0.61 vs 0.60);
   - leave-one-source-out keeps 0.55-0.79.
 
-![top stylometric features](figures/rq3_top_stylometric_features.png)
+![top stylometric features](../../results/translation_pilot/figures/rq3_top_stylometric_features.png)
 
 ## Limitations
 

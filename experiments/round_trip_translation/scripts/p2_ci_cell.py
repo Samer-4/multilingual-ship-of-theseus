@@ -8,8 +8,9 @@ import numpy as np, pandas as pd
 from sklearn.metrics import f1_score
 
 _HERE = os.path.dirname(os.path.abspath(__file__)) if "__file__" in globals() else "."
-DATA = globals().get("OUT_DIR", os.path.join(_HERE, "..", "data"))       # in the notebook both are OUT_DIR
-RES = globals().get("OUT_DIR", os.path.join(_HERE, "..", "results"))
+_ROOT = os.path.join(_HERE, "..", "..", "..")
+DATA = globals().get("OUT_DIR", os.path.join(_ROOT, "data", "round_trip_translation"))   # in the notebook both are OUT_DIR
+RES = globals().get("OUT_DIR", os.path.join(_ROOT, "results", "round_trip_translation"))
 if "preds" not in globals():
     _d = pickle.load(open(f"{DATA}/p2_preds.pkl", "rb"))
     preds, have, true = _d["preds"], _d["have"], np.asarray(_d["true"])

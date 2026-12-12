@@ -1,16 +1,17 @@
 """RQ2 source attribution on the FULL corpus: 7 datasets, every completer original (data/derived/sot_sample.parquet)
-and its ChatGPT / PaLM / Dipper / Pegasus rewrites T1-T3. Samer's protocol (pilot.attribution), run per dataset:
+and its ChatGPT / PaLM / Dipper / Pegasus rewrites T1-T3. Samer's protocol (ship_of_theseus.attribution), per dataset:
 train on T0 texts of the training articles (5 article-grouped folds x 5 shufflings), predict the held-out articles'
 T0 and T1-T3 texts. Three text variants: full_text, opening_removed (primary), truncated_50 (length control).
 
 Stylometric features: Samer's definitions, but the function-word list is the team standard's, fitted on held-out
 reference texts (data/derived/sot_style_vocab.json), since his list was fitted on XSum T0 texts only.
 
-~1.5-2 h on a Colab CPU runtime (notebooks/colab_rq2_attribution.ipynb); every stage resumes from its saved parts:
+~1.5-2 h on a Colab CPU runtime (colab_rq2_attribution.ipynb); every stage resumes from its saved parts:
   texts     -> rq2_full_texts.parquet (with text) and rq2_full_texts_meta.parquet (ids, opening words, word counts)
   features  -> rq2_full_features.parts/<variant>_<NNNN>.parquet
   cv        -> rq2_full_preds.parts/<dataset>__<variant>__<model>.parquet, then rq2_full_predictions.parquet
-Usage: python scripts/rq2_full.py [texts|features|cv|all] [--derived DIR] [--sot DIR] [--limit N] [--workers N]
+Usage: python experiments/rq2_attribution/rq2_full.py [texts|features|cv|all] [--derived DIR] [--sot DIR] [--limit N]
+                                                      [--workers N]
   --limit N keeps N articles (with all their sources) per dataset (smoke test)
 """
 import argparse
@@ -22,12 +23,12 @@ from pathlib import Path
 
 import pandas as pd
 
-from pilot.attribution import (LENGTH_COLS, MODELS, add_length_cols, grouped_cv, shared_opening_lengths,
-                               strip_opening, style_columns, stylometric_features)
-from pilot.config import load_config
-from pilot.metrics import load_corpus
+from ship_of_theseus.attribution import (LENGTH_COLS, MODELS, add_length_cols, grouped_cv, shared_opening_lengths,
+                                         strip_opening)
+from ship_of_theseus.config import load_config
+from ship_of_theseus.corpus import PARAPHRASERS, load_corpus
+from ship_of_theseus.stylometry import style_columns, stylometric_features
 
-PARAPHRASERS = ["chatgpt", "palm", "dipper", "pegasus(full)"]
 VARIANTS = ["full_text", "opening_removed", "truncated_50"]
 CHUNK = 20_000
 KEEP = ["text_id", "article_id", "rewriter", "stage", "y_true", "y_pred", "repeat", "model", "dataset", "ablation"]

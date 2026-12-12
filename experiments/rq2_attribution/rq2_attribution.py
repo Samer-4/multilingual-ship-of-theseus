@@ -1,4 +1,5 @@
-"""RQ2 source attribution on paraphrases, with Samer's protocol (pilot.attribution), on his 200 XSum T0 documents.
+"""RQ2 source attribution on paraphrases, with Samer's protocol (ship_of_theseus.attribution), on his 200 XSum T0
+documents.
 
 Train on T0 texts of the training articles (5 article-grouped folds x 5 shufflings, seed 6120), predict the held-out
 articles' T0 texts and each paraphraser's T1-T3 rewrites. Three text variants:
@@ -7,8 +8,8 @@ articles' T0 texts and each paraphraser's T1-T3 rewrites. Three text variants:
   truncated_50       opening removed, then every text cut to its first 50 words (length control)
 Writes <derived>/rq2_paraphrase_predictions.parquet, rq2_texts.parquet (ids, opening length, word counts; no text)
 and rq2_features.parquet (Samer's stylometric features per text variant, keyed by text_id + variant).
-~5 min on a laptop. Needs scripts/import_samer_files.py first.
-Usage: python scripts/rq2_attribution.py [--derived DIR] [--sot DIR] [--words 50]
+~5 min on a laptop. Samer's files (samer_*) are committed in data/derived/.
+Usage: python experiments/rq2_attribution/rq2_attribution.py [--derived DIR] [--sot DIR] [--words 50]
 """
 import argparse
 import json
@@ -18,12 +19,12 @@ from pathlib import Path
 
 import pandas as pd
 
-from pilot.attribution import (LENGTH_COLS, MODELS, add_length_cols, grouped_cv, shared_opening_lengths,
-                               strip_opening, style_columns, stylometric_features)
-from pilot.config import load_config
-from pilot.metrics import load_corpus
+from ship_of_theseus.attribution import (LENGTH_COLS, MODELS, add_length_cols, grouped_cv, shared_opening_lengths,
+                                         strip_opening)
+from ship_of_theseus.config import load_config
+from ship_of_theseus.corpus import PARAPHRASERS, load_corpus
+from ship_of_theseus.stylometry import style_columns, stylometric_features
 
-PARAPHRASERS = ["chatgpt", "palm", "dipper", "pegasus(full)"]
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()

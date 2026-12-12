@@ -50,10 +50,10 @@ No slide in the active deck carries a badge; illustrative parts are labelled on 
 All numbers flow through one file:
 
 ```
-Sam/results/**/*.csv ────────────────────────scripts/build_data.py──▶ data/results.json ───┐
+results/**/*.csv ────────────────────────────scripts/build_data.py──▶ data/results.json ───┐
 data/sources/rq3_full/ (validated snapshot) ─────┘                                         ├─▶ data/index.ts / components
 data/manual/multilingual_extension.json ─────────┘                                         │
-Shushruth/results/{theseus_summary,report_extras}.json ──scripts/build_degree_zero.py──▶ data/degree_zero.json ──┘ (Part II)
+results/round_trip_translation/*.json ──scripts/build_degree_zero.py──▶ data/degree_zero.json ──┘ (Part II)
 ```
 
 `npm run data` builds Part I's `results.json`; `npm run data:jttw` builds Part II's `degree_zero.json` (22 checks; his script). The paraphrase and translation data are separate files and are never pooled. The translation material that was briefly in the RQ3 section is archived in `archive/translation/`; its pipeline still runs on its own (`npm run data:translation`).
@@ -62,13 +62,13 @@ Shushruth/results/{theseus_summary,report_extras}.json ──scripts/build_degre
 2. Run `npm run data` (standard-library Python, no environment needed).
 3. Reload the deck. Curves, bars, labels and the finale recap all recompute.
 
-`build_data.py` runs 339 consistency checks and stops on a failure (31 for the corpus, RQ1 and RQ2; 308 for RQ3). Among them: style = mean of the 5 family means, the full-corpus confusion counts reproduce the T0 macro-F1 (0.70), 583,870 pairs, per-dataset originals sum to the pooled count, 200,184 = 16,682 × 12 RQ3 rewrites, and the RQ3 snapshot matches its manifest and reproduces Sam's 7 published tables. The archived translation pipeline (`npm run data:translation`) runs 75 checks of its own. Sources (with hashes), checks and missing inputs are written to `results.json → _meta`. The RQ2 example (slide 6, `data/rq2_example.json`) comes from `scripts/build_rq2_example.py` (needs spaCy and Sam's derived RQ2 parquet files). The RQ2 confusion counts come from `Sam/scripts/rq2_confusion.py` (needs `Sam/data/derived/rq2_full_predictions.parquet`). The earlier matched-cohort RQ3 block (and its stale fallback) is gone: the RQ3 slides read the full-corpus snapshot only.
+`build_data.py` runs 339 consistency checks and stops on a failure (31 for the corpus, RQ1 and RQ2; 308 for RQ3). Among them: style = mean of the 5 family means, the full-corpus confusion counts reproduce the T0 macro-F1 (0.70), 583,870 pairs, per-dataset originals sum to the pooled count, 200,184 = 16,682 × 12 RQ3 rewrites, and the RQ3 snapshot matches its manifest and reproduces Sam's 7 published tables. The archived translation pipeline (`npm run data:translation`) runs 75 checks of its own. Sources (with hashes), checks and missing inputs are written to `results.json → _meta`. The RQ2 example (slide 6, `data/rq2_example.json`) comes from `scripts/build_rq2_example.py` (needs spaCy and the derived RQ2 parquet files in `data/derived/`). The RQ2 confusion counts come from `experiments/rq2_attribution/rq2_confusion.py` (needs `data/derived/rq2_full_predictions.parquet`). The earlier matched-cohort RQ3 block (and its stale fallback) is gone: the RQ3 slides read the full-corpus snapshot only.
 
 **Proposed forward-translation design:** its two slides were removed from the active deck (archived in `archive/translation/removed-slides.md`); `data/manual/multilingual_extension.json` is still copied into `results.json → multilingual`.
 
-**Full-corpus RQ3 (slides 9–12; the RQ3 supplementary slides are archived):** `build_data.py` reads `data/sources/rq3_full/`, a validated snapshot of Sam's 7 full-corpus tables and the extended analysis (`MANIFEST.json`: SHA-256, origin, reproduction gate). Refresh it with `npm run sync:rq3 -- --from <Sam/results/rq3_fingerprint of the run>`, which refuses the copy unless the reproduction gate passes.
+**Full-corpus RQ3 (slides 9–12; the RQ3 supplementary slides are archived):** `build_data.py` reads `data/sources/rq3_full/`, a validated snapshot of Sam's 7 full-corpus tables and the extended analysis (`MANIFEST.json`: SHA-256, origin, reproduction gate). Refresh it with `npm run sync:rq3 -- --from <results/rq3_fingerprints of the run>`, which refuses the copy unless the reproduction gate passes.
 
-**Part II (slides 14–23):** `pages/part2-translation.md` holds Shushruth's slides 2–11 from `journey-to-the-west.md` (PR #2, commit `dbcae44`), imported by one `src:` block in `slides.md`. His components, data, images and `Shushruth/` folder are byte-identical to his commit. Two kinds of change, both listed at the top of that page: the paraphrase references on four charts are hidden with `:paraphrase-ref="false"` (a switch whose default keeps his standalone deck unchanged) together with the matching sentences in his notes, and cumulative times are added to his timing marks. His title slide is not used. His standalone deck still runs: `npm run dev:jttw` (port 3031). To take an update from him, rebuild the page from his file and reapply those changes.
+**Part II (slides 14–23):** `pages/part2-translation.md` holds Shushruth's slides 2–11 from `journey-to-the-west.md` (PR #2, commit `dbcae44`), imported by one `src:` block in `slides.md`. His components, data, images and study files (now `experiments/round_trip_translation/` and `results/round_trip_translation/`) are byte-identical to his commit. Two kinds of change, both listed at the top of that page: the paraphrase references on four charts are hidden with `:paraphrase-ref="false"` (a switch whose default keeps his standalone deck unchanged) together with the matching sentences in his notes, and cumulative times are added to his timing marks. His title slide is not used. His standalone deck still runs: `npm run dev:jttw` (port 3031). To take an update from him, rebuild the page from his file and reapply those changes.
 
 **Collective conclusion:** archived in `archive/collective-conclusion/` (restore instructions there); the talk ends on slide 23.
 
@@ -77,14 +77,14 @@ Shushruth/results/{theseus_summary,report_extras}.json ──scripts/build_degre
 These outputs are committed in `data/`, so the deck builds without Python. Regenerate them only if the corpus or method changes. Each takes 1–2 minutes locally.
 
 ```bash
-PYTHON=../Sam/.venv-research/bin/python npm run data:pca       # data/pca_rq3.json         (archived PCA slides)
-PYTHON=../Sam/.venv-research/bin/python npm run data:chain     # data/chain_candidates.json (slide 2: how the example was chosen)
-PYTHON=../Sam/.venv-research/bin/python npm run data:examples  # data/examples.json        (slide 2; archived method slides)
+PYTHON=python npm run data:pca       # data/pca_rq3.json         (archived PCA slides)
+PYTHON=python npm run data:chain     # data/chain_candidates.json (slide 2: how the example was chosen)
+PYTHON=python npm run data:examples  # data/examples.json        (slide 2; archived method slides)
 ```
 
-- `compute_pca.py` rebuilds the RQ3 matched cohort (178 documents, 31 articles, asserted). It computes Samer's 187 stylometric features with `pilot.attribution`. It then fits median-impute + standardise + PCA **once** on the pooled T1–T3 texts and projects T0 and every round into that space, in two views: raw, and document-centred (each document's mean over its 12 rewrites removed; paraphraser labels are never used). It needs the SoT corpus next to the repo (`--sot` to override).
+- `compute_pca.py` rebuilds the RQ3 matched cohort (178 documents, 31 articles, asserted). It computes Samer's 187 stylometric features with `ship_of_theseus.stylometry`. It then fits median-impute + standardise + PCA **once** on the pooled T1–T3 texts and projects T0 and every round into that space, in two views: raw, and document-centred (each document's mean over its 12 rewrites removed; paraphraser labels are never used). It needs the SoT corpus next to the repo (`--sot` to override).
 - `find_chain_example.py` searches all 7 datasets for real T0→T3 chains (one paraphraser) whose content-word retention falls at every round, ranks them by MPNet similarity to T0 and closeness to an 8 → 6 → 5 → 4 profile, and writes the top 25 to `chain_candidates.json`. 1,026 chains pass the filters.
-- `build_examples.py` takes the chosen chain (`--chain sci_gen BigScience sci_gen-694 chatgpt` by default), classifies every word as kept / new / stop word, and asserts that the kept words reproduce `pilot.metrics.lexical_scores`' `word_retention` exactly. It also produces a sacrebleu check of the BLEU toy pair, the roberta-large layer-17 cosine matrix **including the ⟨s⟩ ⟨/s⟩ markers** (so the slide's P, R and F1 equal `bert_score.score`; the word-only values are kept too), and a spaCy parse.
+- `build_examples.py` takes the chosen chain (`--chain sci_gen BigScience sci_gen-694 chatgpt` by default), classifies every word as kept / new / stop word, and asserts that the kept words reproduce `ship_of_theseus.lexical.lexical_scores`' `word_retention` exactly. It also produces a sacrebleu check of the BLEU toy pair, the roberta-large layer-17 cosine matrix **including the ⟨s⟩ ⟨/s⟩ markers** (so the slide's P, R and F1 equal `bert_score.score`; the word-only values are kept too), and a spaCy parse.
 - The 3-D cloud of the archived PCA slides is not data: `data/illustrative_cloud.ts` draws 60 synthetic documents from a seeded correlated normal. The PCA on the second of them (standardisation, correlation matrix, Jacobi eigenvectors, projections) is computed from those points in `utils/geom3d.ts`.
 
 ## Changing an animation

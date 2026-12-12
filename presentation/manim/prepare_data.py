@@ -1,6 +1,6 @@
-"""Collect everything the Manim scenes need into one small JSON file (presentation/data/anim_data.json).
+"""Collect everything the Manim scenes need into one small JSON file (presentation/manim/data/anim_data.json).
 
-Run from Sam/:  python presentation/prepare_data.py
+Run from the repository root:  python presentation/manim/prepare_data.py
 Reads the committed result tables (results/) plus data/derived/rq2_full_texts.parquet (the RQ2 full-corpus texts)
 for the example chain and the RQ3 projection. Every number shown in the animations comes from here, so the videos
 match the result tables. The projection step takes ~8 min on a laptop.
@@ -11,7 +11,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parents[1]          # Sam/
+ROOT = Path(__file__).resolve().parents[2]          # repository root
 RES, DER = ROOT / "results", ROOT / "data" / "derived"
 OUT = Path(__file__).resolve().parent / "data" / "anim_data.json"
 PARA = ["chatgpt", "palm", "dipper", "pegasus(full)"]
@@ -27,14 +27,14 @@ def example_chain(texts: pd.DataFrame) -> dict:
 
 
 def rq1() -> dict:
-    dc = pd.read_csv(RES / "sot_analysis/decay_curves.csv")
+    dc = pd.read_csv(RES / "rq1_decay/decay_curves.csv")
     curves = {}
     for m in ("word_retention", "mpnet_cosine", "bertscore_f1_rescaled", "style", "entity_recall", "number_recall"):
         x = dc[(dc.metric == m) & dc.variant.isin(PARA)]
         curves[m] = {p: [1.0] + x[x.variant == p].sort_values("round")["mean"].round(4).tolist() for p in PARA}
     # share of the T0 -> T3 loss that has already happened at T1
     t1_share = {m: {p: round((1 - c[p][1]) / (1 - c[p][3]), 3) for p in PARA} for m, c in curves.items()}
-    blocks = pd.read_csv(RES / "sot_analysis/style_blocks_T3.csv").set_index("variant").loc[PARA]
+    blocks = pd.read_csv(RES / "rq1_decay/style_blocks_T3.csv").set_index("variant").loc[PARA]
     return {"curves": curves, "t1_share": t1_share,
             "style_blocks_T3": {"families": blocks.columns.tolist(), "values": blocks.round(3).values.tolist()}}
 
@@ -52,12 +52,12 @@ def rq2() -> dict:
 
 
 def rq3_scores() -> dict:
-    s = pd.read_csv(RES / "rq3_fingerprint/full_scores_main.csv")
+    s = pd.read_csv(RES / "rq3_fingerprints/full_scores_main.csv")
     a = s[s.dataset == "all"]
     sc = {m: a[(a.model == m) & a.stage.isin(["T1", "T2", "T3"])].sort_values("stage").corrected.round(3).tolist()
           for m in ("tfidf_char", "tfidf_word", "stylometric", "length_only")}
     pooled = {m: round(float(a[(a.model == m) & (a.stage == "T1-T3")].corrected.iloc[0]), 3) for m in sc}
-    pc = pd.read_csv(RES / "rq3_fingerprint/full_per_class.csv")
+    pc = pd.read_csv(RES / "rq3_fingerprints/full_per_class.csv")
     pc = pc[pc.model == "tfidf_char"].set_index("class").f1.round(3).to_dict()
     return {"corrected": sc, "pooled": pooled, "per_class_char": pc}
 
